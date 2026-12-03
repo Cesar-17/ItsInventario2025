@@ -29,7 +29,7 @@ $categorias = getCategoriasInventario($pdo);
       display: inline-block; padding: 3px 10px; border-radius: 20px;
       font-size: 11.5px; font-weight: 600; margin-top: 6px;
     }
-    .tipo-badge.activo     { background: rgba(11,45,107,.1);  color: var(--c-primary); }
+    .tipo-badge.activo     { background: rgba(27,57,106,.1);  color: var(--c-primary); }
     .tipo-badge.consumible { background: rgba(22,163,74,.1);  color: var(--c-success); }
     #barcodeSection { background:#f8faff; border-radius:10px; padding:20px; border:1px solid var(--c-border); margin-top:20px; }
     .barcode-card { text-align:center; padding:16px; background:#fff; border-radius:8px; border:1px solid var(--c-border); }

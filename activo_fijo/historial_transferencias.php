@@ -19,19 +19,20 @@ $soloProductos = in_array($rol, $rolesRestringidos);
     <link rel="stylesheet" href="../css/style.css">
     <style>
         /* ============================================================
-           PALETA DE COLORES LOGIN
+           PALETA OFICIAL TECNM
            ============================================================ */
         :root {
-            --c-primary: #0B2D6B;
-            --c-primary-dk: #071d46;
-            --c-gold: #c9973a;
-            --c-accent: #B81C2E;
-            --c-bg: #F0F4F9;
+            --c-primary: #1B396A;
+            --c-primary-dk: #12274A;
+            --c-gold: #A57F2C;
+            --c-gold-lt: #E6D194;
+            --c-accent: #9B2247;
+            --c-bg: #F4F6F9;
             --c-surface: #FFFFFF;
             --c-border: #E2E8F0;
-            --c-text: #1E293B;
+            --c-text: #161A1D;
             --c-text-md: #475569;
-            --c-text-muted: #94A3B8;
+            --c-text-muted: #807E82;
             --radius-sm: 6px;
             --radius: 10px;
             --shadow-md: 0 4px 14px rgba(0,0,0,.08);
@@ -42,16 +43,16 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
         .tabla-titulo i {
-            color: #c9973a;
+            color: #A57F2C;
             font-size: 22px;
         }
         .tabla-titulo small {
@@ -76,11 +77,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
         .card-header-almacenatec h3 i {
-            color: #c9973a;
+            color: #A57F2C;
             margin-right: 8px;
         }
 
@@ -93,7 +94,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -102,14 +103,14 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             transition: border-color 0.2s;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
             outline: none;
-            border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
 
         /* ── Badge transferencia ── */
@@ -119,8 +120,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
-            background: #fef3c7;
-            color: #d97706;
+            background: rgba(230,209,148,.45);
+            color: #7a5c18;
         }
 
         /* ── Tarjeta de transferencia ── */
@@ -134,7 +135,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         }
         .card-transferencia:hover {
             box-shadow: 0 4px 14px rgba(0,0,0,.08);
-            border-color: #0B2D6B;
+            border-color: #1B396A;
         }
         .card-transferencia .header {
             display: flex;
@@ -146,7 +147,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         .card-transferencia .header .titulo {
             font-weight: 700;
             font-size: 16px;
-            color: #1E293B;
+            color: #161A1D;
         }
         .card-transferencia .detalles {
             display: grid;
@@ -156,21 +157,21 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-size: 13px;
         }
         .card-transferencia .detalles .item {
-            color: #94A3B8;
+            color: #807E82;
         }
         .card-transferencia .detalles .item strong {
-            color: #1E293B;
+            color: #161A1D;
             font-weight: 600;
         }
         .card-transferencia .arrow {
-            color: #8b5cf6;
+            color: #9B2247;
             font-size: 20px;
             font-weight: 700;
         }
 
         /* ── Botones ── */
         .btn-transferir {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             border: none;
             padding: 9px 18px;
@@ -185,14 +186,14 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             gap: 6px;
         }
         .btn-transferir:hover {
-            background: #0B2D6B;
+            background: #12274A;
             color: #fff;
         }
 
         .btn-outline-brand {
             background: transparent;
-            color: #0B2D6B !important;
-            border: 1.5px solid #0B2D6B;
+            color: #1B396A !important;
+            border: 1.5px solid #1B396A;
             padding: 8px 18px;
             border-radius: 6px;
             font-size: 13.5px;
@@ -205,7 +206,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             gap: 6px;
         }
         .btn-outline-brand:hover {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff !important;
         }
 
@@ -404,17 +405,17 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                         <div class="item"><strong>Serie:</strong> ${t.serie || 'N/A'}</div>
                         <div class="item"><strong>Marca:</strong> ${t.marca || 'N/A'}</div>
                         <div class="item"><strong>Modelo:</strong> ${t.modelo || 'N/A'}</div>
-                        <div class="item" style="grid-column: span 3; text-align:center; padding:8px 0; background:#F0F4F9; border-radius:6px;">
+                        <div class="item" style="grid-column: span 3; text-align:center; padding:8px 0; background:#F4F6F9; border-radius:6px;">
                             <span style="font-size:13px;color:#475569;">
-                                <strong style="color:#0B2D6B;">${t.area_origen || 'Sin asignar'}</strong> 
+                                <strong style="color:#1B396A;">${t.area_origen || 'Sin asignar'}</strong> 
                                 <span class="arrow"> ➜ </span>
-                                <strong style="color:#0B2D6B;">${t.area_destino || 'Sin asignar'}</strong>
+                                <strong style="color:#1B396A;">${t.area_destino || 'Sin asignar'}</strong>
                             </span>
                             <br>
                             <span style="font-size:12px;color:#475569;">
-                                <strong style="color:#0B2D6B;">${t.resguardante_origen || 'Sin asignar'}</strong> 
+                                <strong style="color:#1B396A;">${t.resguardante_origen || 'Sin asignar'}</strong> 
                                 <span class="arrow"> ➜ </span>
-                                <strong style="color:#0B2D6B;">${t.resguardante_destino || 'Sin asignar'}</strong>
+                                <strong style="color:#1B396A;">${t.resguardante_destino || 'Sin asignar'}</strong>
                             </span>
                         </div>
                         ${t.motivo ? `<div class="item" style="grid-column: span 3;"><strong>Motivo:</strong> ${t.motivo}</div>` : ''}

@@ -67,7 +67,7 @@ if ($tipo === 'herramienta') {
     $detalles = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     $titulo = 'VALE POR MATERIAL';
-    $color = '#0b2d6b';
+    $color = '#1B396A';
 }
 
 if (!$vale) {
@@ -140,7 +140,7 @@ $html = '
             font-weight: 600;
         }
         .badge-pendiente { background: #fef3c7; color: #d97706; }
-        .badge-autorizado { background: #dbeafe; color: #0b2d6b; }
+        .badge-autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-entregado { background: #d1fae5; color: #059669; }
         .badge-cancelado { background: #fee2e2; color: #dc2626; }
         .text-center { text-align: center; }

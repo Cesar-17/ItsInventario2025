@@ -27,19 +27,20 @@ $productos     = getProductos($pdo);
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /* ============================================================
-       PALETA DE COLORES LOGIN
+       PALETA OFICIAL TECNM
        ============================================================ */
     :root {
-      --c-primary: #0B2D6B;
-      --c-primary-dk: #071d46;
-      --c-gold: #c9973a;
-      --c-accent: #B81C2E;
-      --c-bg: #F0F4F9;
+      --c-primary: #1B396A;
+      --c-primary-dk: #12274A;
+      --c-gold: #A57F2C;
+      --c-gold-lt: #E6D194;
+      --c-accent: #9B2247;
+      --c-bg: #F4F6F9;
       --c-surface: #FFFFFF;
       --c-border: #E2E8F0;
-      --c-text: #1E293B;
+      --c-text: #161A1D;
       --c-text-md: #475569;
-      --c-text-muted: #94A3B8;
+      --c-text-muted: #807E82;
       --radius-sm: 6px;
       --radius: 10px;
     }
@@ -55,7 +56,7 @@ $productos     = getProductos($pdo);
 
     /* ── Tabla de detalles ── */
     .detalles-table thead th {
-      background: #0B2D6B !important;
+      background: #1B396A !important;
       color: #fff !important;
       font-size: 11.5px !important;
       padding: 10px 12px !important;
@@ -63,7 +64,7 @@ $productos     = getProductos($pdo);
       letter-spacing: 0.5px;
     }
     .detalles-table thead th i {
-      color: #c9973a;
+      color: #E6D194;
       margin-right: 6px;
     }
     .detalles-table td {
@@ -71,12 +72,12 @@ $productos     = getProductos($pdo);
       border-bottom: 1px solid #E2E8F0;
     }
     .detalles-table tbody tr:hover {
-      background: #F0F4F9;
+      background: #F4F6F9;
     }
 
     /* ── Barra de total ── */
     .total-bar {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #fff;
       padding: 12px 20px;
       border-radius: 8px;
@@ -104,34 +105,34 @@ $productos     = getProductos($pdo);
       font-family: 'Poppins', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: #0B2D6B;
+      color: #1B396A;
       margin: 0;
     }
     .card-header-almacenatec h3 i {
-      color: #c9973a;
+      color: #A57F2C;
       margin-right: 8px;
     }
 
     /* ── Jefe chip ── */
     .jefe-chip {
-      background: rgba(11,45,107,.08);
+      background: rgba(27,57,106,.08);
       border-radius: 20px;
       padding: 6px 14px;
       font-size: 13px;
-      color: #0B2D6B;
+      color: #1B396A;
       display: none;
       margin-top: 8px;
     }
 
     /* ── Campos de formulario ── */
     .form-control:focus, .form-select:focus {
-      border-color: #0B2D6B !important;
-      box-shadow: 0 0 0 3px rgba(11,45,107,.12) !important;
+      border-color: #1B396A !important;
+      box-shadow: 0 0 0 3px rgba(27,57,106,.12) !important;
     }
 
     /* ── Botones ── */
     .btn-primary-brand {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #fff !important;
       border: none;
       padding: 9px 18px;
@@ -147,16 +148,16 @@ $productos     = getProductos($pdo);
       gap: 6px;
     }
     .btn-primary-brand:hover {
-      background: #071d46;
+      background: #12274A;
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(11,45,107,.35);
+      box-shadow: 0 4px 14px rgba(27,57,106,.35);
     }
 
     .btn-outline-brand {
       background: transparent;
-      color: #0B2D6B !important;
-      border: 1.5px solid #0B2D6B;
+      color: #1B396A !important;
+      border: 1.5px solid #1B396A;
       padding: 8px 18px;
       border-radius: 6px;
       font-size: 13.5px;
@@ -170,12 +171,12 @@ $productos     = getProductos($pdo);
       gap: 6px;
     }
     .btn-outline-brand:hover {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #fff !important;
     }
 
     .btn-accent-brand {
-      background: #B81C2E;
+      background: #9B2247;
       color: #fff !important;
       border: none;
       padding: 6px 12px;
@@ -190,13 +191,13 @@ $productos     = getProductos($pdo);
       gap: 4px;
     }
     .btn-accent-brand:hover {
-      background: #8f1522;
+      background: #611232;
       color: #fff;
     }
 
     /* ── Fila de agregar producto ── */
     .add-producto-row {
-      background: #F0F4F9;
+      background: #F4F6F9;
       padding: 14px;
       border-radius: 8px;
       border: 1px solid #E2E8F0;
@@ -207,16 +208,16 @@ $productos     = getProductos($pdo);
       font-family: 'Poppins', sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: #0B2D6B;
+      color: #1B396A;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       padding-bottom: 10px;
-      border-bottom: 3px solid #c9973a;
+      border-bottom: 3px solid #E6D194;
     }
     .tabla-titulo i {
-      color: #c9973a;
+      color: #A57F2C;
       font-size: 22px;
     }
     .tabla-titulo small {
@@ -315,7 +316,7 @@ $productos     = getProductos($pdo);
       <?php endif; ?>
 
       <div class="page-header">
-        <h2><i class="bi bi-plus-circle me-2" style="color:#0B2D6B"></i>Registrar Salida de Activo Fijo</h2>
+        <h2><i class="bi bi-plus-circle me-2" style="color:#1B396A"></i>Registrar Salida de Activo Fijo</h2>
         <a href="../activo_fijo/main_activF.php" class="btn-outline-brand"><i class="bi bi-arrow-left me-1"></i> Volver</a>
       </div>
 
@@ -588,7 +589,7 @@ $productos     = getProductos($pdo);
         <td>${escHtml(d.unidad_label)}</td>
         <td>$ ${d.precio_unitario.toFixed(2)}</td>
         <td><strong>$ ${d.importe.toFixed(2)}</strong></td>
-        <td><button type="button" onclick="removeDetalle(${i})" style="background:none;border:none;color:#B81C2E;cursor:pointer;font-size:16px;transition:color .2s;" onmouseover="this.style.color='#8f1522'" onmouseout="this.style.color='#B81C2E'"><i class="bi bi-trash"></i></button></td>
+        <td><button type="button" onclick="removeDetalle(${i})" style="background:none;border:none;color:#9B2247;cursor:pointer;font-size:16px;transition:color .2s;" onmouseover="this.style.color='#611232'" onmouseout="this.style.color='#9B2247'"><i class="bi bi-trash"></i></button></td>
       `;
       tbody.appendChild(tr);
 

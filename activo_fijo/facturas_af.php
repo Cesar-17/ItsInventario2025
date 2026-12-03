@@ -20,15 +20,15 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -41,7 +41,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-size: 14px;
             background: #FFFFFF;
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px;
             text-align: left;
@@ -49,17 +49,17 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .badge-almacenatec {
             display: inline-block;
             padding: 4px 12px;
@@ -72,7 +72,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
         .badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.emitida { background: #d1fae5; color: #059669; }
         .badge-almacenatec.cancelada { background: #fee2e2; color: #dc2626; }
-        .badge-almacenatec.partida_5000 { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.partida_5000 { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.licitacion { background: #d1fae5; color: #059669; }
         .card-header-almacenatec {
             display: flex;
@@ -88,10 +88,10 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
         .search-almacenatec {
             position: relative;
             display: inline-flex;
@@ -100,7 +100,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -109,12 +109,12 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             min-width: 200px;
         }
         .btn-almacenatec.ver {
-            background: rgba(11,45,107,.08);
-            color: #0B2D6B;
+            background: rgba(27,57,106,.08);
+            color: #1B396A;
             border: none;
             padding: 4px 10px;
             border-radius: 6px;
@@ -122,10 +122,10 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             font-weight: 600;
             cursor: pointer;
         }
-        .btn-almacenatec.ver:hover { background: #0B2D6B; color: #FFFFFF; }
+        .btn-almacenatec.ver:hover { background: #1B396A; color: #FFFFFF; }
         
         .btn-switch {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             border: none;
             padding: 9px 18px;
@@ -139,7 +139,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             align-items: center;
             gap: 6px;
         }
-        .btn-switch:hover { background: #071d46; color: #fff; }
+        .btn-switch:hover { background: #12274A; color: #fff; }
     </style>
 </head>
 <body>
@@ -173,7 +173,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Facturas AF</h1>
+                <h1><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Facturas AF</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; Activo Fijo &rsaquo; Facturas</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -184,7 +184,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 
         <main class="content">
             <div class="page-header">
-                <h2><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Facturas de Activo Fijo</h2>
+                <h2><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Facturas de Activo Fijo</h2>
                 <!-- BOTÓN PARA IR A REQUISICIONES -->
                 <a href="requisiciones_af.php" class="btn-switch">
                     <i class="bi bi-file-earmark-text"></i> Ir a Requisiciones
@@ -234,7 +234,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 <div class="modal fade" id="modalFactura" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-file-earmark-text me-2"></i>Detalle de Factura</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -277,7 +277,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             const tipo = f.tipo_compra || 'normal';
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${f.numero_factura || ''}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${f.numero_factura || ''}</span></td>
                 <td>${f.fecha || ''}</td>
                 <td>${f.cliente_nombre || ''}</td>
                 <td>${f.no_orden_compra || ''}</td>
@@ -305,11 +305,11 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 
                 let html = `
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
-                        <div style="background:#f8faff;padding:12px;border-radius:8px;border-left:3px solid #0B2D6B">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">N° Factura</div>
-                            <div style="font-weight:700;font-size:16px;color:#0B2D6B">${f.numero_factura || ''}</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #1B396A">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">N° Factura</div>
+                            <div style="font-weight:700;font-size:16px;color:#1B396A">${f.numero_factura || ''}</div>
                         </div>
-                        <div style="background:#f8faff;padding:12px;border-radius:8px;border-left:3px solid #c9973a">
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #A57F2C">
                             <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Fecha</div>
                             <div style="font-weight:600;font-size:15px">${f.fecha || ''}</div>
                         </div>
@@ -357,7 +357,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
                         <div style="display:flex;justify-content:flex-end;gap:30px;flex-wrap:wrap;">
                             <div><strong>Subtotal:</strong> $${Number(f.subtotal || 0).toFixed(2)}</div>
                             <div><strong>IVA:</strong> $${Number(f.iva || 0).toFixed(2)}</div>
-                            <div style="font-size:18px;color:#0B2D6B;"><strong>Total:</strong> $${Number(f.total || 0).toFixed(2)}</div>
+                            <div style="font-size:18px;color:#1B396A;"><strong>Total:</strong> $${Number(f.total || 0).toFixed(2)}</div>
                         </div>
                     </div>`;
 

@@ -36,7 +36,7 @@ try {
         }
         .form-section-title i { color: var(--c-primary); }
         .tipo-header {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             padding: 16px 24px;
             border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -76,7 +76,7 @@ try {
             color: var(--c-text-muted);
         }
         .btn-transferir {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             border: none;
             padding: 9px 18px;
@@ -88,7 +88,7 @@ try {
             text-decoration: none;
         }
         .btn-transferir:hover {
-            background: #0B2D6B;
+            background: #12274A;
             color: #fff;
         }
         .info-activo {

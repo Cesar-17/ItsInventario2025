@@ -37,16 +37,17 @@ $esAdmin = ($rol === 'admin');
     <link rel="stylesheet" href="../css/style.css">
     <style>
         :root {
-            --c-primary: #0B2D6B;
-            --c-primary-dk: #071d46;
-            --c-gold: #c9973a;
-            --c-accent: #B81C2E;
-            --c-bg: #F0F4F9;
+            --c-primary: #1B396A;
+            --c-primary-dk: #12274A;
+            --c-gold: #E6D194;
+            --c-gold-dk: #A57F2C;
+            --c-accent: #9B2247;
+            --c-bg: #F4F6F9;
             --c-surface: #FFFFFF;
             --c-border: #E2E8F0;
-            --c-text: #1E293B;
+            --c-text: #161A1D;
             --c-text-md: #475569;
-            --c-text-muted: #94A3B8;
+            --c-text-muted: #807E82;
             --radius-sm: 6px;
             --radius: 10px;
         }
@@ -62,7 +63,7 @@ $esAdmin = ($rol === 'admin');
 
         .home-hero {
             position: relative;
-            background: var(--c-primary);
+            background: linear-gradient(150deg, var(--c-primary) 0%, var(--c-primary-dk) 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -82,7 +83,7 @@ $esAdmin = ($rol === 'admin');
         }
         .hero-circle-1 { width: 420px; height: 420px; top: -120px; right: -120px; }
         .hero-circle-2 { width: 260px; height: 260px; bottom: -80px; left: -80px; }
-        .hero-circle-3 { width: 140px; height: 140px; bottom: 160px; right: 60px; background: rgba(185,28,46,.12); }
+        .hero-circle-3 { width: 140px; height: 140px; bottom: 160px; right: 60px; background: rgba(155,34,71,.16); }
 
         .hero-badge {
             position: relative;
@@ -234,7 +235,7 @@ $esAdmin = ($rol === 'admin');
             align-items: center;
             gap: 4px;
         }
-        .user-info .logout-btn:hover { background: #8f1522; }
+        .user-info .logout-btn:hover { background: #611232; }
 
         .module-cards {
             display: flex;
@@ -276,12 +277,12 @@ $esAdmin = ($rol === 'admin');
             font-size: 20px;
             flex-shrink: 0;
         }
-        .module-icon.blue { background: rgba(11,45,107,.1); color: var(--c-primary); }
-        .module-icon.red { background: rgba(184,28,46,.1); color: var(--c-accent); }
-        .module-icon.gold { background: rgba(201,151,58,.12); color: var(--c-gold); }
+        .module-icon.blue { background: rgba(27,57,106,.1); color: var(--c-primary); }
+        .module-icon.red { background: rgba(155,34,71,.1); color: var(--c-accent); }
+        .module-icon.gold { background: rgba(230,209,148,.40); color: var(--c-gold-dk); }
         .module-icon.green { background: rgba(5,150,105,.1); color: #059669; }
         .module-icon.gray { background: rgba(100,100,100,.1); color: #999; }
-        .module-icon.darkblue { background: rgba(11,45,107,.1); color: #0B2D6B; }
+        .module-icon.darkblue { background: rgba(27,57,106,.1); color: #1B396A; }
 
         .module-info { flex: 1; }
         .module-info h3 { font-size: 14px; font-weight: 600; color: var(--c-text); margin-bottom: 2px; }

@@ -10,7 +10,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0B2D6B">
+    <meta name="theme-color" content="#1B396A">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Buscar Activo — AlmacenaTec</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,16 +20,17 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <style>
         :root {
-            --c-primary: #0B2D6B;
-            --c-primary-dk: #071d46;
-            --c-gold: #c9973a;
-            --c-accent: #B81C2E;
-            --c-bg: #F0F4F9;
+            --c-primary: #1B396A;
+            --c-primary-dk: #12274A;
+            --c-gold: #E6D194;
+            --c-gold-dk: #A57F2C;
+            --c-accent: #9B2247;
+            --c-bg: #F4F6F9;
             --c-surface: #FFFFFF;
             --c-border: #E2E8F0;
-            --c-text: #1E293B;
+            --c-text: #161A1D;
             --c-text-md: #475569;
-            --c-text-muted: #94A3B8;
+            --c-text-muted: #807E82;
             --radius: 12px;
             --radius-sm: 8px;
         }
@@ -252,7 +253,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
             white-space: nowrap;
         }
         .activo-card .card-info .item i {
-            color: var(--c-gold);
+            color: var(--c-gold-dk);
             font-size: 13px;
             flex-shrink: 0;
         }

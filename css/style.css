@@ -1,32 +1,33 @@
 /* ============================================================
    ALMACENATEC — Sistema de Gestión de Inventario
-   TecNM Campus Saltillo · 2025
+   TecNM Campus Saltillo · 2026 (Identidad Oficial TecNM)
    ============================================================ */
 
 /* --- Variables de diseño (tokens) --- */
 :root {
-  /* Paleta institucional TecNM */
-  --c-primary:       #0B2D6B;   /* azul marino profundo */
-  --c-primary-dk:    #071d46;   /* azul más oscuro */
-  --c-primary-lt:    #1a4a9e;   /* azul medio */
-  --c-accent:        #B81C2E;   /* rojo institucional */
-  --c-accent-lt:     #e63040;
-  --c-gold:          #c9973a;   /* dorado suave */
+  /* Paleta institucional TecNM 2026 */
+  --c-primary:       #1B396A;   /* Pantone 294 C - Azul Marino TecNM */
+  --c-primary-dk:    #12274A;   /* Azul profundo para hover y degradados */
+  --c-primary-lt:    #274d8c;   /* Azul medio */
+  --c-accent:        #9B2247;   /* Pantone 7420 C - Guinda Gobierno */
+  --c-accent-lt:     #611232;   /* Pantone 7421 C - Guinda oscuro */
+  --c-gold:          #A57F2C;   /* Pantone 1255 C - Dorado institucional */
+  --c-gold-lt:       #E6D194;   /* Pantone 7402 C - Dorado arena (estilo botón M.A.I.T.S.) */
 
   /* Superficies */
-  --c-bg:            #F0F4F9;
+  --c-bg:            #F4F6F9;
   --c-card:          #FFFFFF;
   --c-border:        #E2E8F0;
   --c-border-dark:   #CBD5E1;
 
   /* Texto */
-  --c-text:          #1E293B;
+  --c-text:          #161A1D;   /* Pantone Neutral Black C */
   --c-text-md:       #475569;
-  --c-text-muted:    #94A3B8;
+  --c-text-muted:    #807E82;   /* Pantone Cool Gray 10 C */
 
   /* Estados */
-  --c-success:       #16a34a;
-  --c-warning:       #d97706;
+  --c-success:       #1e5b4f;   /* Pantone 626 C - Verde institucional */
+  --c-warning:       #A57F2C;   /* Pantone 1255 C */
   --c-danger:        var(--c-accent);
   --c-info:          var(--c-primary-lt);
 
@@ -94,7 +95,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 100vh;
   z-index: 200;
   transition: transform .3s cubic-bezier(.4,0,.2,1), width .3s;
-  box-shadow: 3px 0 16px rgba(7,29,70,.25);
+  box-shadow: 3px 0 16px rgba(18,39,74,.25);
   overflow: hidden;
 }
 
@@ -106,7 +107,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Encabezado del sidebar */
 .sidebar-header {
   padding: 20px 18px 16px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.10);
   flex-shrink: 0;
 }
 
@@ -120,12 +121,12 @@ h1, h2, h3, h4, h5, h6 {
 .logo-mark {
   width: 40px; height: 40px;
   border-radius: 11px;
-  background: var(--c-accent);
+  background: var(--c-gold-lt);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-brand);
-  font-weight: 800; font-size: 14px; color: #fff;
+  font-weight: 800; font-size: 14px; color: var(--c-primary);
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(184,28,46,.45);
+  box-shadow: 0 3px 10px rgba(0,0,0,.20);
   letter-spacing: -.5px;
 }
 
@@ -138,8 +139,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .logo-sub {
-  font-size: 10px; font-weight: 500;
-  color: rgba(255,255,255,.45);
+  font-size: 10px; font-weight: 600;
+  color: var(--c-gold-lt);
   letter-spacing: .8px;
   text-transform: uppercase;
 }
@@ -153,12 +154,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .sidebar-nav::-webkit-scrollbar { width: 4px; }
 .sidebar-nav::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,.15); border-radius: 2px;
+  background: rgba(255,255,255,.18); border-radius: 2px;
 }
 
 .nav-section {
   font-size: 9.5px; font-weight: 700;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.40);
   letter-spacing: 1.4px;
   text-transform: uppercase;
   padding: 14px 10px 5px;
@@ -171,7 +172,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  color: rgba(255,255,255,.68);
+  color: rgba(255,255,255,.78);
   font-size: 13.5px; font-weight: 500;
   transition: all .18s;
   margin-bottom: 2px;
@@ -186,25 +187,25 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .sidebar-link:hover {
-  background: rgba(255,255,255,.10);
+  background: rgba(255,255,255,.12);
   color: #fff;
 }
 
 .sidebar-link.active {
-  background: rgba(255,255,255,.13);
+  background: rgba(255,255,255,.15);
   color: #fff; font-weight: 600;
-  border-left: 3px solid var(--c-gold);
+  border-left: 3px solid var(--c-gold-lt);
   padding-left: 9px;
 }
 
-.sidebar-link.active i { color: var(--c-gold); }
+.sidebar-link.active i { color: var(--c-gold-lt); }
 
 /* Pie del sidebar */
 .sidebar-footer {
   padding: 14px 18px;
-  border-top: 1px solid rgba(255,255,255,.07);
+  border-top: 1px solid rgba(255,255,255,.08);
   font-size: 10.5px;
-  color: rgba(255,255,255,.28);
+  color: rgba(255,255,255,.40);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -229,7 +230,7 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar-overlay {
   display: none;
   position: fixed; inset: 0;
-  background: rgba(0,0,0,.45);
+  background: rgba(22,26,29,.45);
   z-index: 199;
   backdrop-filter: blur(2px);
 }
@@ -240,7 +241,7 @@ h1, h2, h3, h4, h5, h6 {
 .topbar {
   height: var(--topbar-h);
   background: var(--c-card);
-  border-bottom: 1px solid var(--c-border);
+  border-bottom: 2px solid var(--c-gold-lt);
   display: flex; align-items: center;
   padding: 0 24px; gap: 16px;
   position: sticky; top: 0; z-index: 100;
@@ -250,21 +251,21 @@ h1, h2, h3, h4, h5, h6 {
 .topbar-toggle {
   background: none; border: none;
   cursor: pointer;
-  color: var(--c-text-md);
+  color: var(--c-primary);
   padding: 6px; border-radius: var(--radius-sm);
   display: flex; align-items: center;
   transition: all .2s; flex-shrink: 0;
 }
 
 .topbar-toggle:hover {
-  background: var(--c-bg); color: var(--c-text);
+  background: var(--c-bg); color: var(--c-primary-dk);
 }
 
 .topbar-info { flex: 1; min-width: 0; }
 
 .topbar-info h1 {
   font-size: 17px; font-weight: 700;
-  color: var(--c-text);
+  color: var(--c-primary);
   font-family: var(--font-brand);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -275,16 +276,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .topbar-breadcrumb a {
-  color: var(--c-primary-lt);
+  color: var(--c-primary);
+  font-weight: 500;
   transition: color .15s;
 }
-.topbar-breadcrumb a:hover { color: var(--c-primary); }
+.topbar-breadcrumb a:hover { color: var(--c-gold); }
 
 .topbar-badge {
-  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-lt));
+  background: var(--c-primary);
   color: #fff;
   font-size: 11px; font-weight: 600;
-  padding: 5px 13px; border-radius: 20px;
+  padding: 5px 14px; border-radius: 20px;
   letter-spacing: .3px; white-space: nowrap;
   flex-shrink: 0;
 }
@@ -309,7 +311,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .page-header h2 {
   font-size: 19px; font-weight: 700;
-  color: var(--c-text);
+  color: var(--c-primary);
 }
 
 /* ============================================================
@@ -334,7 +336,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .card-panel-header h3 {
   font-size: 14px; font-weight: 700;
-  color: var(--c-text);
+  color: var(--c-primary);
 }
 
 .card-panel-body { padding: 20px 22px; }
@@ -369,7 +371,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .table tbody tr { transition: background .12s; }
-.table tbody tr:hover { background: #f5f8ff !important; }
+.table tbody tr:hover { background: #f4f7fc !important; }
 
 /* ============================================================
    BUTTONS (custom — no conflicto con Bootstrap)
@@ -391,13 +393,13 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--c-primary-dk);
   color: #fff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(11,45,107,.35);
+  box-shadow: 0 4px 14px rgba(27,57,106,.32);
 }
 
 .btn-accent-brand {
-  background: var(--c-accent);
-  color: #fff !important;
-  border: none;
+  background: var(--c-gold-lt);
+  color: var(--c-text) !important;
+  border: 1px solid #d4bc79;
   padding: 9px 18px;
   border-radius: var(--radius-sm);
   font-size: 13.5px; font-weight: 600;
@@ -408,7 +410,9 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: none;
 }
 .btn-accent-brand:hover {
-  background: #9a1525; color: #fff;
+  background: #dcc27a;
+  color: var(--c-text) !important;
+  transform: translateY(-1px);
 }
 
 .btn-outline-brand {
@@ -430,7 +434,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Botones pequeños para tablas */
 .btn-tbl-view {
-  background: rgba(11,45,107,.08);
+  background: rgba(27,57,106,.09);
   color: var(--c-primary) !important;
   border: none; padding: 4px 10px;
   border-radius: 5px; font-size: 12px; font-weight: 600;
@@ -440,7 +444,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-tbl-view:hover { background: var(--c-primary); color: #fff !important; }
 
 .btn-tbl-danger {
-  background: rgba(184,28,46,.08);
+  background: rgba(155,34,71,.09);
   color: var(--c-accent) !important;
   border: none; padding: 4px 10px;
   border-radius: 5px; font-size: 12px; font-weight: 600;
@@ -450,7 +454,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-tbl-danger:hover { background: var(--c-accent); color: #fff !important; }
 
 .btn-tbl-neutral {
-  background: rgba(100,116,139,.1);
+  background: rgba(128,126,130,.12);
   color: var(--c-text-md) !important;
   border: none; padding: 4px 10px;
   border-radius: 5px; font-size: 12px; font-weight: 600;
@@ -460,7 +464,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-tbl-neutral:hover { background: var(--c-text-md); color: #fff !important; }
 
 .btn-tbl-success {
-  background: rgba(22,163,74,.08);
+  background: rgba(30,91,79,.10);
   color: var(--c-success) !important;
   border: none; padding: 4px 10px;
   border-radius: 5px; font-size: 12px; font-weight: 600;
@@ -498,8 +502,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: var(--c-primary-lt) !important;
-  box-shadow: 0 0 0 3px rgba(26,74,158,.12) !important;
+  border-color: var(--c-primary) !important;
+  box-shadow: 0 0 0 3px rgba(27,57,106,.12) !important;
   outline: none !important;
 }
 
@@ -508,24 +512,24 @@ h1, h2, h3, h4, h5, h6 {
    ============================================================ */
 .badge-active {
   display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(22,163,74,.12); color: #15803d;
+  background: rgba(30,91,79,.12); color: #1e5b4f;
   padding: 3px 9px; border-radius: 20px;
   font-size: 11.5px; font-weight: 600;
 }
 .badge-inactive {
   display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(184,28,46,.1); color: var(--c-accent);
+  background: rgba(155,34,71,.1); color: var(--c-accent);
   padding: 3px 9px; border-radius: 20px;
   font-size: 11.5px; font-weight: 600;
 }
 .badge-pending {
-  background: rgba(217,119,6,.12); color: #b45309;
+  background: rgba(230,209,148,.45); color: #7a5c18;
   padding: 3px 9px; border-radius: 20px;
   font-size: 11.5px; font-weight: 600;
   display: inline-block;
 }
 .badge-received {
-  background: rgba(22,163,74,.12); color: #15803d;
+  background: rgba(30,91,79,.12); color: #1e5b4f;
   padding: 3px 9px; border-radius: 20px;
   font-size: 11.5px; font-weight: 600;
   display: inline-block;
@@ -545,7 +549,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff !important;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
   padding: 16px 22px !important;
-  border-bottom: none !important;
+  border-bottom: 3px solid var(--c-gold-lt) !important;
 }
 
 .modal-title {
@@ -583,7 +587,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: .3s; border-radius: 50%;
   box-shadow: 0 1px 4px rgba(0,0,0,.2);
 }
-input:checked + .slider { background-color: var(--c-primary-lt); }
+input:checked + .slider { background-color: var(--c-primary); }
 input:checked + .slider:before { transform: translateX(22px); }
 
 /* ============================================================
@@ -591,7 +595,7 @@ input:checked + .slider:before { transform: translateX(22px); }
    ============================================================ */
 .error {
   border: 2px solid var(--c-accent) !important;
-  background-color: rgba(184,28,46,.05) !important;
+  background-color: rgba(155,34,71,.05) !important;
 }
 
 /* ============================================================
@@ -611,7 +615,7 @@ body.home-page {
 .home-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(150deg, var(--c-primary) 0%, var(--c-primary-dk) 55%, #040f28 100%);
+  background: linear-gradient(150deg, var(--c-primary) 0%, var(--c-primary-dk) 60%, #0b1933 100%);
   display: flex; align-items: center; justify-content: center;
   padding: 56px 48px;
 }
@@ -627,12 +631,12 @@ body.home-page {
 .hero-deco-1 {
   position: absolute; top: -100px; right: -100px;
   width: 360px; height: 360px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,151,58,.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(230,209,148,.18) 0%, transparent 70%);
 }
 .hero-deco-2 {
   position: absolute; bottom: -80px; left: -80px;
   width: 280px; height: 280px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(184,28,46,.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(155,34,71,.18) 0%, transparent 70%);
 }
 .hero-deco-3 {
   position: absolute; top: 40%; right: 8%;
@@ -653,7 +657,7 @@ body.home-page {
   backdrop-filter: blur(10px);
   border-radius: 30px; padding: 6px 16px;
   font-size: 12px; font-weight: 600;
-  color: rgba(255,255,255,.88);
+  color: rgba(255,255,255,.90);
   letter-spacing: .4px; margin-bottom: 28px;
 }
 
@@ -664,17 +668,17 @@ body.home-page {
   line-height: 1; margin-bottom: 14px;
 }
 
-.hero-title .accent { color: var(--c-gold); }
+.hero-title .accent { color: var(--c-gold-lt); }
 
 .hero-subtitle {
-  font-size: 15px; color: rgba(255,255,255,.6);
+  font-size: 15px; color: rgba(255,255,255,.68);
   font-weight: 400; letter-spacing: .3px;
   margin-bottom: 36px; line-height: 1.6;
 }
 
 .hero-divider {
   width: 56px; height: 3px;
-  background: linear-gradient(90deg, var(--c-accent), var(--c-gold));
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-lt));
   border-radius: 2px; margin: 0 auto 32px;
 }
 
@@ -687,11 +691,11 @@ body.home-page {
 }
 .hero-stat-num {
   font-family: var(--font-brand);
-  font-size: 26px; font-weight: 800; color: #fff;
+  font-size: 26px; font-weight: 800; color: var(--c-gold-lt);
   line-height: 1;
 }
 .hero-stat-lbl {
-  font-size: 11px; color: rgba(255,255,255,.45);
+  font-size: 11px; color: rgba(255,255,255,.55);
   text-transform: uppercase; letter-spacing: .8px; margin-top: 3px;
 }
 
@@ -706,6 +710,7 @@ body.home-page {
 
 .home-panel-inner h2 {
   font-size: 26px; font-weight: 800; margin-bottom: 6px;
+  color: var(--c-primary);
 }
 .home-panel-intro {
   font-size: 14px; color: var(--c-text-muted); margin-bottom: 32px;
@@ -725,8 +730,8 @@ body.home-page {
 }
 
 .module-card:hover {
-  border-color: var(--c-primary-lt);
-  background: #f5f8ff;
+  border-color: var(--c-primary);
+  background: #f4f7fc;
   transform: translateX(5px);
   box-shadow: var(--shadow);
   color: var(--c-text);
@@ -737,12 +742,12 @@ body.home-page {
   display: flex; align-items: center; justify-content: center;
   font-size: 21px; flex-shrink: 0;
 }
-.module-icon.blue { background: rgba(11,45,107,.1); color: var(--c-primary); }
-.module-icon.red  { background: rgba(184,28,46,.1);  color: var(--c-accent);  }
-.module-icon.gold { background: rgba(201,151,58,.12); color: var(--c-gold);   }
+.module-icon.blue { background: rgba(27,57,106,.10); color: var(--c-primary); }
+.module-icon.red  { background: rgba(155,34,71,.10); color: var(--c-accent);  }
+.module-icon.gold { background: rgba(230,209,148,.40); color: var(--c-gold);  }
 
 .module-info { flex: 1; }
-.module-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.module-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; color: var(--c-primary); }
 .module-info p  { font-size: 12px; color: var(--c-text-muted); }
 
 .module-arrow {
@@ -827,7 +832,7 @@ body.home-page {
 }
 
 /* ============================================================
-   ESTILOS UNIFICADOS PARA TABLAS - PALETA LOGIN
+   ESTILOS UNIFICADOS PARA TABLAS - PALETA OFICIAL TECNM
    ============================================================ */
 
 /* ── Títulos de tablas ── */
@@ -835,17 +840,17 @@ body.home-page {
     font-family: 'Poppins', sans-serif;
     font-size: 20px;
     font-weight: 700;
-    color: #0B2D6B;
+    color: #1B396A;
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 10px;
     padding-bottom: 10px;
-    border-bottom: 3px solid #c9973a;
+    border-bottom: 3px solid #E6D194;
 }
 
 .tabla-titulo i {
-    color: #c9973a;
+    color: #A57F2C;
     font-size: 24px;
 }
 
@@ -868,7 +873,7 @@ body.home-page {
 }
 
 .table-almacenatec thead {
-    background: #0B2D6B;
+    background: #1B396A;
     color: #FFFFFF;
 }
 
@@ -879,24 +884,24 @@ body.home-page {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 3px solid #c9973a;
+    border-bottom: 3px solid #E6D194;
     white-space: nowrap;
 }
 
 .table-almacenatec thead th i {
     margin-right: 6px;
-    color: #c9973a;
+    color: #E6D194;
 }
 
 .table-almacenatec tbody td {
     padding: 10px 16px;
     border-bottom: 1px solid #E2E8F0;
-    color: #1E293B;
+    color: #161A1D;
     vertical-align: middle;
 }
 
 .table-almacenatec tbody tr:hover {
-    background: #F0F4F9;
+    background: #F4F6F9;
 }
 
 .table-almacenatec tbody tr:last-child td {
@@ -915,53 +920,53 @@ body.home-page {
 }
 
 .badge-almacenatec.activo {
-    background: #d1fae5;
-    color: #059669;
+    background: rgba(30,91,79,.14);
+    color: #1e5b4f;
 }
 
 .badge-almacenatec.inactivo {
-    background: #fee2e2;
-    color: #dc2626;
+    background: rgba(155,34,71,.12);
+    color: #9B2247;
 }
 
 .badge-almacenatec.pendiente {
-    background: #fef3c7;
-    color: #d97706;
+    background: rgba(230,209,148,.45);
+    color: #7a5c18;
 }
 
 .badge-almacenatec.entregado {
-    background: #d1fae5;
-    color: #059669;
+    background: rgba(30,91,79,.14);
+    color: #1e5b4f;
 }
 
 .badge-almacenatec.pagado {
-    background: #dbeafe;
-    color: #0B2D6B;
+    background: rgba(27,57,106,.12);
+    color: #1B396A;
 }
 
 .badge-almacenatec.autorizada {
-    background: #dbeafe;
-    color: #0B2D6B;
+    background: rgba(27,57,106,.12);
+    color: #1B396A;
 }
 
 .badge-almacenatec.cancelada {
-    background: #fee2e2;
-    color: #dc2626;
+    background: rgba(155,34,71,.12);
+    color: #9B2247;
 }
 
 .badge-almacenatec.aprobada {
-    background: #dbeafe;
-    color: #0B2D6B;
+    background: rgba(27,57,106,.12);
+    color: #1B396A;
 }
 
 .badge-almacenatec.rechazada {
-    background: #fee2e2;
-    color: #dc2626;
+    background: rgba(155,34,71,.12);
+    color: #9B2247;
 }
 
 .badge-almacenatec.orden_generada {
-    background: #d1fae5;
-    color: #059669;
+    background: rgba(30,91,79,.14);
+    color: #1e5b4f;
 }
 
 /* ── Botones de acción en tablas ── */
@@ -980,62 +985,62 @@ body.home-page {
 }
 
 .btn-almacenatec.ver {
-    background: rgba(11,45,107,.08);
-    color: #0B2D6B;
+    background: rgba(27,57,106,.09);
+    color: #1B396A;
 }
 
 .btn-almacenatec.ver:hover {
-    background: #0B2D6B;
+    background: #1B396A;
     color: #FFFFFF;
 }
 
 .btn-almacenatec.editar {
-    background: rgba(11,45,107,.08);
-    color: #0B2D6B;
+    background: rgba(27,57,106,.09);
+    color: #1B396A;
 }
 
 .btn-almacenatec.editar:hover {
-    background: #0B2D6B;
+    background: #1B396A;
     color: #FFFFFF;
 }
 
 .btn-almacenatec.eliminar {
-    background: rgba(184,28,46,.08);
-    color: #B81C2E;
+    background: rgba(155,34,71,.09);
+    color: #9B2247;
 }
 
 .btn-almacenatec.eliminar:hover {
-    background: #B81C2E;
+    background: #9B2247;
     color: #FFFFFF;
 }
 
 .btn-almacenatec.success {
-    background: rgba(5,150,105,.08);
-    color: #059669;
+    background: rgba(30,91,79,.10);
+    color: #1e5b4f;
 }
 
 .btn-almacenatec.success:hover {
-    background: #059669;
+    background: #1e5b4f;
     color: #FFFFFF;
 }
 
 .btn-almacenatec.warning {
-    background: rgba(217,119,6,.08);
-    color: #d97706;
+    background: rgba(230,209,148,.45);
+    color: #7a5c18;
 }
 
 .btn-almacenatec.warning:hover {
-    background: #d97706;
+    background: #A57F2C;
     color: #FFFFFF;
 }
 
 .btn-almacenatec.info {
-    background: rgba(11,45,107,.08);
-    color: #0B2D6B;
+    background: rgba(27,57,106,.09);
+    color: #1B396A;
 }
 
 .btn-almacenatec.info:hover {
-    background: #0B2D6B;
+    background: #1B396A;
     color: #FFFFFF;
 }
 
@@ -1052,7 +1057,7 @@ body.home-page {
     flex-wrap: wrap;
     align-items: center;
     padding: 12px 16px;
-    background: #F0F4F9;
+    background: #F4F6F9;
     border-radius: 8px;
     margin-bottom: 16px;
 }
@@ -1070,14 +1075,14 @@ body.home-page {
 }
 
 .filtros-almacenatec .btn-filtro:hover {
-    border-color: #0B2D6B;
-    color: #0B2D6B;
+    border-color: #1B396A;
+    color: #1B396A;
 }
 
 .filtros-almacenatec .btn-filtro.active {
-    background: #0B2D6B;
+    background: #1B396A;
     color: #FFFFFF;
-    border-color: #0B2D6B;
+    border-color: #1B396A;
 }
 
 /* ── Búsqueda ── */
@@ -1090,7 +1095,7 @@ body.home-page {
 .search-almacenatec i {
     position: absolute;
     left: 12px;
-    color: #94A3B8;
+    color: #807E82;
 }
 
 .search-almacenatec input {
@@ -1100,15 +1105,15 @@ body.home-page {
     font-size: 13px;
     font-family: 'Inter', sans-serif;
     background: #FFFFFF;
-    color: #1E293B;
+    color: #161A1D;
     transition: border-color 0.2s;
     min-width: 200px;
 }
 
 .search-almacenatec input:focus {
     outline: none;
-    border-color: #0B2D6B;
-    box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+    border-color: #1B396A;
+    box-shadow: 0 0 0 3px rgba(27,57,106,.12);
 }
 
 /* ── Título de sección en tarjetas ── */
@@ -1127,12 +1132,12 @@ body.home-page {
     font-family: 'Poppins', sans-serif;
     font-size: 15px;
     font-weight: 700;
-    color: #0B2D6B;
+    color: #1B396A;
     margin: 0;
 }
 
 .card-header-almacenatec h3 i {
-    color: #c9973a;
+    color: #A57F2C;
     margin-right: 8px;
 }
 

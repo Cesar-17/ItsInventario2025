@@ -226,7 +226,7 @@
       pdfEl.style.cssText='font-family:Arial,Helvetica,sans-serif;color:#222;position:relative;min-height:297mm;padding:20mm;box-sizing:border-box;';
       pdfEl.innerHTML=`<img src="../media/hoja_membretada_final.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;" />
 <div style="background:rgba(255,255,255,.9);padding:10mm;border-radius:5px;margin-top:60mm;">
-  <div style="text-align:center;margin-bottom:12px"><h2 style="margin:0;color:#0B2D6B">AlmacenaTec</h2>
+  <div style="text-align:center;margin-bottom:12px"><h2 style="margin:0;color:#1B396A">AlmacenaTec</h2>
   <div style="font-size:12px;color:#666">Orden de Compra — TecNM Campus Saltillo</div>
   <div style="margin-top:10px;font-size:13px;color:#333"><strong>No. Orden:</strong> ${numero2} &nbsp;·&nbsp; <strong>Fecha:</strong> ${o.fecha||''}</div>
   <hr style="border:none;border-top:1px solid #ddd;margin:10px 0"></div>
@@ -236,7 +236,7 @@
       if(o.detalles&&o.detalles.length){
         let rows='';let idx=1;
         for(const d of o.detalles){const precio=d.precio||d.precio_unitario||'';rows+=`<tr style="border-bottom:1px solid #eee"><td style="padding:6px">${idx++}</td><td style="padding:6px">${d.producto_id?(d.codigo_barras||d.producto_id):''}</td><td style="padding:6px">${d.descripcion||''}</td><td style="padding:6px;text-align:right">${d.cantidad||''}</td><td style="padding:6px">${d.unidad||''}</td><td style="padding:6px;text-align:right">${precio}</td><td style="padding:6px;text-align:right">${d.importe||''}</td></tr>`;}
-        pdfEl.innerHTML+=`<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px"><thead><tr style="background:#0B2D6B;color:#fff"><th style="padding:8px">#</th><th style="padding:8px">Producto</th><th style="padding:8px">Descripción</th><th style="padding:8px;text-align:right">Cantidad</th><th style="padding:8px">Unidad</th><th style="padding:8px;text-align:right">Precio</th><th style="padding:8px;text-align:right">Importe</th></tr></thead><tbody>${rows}</tbody></table>`;
+        pdfEl.innerHTML+=`<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px"><thead><tr style="background:#1B396A;color:#fff"><th style="padding:8px">#</th><th style="padding:8px">Producto</th><th style="padding:8px">Descripción</th><th style="padding:8px;text-align:right">Cantidad</th><th style="padding:8px">Unidad</th><th style="padding:8px;text-align:right">Precio</th><th style="padding:8px;text-align:right">Importe</th></tr></thead><tbody>${rows}</tbody></table>`;
       }
       pdfEl.innerHTML+=`<p style="margin-top:14px;font-size:14px"><strong>Total: $${o.total||''}</strong></p></div>`;
       async function ensureHtml2Pdf(){if(typeof html2pdf!=='undefined')return;return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/html2pdf.js@0.9.3/dist/html2pdf.bundle.min.js';s.onload=()=>resolve();s.onerror=()=>reject(new Error('no se pudo cargar html2pdf'));document.head.appendChild(s);});}

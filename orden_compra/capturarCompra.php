@@ -38,8 +38,8 @@ $unidades      = getUnidadesMedida($pdo);
 
     /* Total en tiempo real */
     .total-bar {
-      background: #f0f5ff;
-      border: 1.5px solid rgba(11,45,107,.15);
+      background: #F4F6F9;
+      border: 1.5px solid rgba(27,57,106,.15);
       border-radius: var(--radius);
       padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between;

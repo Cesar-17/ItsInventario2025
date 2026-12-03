@@ -25,15 +25,15 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -46,7 +46,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-size: 14px;
             background: #FFFFFF;
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px;
             text-align: left;
@@ -54,17 +54,17 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
         .card-header-almacenatec {
             display: flex;
@@ -80,10 +80,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
         .search-almacenatec {
             position: relative;
             display: inline-flex;
@@ -92,7 +92,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -101,13 +101,13 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
             outline: none;
-            border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
         .badge-almacenatec {
             display: inline-block;
@@ -120,10 +120,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         }
         .badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.entregado { background: #d1fae5; color: #059669; }
-        .badge-almacenatec.pagado { background: #dbeafe; color: #0B2D6B; }
-        .badge-almacenatec.autorizada { background: #dbeafe; color: #0B2D6B; }
-        .badge-almacenatec.cancelada { background: #fee2e2; color: #dc2626; }
-        .badge-almacenatec.factura-pendiente { background: #fee2e2; color: #dc2626; }
+        .badge-almacenatec.pagado { background: rgba(27,57,106,.12); color: #1B396A; }
+        .badge-almacenatec.autorizada { background: rgba(27,57,106,.12); color: #1B396A; }
+        .badge-almacenatec.cancelada { background: rgba(155,34,71,.12); color: #9B2247; }
+        .badge-almacenatec.factura-pendiente { background: rgba(155,34,71,.12); color: #9B2247; }
         .btn-almacenatec {
             display: inline-flex;
             align-items: center;
@@ -138,17 +138,17 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             text-decoration: none;
         }
         .btn-almacenatec.finanzas {
-            background: rgba(11,45,107,.08);
-            color: #0B2D6B;
+            background: rgba(27,57,106,.08);
+            color: #1B396A;
         }
-        .btn-almacenatec.finanzas:hover { background: #0B2D6B; color: #FFFFFF; }
+        .btn-almacenatec.finanzas:hover { background: #1B396A; color: #FFFFFF; }
         .btn-almacenatec.detalles {
             background: rgba(217,119,6,.08);
             color: #d97706;
         }
         .btn-almacenatec.detalles:hover { background: #d97706; color: #FFFFFF; }
         .btn-azul-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -164,10 +164,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             font-family: 'Poppins', sans-serif;
         }
         .btn-azul-almacenatec:hover {
-            background: #071d46;
+            background: #12274A;
             color: #FFFFFF;
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(11,45,107,.35);
+            box-shadow: 0 4px 14px rgba(27,57,106,.35);
         }
         .switch {
             position: relative;
@@ -201,8 +201,8 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         .switch.disabled .slider { cursor: not-allowed; }
         .badge-admin {
             font-size: 10px;
-            background: #dbeafe;
-            color: #0B2D6B;
+            background: rgba(27,57,106,.12);
+            color: #1B396A;
             padding: 2px 8px;
             border-radius: 12px;
             font-weight: 600;
@@ -217,12 +217,12 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         }
         .texto-sin-factura {
             font-size: 11px;
-            color: #dc2626;
+            color: #9B2247;
             font-weight: 600;
         }
         .fecha-pago {
             font-size: 11px;
-            color: #0B2D6B;
+            color: #1B396A;
             font-weight: 600;
             display: block;
             margin-top: 2px;
@@ -288,7 +288,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-cart-check me-2" style="color:#0B2D6B"></i>Compras</h1>
+                <h1><i class="bi bi-cart-check me-2" style="color:#1B396A"></i>Compras</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; Almacén General &rsaquo; Compras</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -300,7 +300,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 
         <main class="content">
             <div class="page-header">
-                <h2><i class="bi bi-cart-check me-2" style="color:#0B2D6B"></i>Control de Compras</h2>
+                <h2><i class="bi bi-cart-check me-2" style="color:#1B396A"></i>Control de Compras</h2>
             </div>
 
             <div class="tabla-titulo">
@@ -346,7 +346,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 <div class="modal fade" id="modalFinanzas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-coin me-2"></i>Finanzas</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -362,7 +362,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 <div class="modal fade" id="modalDetalles" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-info-circle me-2"></i>Detalles de la Compra</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -435,14 +435,14 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             // Factura: pendiente o número
             let facturaHtml = '';
             if (tieneFactura) {
-                facturaHtml = `<span style="font-weight:600;color:#0B2D6B">${c.no_factura}</span>`;
+                facturaHtml = `<span style="font-weight:600;color:#1B396A">${c.no_factura}</span>`;
             } else {
                 facturaHtml = `<span class="badge-almacenatec factura-pendiente"><i class="bi bi-exclamation-circle me-1"></i>Factura Pendiente</span>`;
             }
 
             tr.innerHTML = `
                 <td>
-                    <span style="font-weight:600;color:#0B2D6B">${c.no_orden_compra || ''}</span>
+                    <span style="font-weight:600;color:#1B396A">${c.no_orden_compra || ''}</span>
                     <br><small class="badge-almacenatec ${ordenEstatusClass}">${estatusLabels[c.orden_estatus] || c.orden_estatus}</small>
                 </td>
                 <td>${facturaHtml}</td>
@@ -542,22 +542,22 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 
                 let html = `
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #0B2D6B">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">No. Orden</div>
-                            <div style="font-weight:700;font-size:16px;color:#0B2D6B">${c.no_orden_compra || ''}</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #1B396A">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">No. Orden</div>
+                            <div style="font-weight:700;font-size:16px;color:#1B396A">${c.no_orden_compra || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #c9973a">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">No. Factura</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #A57F2C">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">No. Factura</div>
                             <div style="font-weight:600;font-size:15px">${c.no_factura || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid ${c.entregado ? '#059669' : '#d97706'}">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Entregado</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid ${c.entregado ? '#059669' : '#d97706'}">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Entregado</div>
                             <div>${c.entregado ? '✅ Sí' : '❌ No'}</div>
                         </div>
                     </div>
                     <table style="width:100%;font-size:13px;margin-bottom:12px">
-                        <tr><td style="padding:5px 0;color:#94A3B8;width:150px">Descripción</td><td>${c.descripcion || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Área Solicitante</td><td>${c.area_solicitante || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82;width:150px">Descripción</td><td>${c.descripcion || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Área Solicitante</td><td>${c.area_solicitante || ''}</td></tr>
                     </table>
                     <hr style="border-color:#E2E8F0">
                     <h6><i class="bi bi-coin me-1"></i>Finanzas</h6>
@@ -569,7 +569,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                                 <span class="slider"></span>
                             </label>
                             <span class="badge-almacenatec ${pagado ? 'pagado' : 'pendiente'}">${pagado ? '✅ Pagado' : '⏳ Pendiente'}</span>
-                            ${pagado && f.fecha_pago ? `<br><small style="font-size:11px;color:#0B2D6B;"><i class="bi bi-clock me-1"></i>${new Date(f.fecha_pago).toLocaleString('es-MX')}</small>` : ''}
+                            ${pagado && f.fecha_pago ? `<br><small style="font-size:11px;color:#1B396A;"><i class="bi bi-clock me-1"></i>${new Date(f.fecha_pago).toLocaleString('es-MX')}</small>` : ''}
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Fecha de Pago</label>
@@ -621,16 +621,16 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                         <small>Información completa de la orden y sus artículos.</small>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px">
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #0B2D6B">
-                            <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">No. Orden</div>
-                            <div style="font-weight:700;font-size:14px;color:#0B2D6B">${orden.no_orden_compra || ''}</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #1B396A">
+                            <div style="font-size:10px;font-weight:700;color:#807E82;text-transform:uppercase;">No. Orden</div>
+                            <div style="font-weight:700;font-size:14px;color:#1B396A">${orden.no_orden_compra || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #c9973a">
-                            <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Fecha</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #A57F2C">
+                            <div style="font-size:10px;font-weight:700;color:#807E82;text-transform:uppercase;">Fecha</div>
                             <div style="font-weight:600;font-size:14px">${orden.fecha || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #B81C2E">
-                            <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Proveedor</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #9B2247">
+                            <div style="font-size:10px;font-weight:700;color:#807E82;text-transform:uppercase;">Proveedor</div>
                             <div style="font-weight:600;font-size:14px">${orden.proveedor || ''}</div>
                         </div>
                     </div>
@@ -679,17 +679,17 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                         <div style="display:flex;justify-content:flex-end;gap:30px;flex-wrap:wrap;">
                             <div><strong>Subtotal:</strong> $${Number(orden.subtotal || 0).toFixed(2)}</div>
                             <div><strong>IVA:</strong> $${Number(orden.iva || 0).toFixed(2)}</div>
-                            <div style="font-size:18px;color:#0B2D6B;"><strong>Total:</strong> $${Number(orden.total || 0).toFixed(2)}</div>
+                            <div style="font-size:18px;color:#1B396A;"><strong>Total:</strong> $${Number(orden.total || 0).toFixed(2)}</div>
                         </div>
                     </div>
-                    <div style="margin-top:12px;padding:12px;background:#F0F4F9;border-radius:8px;border-left:4px solid ${estadoColor};">
+                    <div style="margin-top:12px;padding:12px;background:#F4F6F9;border-radius:8px;border-left:4px solid ${estadoColor};">
                         <div style="font-size:12px;color:#475569;">
                             <i class="bi bi-info-circle me-1"></i>
                             <strong>Información de la compra:</strong><br>
                             <span style="display:inline-block;margin-top:4px;">
                                 ${estadoCompra} | ${estadoEntrega} | ${estadoPago}
                             </span>
-                            ${pagado && orden.fecha_pago ? `<br><span style="color:#0B2D6B;font-weight:600;"><i class="bi bi-clock me-1"></i>Fecha de pago: ${new Date(orden.fecha_pago).toLocaleString('es-MX')}</span>` : ''}
+                            ${pagado && orden.fecha_pago ? `<br><span style="color:#1B396A;font-weight:600;"><i class="bi bi-clock me-1"></i>Fecha de pago: ${new Date(orden.fecha_pago).toLocaleString('es-MX')}</span>` : ''}
                             ${tieneCompra && entregado && pagado ? '<br><span style="color:#059669;font-weight:600;">🎯 PROCESO COMPLETADO</span>' : ''}
                             ${tieneCompra && entregado && !pagado ? '<br><span style="color:#d97706;font-weight:600;">⏳ PENDIENTE DE PAGO</span>' : ''}
                             ${tieneCompra && !entregado ? '<br><span style="color:#dc2626;font-weight:600;">⏳ PENDIENTE DE ENTREGA</span>' : ''}

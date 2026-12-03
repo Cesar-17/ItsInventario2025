@@ -22,7 +22,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         .badge-tipo {
             display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;
         }
-        .badge-tipo.pc { background: #dbeafe; color: #0b2d6b; }
+        .badge-tipo.pc { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-tipo.laptop { background: #d1fae5; color: #059669; }
         .badge-tipo.aire { background: #fef3c7; color: #d97706; }
         .badge-tipo.otro { background: #e5e7eb; color: #6b7280; }
@@ -36,16 +36,16 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
         .tabla-titulo i {
-            color: #c9973a;
+            color: #A57F2C;
             font-size: 22px;
         }
         .tabla-titulo small {
@@ -64,16 +64,16 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
             transition: all 0.2s; color: #475569;
         }
-        .filtros .btn-filtro:hover { border-color: #0B2D6B; color: #0B2D6B; }
+        .filtros .btn-filtro:hover { border-color: #1B396A; color: #1B396A; }
         .filtros .btn-filtro.active { 
-            background: #0B2D6B; 
+            background: #1B396A; 
             color: #fff; 
-            border-color: #0B2D6B; 
+            border-color: #1B396A; 
         }
         .filtros .btn-filtro.active-pc { 
-            background: #0b2d6b; 
+            background: #1B396A; 
             color: #fff; 
-            border-color: #0b2d6b; 
+            border-color: #1B396A; 
         }
         .filtros .btn-filtro.active-laptop { 
             background: #059669; 
@@ -85,15 +85,15 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 
         /* ── Pestañas ── */
         .tab-container {
-            display: flex; gap: 4px; border-bottom: 2px solid #0B2D6B; margin-bottom: 16px;
+            display: flex; gap: 4px; border-bottom: 2px solid #1B396A; margin-bottom: 16px;
         }
         .tab-btn {
             padding: 10px 24px; border: none; background: transparent; font-weight: 600;
-            color: #94A3B8; cursor: pointer; border-bottom: 3px solid transparent;
+            color: #807E82; cursor: pointer; border-bottom: 3px solid transparent;
             transition: all .2s; font-size: 14px;
         }
-        .tab-btn:hover { color: #1E293B; }
-        .tab-btn.active { color: #0B2D6B; border-bottom-color: #0B2D6B; }
+        .tab-btn:hover { color: #161A1D; }
+        .tab-btn.active { color: #1B396A; border-bottom-color: #1B396A; }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
@@ -112,21 +112,21 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         }
         .equipo-card:hover { 
             box-shadow: 0 4px 14px rgba(0,0,0,.08); 
-            border-color: #0B2D6B; 
+            border-color: #1B396A; 
         }
         .equipo-card .header { 
             display: flex; justify-content: space-between; align-items: center; 
             flex-wrap: wrap; gap: 8px; 
         }
         .equipo-card .header .titulo { 
-            font-weight: 700; font-size: 16px; color: #1E293B; 
+            font-weight: 700; font-size: 16px; color: #161A1D; 
         }
         .equipo-card .detalles { 
             display: grid; grid-template-columns: 1fr 1fr 1fr; 
             gap: 8px; margin-top: 8px; font-size: 13px; 
         }
-        .equipo-card .detalles .item { color: #94A3B8; }
-        .equipo-card .detalles .item strong { color: #1E293B; font-weight: 600; }
+        .equipo-card .detalles .item { color: #807E82; }
+        .equipo-card .detalles .item strong { color: #161A1D; font-weight: 600; }
 
         /* ── Sub-filtros ── */
         .filtro-sub {
@@ -138,9 +138,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             background: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
             transition: all 0.2s; color: #475569;
         }
-        .filtro-sub .btn-subfiltro:hover { border-color: #0B2D6B; color: #0B2D6B; }
-        .filtro-sub .btn-subfiltro.active { background: #0B2D6B; color: #fff; border-color: #0B2D6B; }
-        .filtro-sub .btn-subfiltro.active-pc { background: #0b2d6b; color: #fff; border-color: #0b2d6b; }
+        .filtro-sub .btn-subfiltro:hover { border-color: #1B396A; color: #1B396A; }
+        .filtro-sub .btn-subfiltro.active { background: #1B396A; color: #fff; border-color: #1B396A; }
+        .filtro-sub .btn-subfiltro.active-pc { background: #1B396A; color: #fff; border-color: #1B396A; }
         .filtro-sub .btn-subfiltro.active-laptop { background: #059669; color: #fff; border-color: #059669; }
 
         /* ── Card header ── */
@@ -158,11 +158,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
         .card-header-almacenatec h3 i {
-            color: #c9973a;
+            color: #A57F2C;
             margin-right: 8px;
         }
 
@@ -175,7 +175,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -184,14 +184,14 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             transition: border-color 0.2s;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
             outline: none;
-            border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
 
         /* ── Responsive ── */
@@ -259,7 +259,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-laptop me-2" style="color:#0B2D6B"></i>Equipos</h1>
+                <h1><i class="bi bi-laptop me-2" style="color:#1B396A"></i>Equipos</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="index.php">Activo Fijo</a> &rsaquo; Equipos</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">

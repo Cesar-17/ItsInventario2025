@@ -16,51 +16,52 @@
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.9.3/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --c-primary: #0B2D6B;
-      --c-primary-dk: #071d46;
-      --c-gold: #c9973a;
-      --c-accent: #B81C2E;
-      --c-bg: #F0F4F9;
+      --c-primary: #1B396A;
+      --c-primary-dk: #12274A;
+      --c-gold: #A57F2C;
+      --c-gold-lt: #E6D194;
+      --c-accent: #9B2247;
+      --c-bg: #F4F6F9;
       --c-surface: #FFFFFF;
       --c-border: #E2E8F0;
-      --c-text: #1E293B;
+      --c-text: #161A1D;
       --c-text-md: #475569;
-      --c-text-muted: #94A3B8;
+      --c-text-muted: #807E82;
       --radius-sm: 6px;
       --radius: 10px;
     }
-    .tabla-titulo { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: #0B2D6B; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 3px solid #c9973a; }
-    .tabla-titulo i { color: #c9973a; font-size: 22px; }
+    .tabla-titulo { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: #1B396A; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 3px solid #E6D194; }
+    .tabla-titulo i { color: #A57F2C; font-size: 22px; }
     .tabla-titulo small { font-size: 13px; font-weight: 400; color: #475569; margin-left: 8px; }
     .card-header-almacenatec { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; flex-wrap: wrap; gap: 12px; }
-    .card-header-almacenatec h3 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #0B2D6B; margin: 0; }
-    .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+    .card-header-almacenatec h3 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #1B396A; margin: 0; }
+    .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
     .search-almacenatec { position: relative; display: inline-flex; align-items: center; }
-    .search-almacenatec i { position: absolute; left: 12px; color: #94A3B8; }
-    .search-almacenatec input { padding: 8px 12px 8px 36px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; background: #FFFFFF; color: #1E293B; transition: border-color 0.2s; min-width: 200px; }
-    .search-almacenatec input:focus { outline: none; border-color: #0B2D6B; box-shadow: 0 0 0 3px rgba(11,45,107,.1); }
+    .search-almacenatec i { position: absolute; left: 12px; color: #807E82; }
+    .search-almacenatec input { padding: 8px 12px 8px 36px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; background: #FFFFFF; color: #161A1D; transition: border-color 0.2s; min-width: 200px; }
+    .search-almacenatec input:focus { outline: none; border-color: #1B396A; box-shadow: 0 0 0 3px rgba(27,57,106,.1); }
     .table-almacenatec { width: 100%; border-collapse: collapse; font-size: 14px; background: #FFFFFF; }
-    .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
-    .table-almacenatec thead th { padding: 12px 16px; text-align: center; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 3px solid #c9973a; }
-    .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
-    .table-almacenatec tbody td { padding: 10px 16px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: middle; text-align: center; }
-    .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+    .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
+    .table-almacenatec thead th { padding: 12px 16px; text-align: center; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 3px solid #E6D194; }
+    .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
+    .table-almacenatec tbody td { padding: 10px 16px; border-bottom: 1px solid #E2E8F0; color: #161A1D; vertical-align: middle; text-align: center; }
+    .table-almacenatec tbody tr:hover { background: #F4F6F9; }
     .table-almacenatec tbody tr:last-child td { border-bottom: none; }
     .table-responsive-almacenatec { overflow-x: auto; }
     .badge-almacen { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
-    .badge-almacen.general { background: #dbeafe; color: #0b2d6b; }
+    .badge-almacen.general { background: rgba(27,57,106,.12); color: #1B396A; }
     .badge-almacen.activo { background: #d1fae5; color: #059669; }
     .badge-almacen.mantenimiento { background: #fef3c7; color: #d97706; }
-    .filtros-almacenatec { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 20px; background: #F0F4F9; border-bottom: 1px solid #E2E8F0; }
+    .filtros-almacenatec { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 20px; background: #F4F6F9; border-bottom: 1px solid #E2E8F0; }
     .filtros-almacenatec .btn-filtro { padding: 5px 16px; border-radius: 20px; border: 1.5px solid #E2E8F0; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #475569; }
-    .filtros-almacenatec .btn-filtro:hover { border-color: #0B2D6B; color: #0B2D6B; }
-    .filtros-almacenatec .btn-filtro.active { background: #0B2D6B; color: #fff; border-color: #0B2D6B; }
-    .filtros-almacenatec .btn-filtro.active-general { background: #0b2d6b; color: #fff; border-color: #0b2d6b; }
+    .filtros-almacenatec .btn-filtro:hover { border-color: #1B396A; color: #1B396A; }
+    .filtros-almacenatec .btn-filtro.active { background: #1B396A; color: #fff; border-color: #1B396A; }
+    .filtros-almacenatec .btn-filtro.active-general { background: #1B396A; color: #fff; border-color: #1B396A; }
     .filtros-almacenatec .btn-filtro.active-activo { background: #059669; color: #fff; border-color: #059669; }
     .filtros-almacenatec .btn-filtro.active-mantenimiento { background: #d97706; color: #fff; border-color: #d97706; }
     .btn-almacenatec { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; }
-    .btn-almacenatec.ver { background: rgba(11,45,107,.08); color: #0B2D6B; }
-    .btn-almacenatec.ver:hover { background: #0B2D6B; color: #FFFFFF; }
+    .btn-almacenatec.ver { background: rgba(27,57,106,.08); color: #1B396A; }
+    .btn-almacenatec.ver:hover { background: #1B396A; color: #FFFFFF; }
   </style>
 </head>
 <body>
@@ -191,7 +192,7 @@
 <div class="modal fade" id="modalSalida" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+      <div class="modal-header" style="background:#1B396A;color:#fff;">
         <h5 class="modal-title" style="color:#fff;"><i class="bi bi-file-earmark-text me-2"></i>Detalle de salida</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
       </div>
@@ -321,12 +322,12 @@
       
       // Pintamos el tipo de compra con colores
       let tipoHtml = `<span class="badge-almacen" style="background:#e2e8f0;color:#334155;">NORMAL</span>`;
-      if (tipoCompra === 'partida_5000') tipoHtml = `<span class="badge-almacen" style="background:#dbeafe;color:#0B2D6B;">PARTIDA 5000</span>`;
+      if (tipoCompra === 'partida_5000') tipoHtml = `<span class="badge-almacen" style="background:rgba(27,57,106,.12);color:#1B396A;">PARTIDA 5000</span>`;
       if (tipoCompra === 'licitacion') tipoHtml = `<span class="badge-almacen" style="background:#d1fae5;color:#059669;">LICITACIÓN</span>`;
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><span style="font-weight:600;color:#0B2D6B">${s.id}</span></td>
+        <td><span style="font-weight:600;color:#1B396A">${s.id}</span></td>
         <td><span style="font-family:var(--font-brand);font-weight:600">${s.folio || ''}</span></td>
         <td><small style="color:#475569">${s.fecha || ''}</small></td>
         <td><span class="badge-almacen ${almacenInfo.class}">${almacenInfo.label}</span></td>
@@ -394,15 +395,15 @@
 
     let html = `
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
-        <div style="background:#F0F4F9;padding:12px 14px;border-radius:8px;border-left:3px solid #0B2D6B">
-          <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Folio</div>
-          <div style="font-weight:700;font-size:16px;color:#0B2D6B">${s.folio || '—'}</div>
+        <div style="background:#F4F6F9;padding:12px 14px;border-radius:8px;border-left:3px solid #1B396A">
+          <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Folio</div>
+          <div style="font-weight:700;font-size:16px;color:#1B396A">${s.folio || '—'}</div>
         </div>
-        <div style="background:#F0F4F9;padding:12px 14px;border-radius:8px;border-left:3px solid #c9973a">
-          <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Fecha</div>
+        <div style="background:#F4F6F9;padding:12px 14px;border-radius:8px;border-left:3px solid #A57F2C">
+          <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Fecha</div>
           <div style="font-weight:600;font-size:15px">${s.fecha || '—'}</div>
         </div>
-        <div style="background:#F0F4F9;padding:12px 14px;border-radius:8px;border-left:3px solid ${almacenInfo.class === 'activo' ? '#059669' : almacenInfo.class === 'general' ? '#0b2d6b' : '#d97706'}">
+        <div style="background:#F4F6F9;padding:12px 14px;border-radius:8px;border-left:3px solid ${almacenInfo.class === 'activo' ? '#059669' : almacenInfo.class === 'general' ? '#1B396A' : '#d97706'}">
           <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Almacén</div>
           <div><span class="badge-almacen ${almacenInfo.class}">${almacenInfo.label}</span></div>
         </div>
@@ -435,7 +436,7 @@
         <img src="../media/hoja_membretada_final.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;" />
         <div style="background:rgba(255,255,255,.9);padding:10mm;border-radius:5px;margin-top:60mm;">
           <div style="text-align:center;margin-bottom:12px">
-            <h2 style="margin:0;color:#0B2D6B">AlmacenaTec</h2>
+            <h2 style="margin:0;color:#1B396A">AlmacenaTec</h2>
             <div style="font-size:12px;color:#666">Historial de Salidas — TecNM Campus Saltillo</div>
             <div style="margin-top:10px;font-size:13px;color:#333"><strong>Folio:</strong> ${s.folio || ''} &nbsp;·&nbsp; <strong>Fecha:</strong> ${s.fecha || ''}</div>
             <div style="margin-top:4px;font-size:12px"><span class="badge-almacen ${almacenInfo.class}">${almacenInfo.label}</span></div>
@@ -452,7 +453,7 @@
         for (const d of s.detalles) {
           rows += `<tr style="border-bottom:1px solid #eee"><td style="padding:6px">${d.producto_id ? (d.codigo_barras || d.producto_id) : ''}</td><td style="padding:6px">${d.descripcion || ''}</td><td style="padding:6px;text-align:right">${d.cantidad || ''}</td><td style="padding:6px">${d.unidad || ''}</td><td style="padding:6px;text-align:right">${d.importe || ''}</td></tr>`;
         }
-        pdfEl.innerHTML += `<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px"><thead><tr style="background:#0B2D6B;color:#fff"><th style="padding:8px">Producto</th><th style="padding:8px">Descripción</th><th style="padding:8px;text-align:right">Cantidad</th><th style="padding:8px">Unidad</th><th style="padding:8px;text-align:right">Importe</th></tr></thead><tbody>${rows}</tbody></table>`;
+        pdfEl.innerHTML += `<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13px"><thead><tr style="background:#1B396A;color:#fff"><th style="padding:8px">Producto</th><th style="padding:8px">Descripción</th><th style="padding:8px;text-align:right">Cantidad</th><th style="padding:8px">Unidad</th><th style="padding:8px;text-align:right">Importe</th></tr></thead><tbody>${rows}</tbody></table>`;
       }
       pdfEl.innerHTML += '</div>';
       try {

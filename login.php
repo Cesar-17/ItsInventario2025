@@ -63,23 +63,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ROOT VARIABLES
         ============================================================ */
     :root {
-      --c-primary: #0B2D6B;
-      --c-primary-dk: #071d46;
-      --c-primary-lt: #1a4a9e;
-      --c-gold: #c9973a;
-      --c-accent: #B81C2E;
-      --c-bg: #F0F4F9;
-      --c-surface: #FFFFFF;
+      --c-primary: #1B396A;       /* Azul Marino TecNM (Pantone 294 C) */
+      --c-primary-dk: #12274A;    /* Azul oscuro oficial */
+      --c-primary-lt: #274d8c;    /* Azul medio */
+      --c-gold: #E6D194;          /* Dorado arena oficial */
+      --c-gold-dk: #A57F2C;       /* Dorado oficial (Pantone 1255 C) */
+      --c-accent: #9B2247;        /* Guinda oficial (Pantone 7420 C) */
+      --c-bg: #F4F6F9;            /* Fondo gris claro neutro */
+      --c-surface: #FFFFFF;       /* Blanco puro */
       --c-border: #E2E8F0;
-      --c-text: #1E293B;
+      --c-text: #161A1D;          /* Negro neutro oficial */
       --c-text-md: #475569;
-      --c-text-muted: #94A3B8;
-      --radius-sm: 8px;
-      --radius: 12px;
-      --radius-lg: 20px;
-      --shadow: 0 4px 24px rgba(11,45,107,.12);
-      --shadow-hover: 0 8px 40px rgba(11,45,107,.18);
-      --transition: all .3s cubic-bezier(.4,0,.2,1);
+      --c-text-muted: #807E82;    /* Gris institucional (Cool Gray 10 C) */
+      --radius-sm: 6px;
+      --transition: all .2s ease;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ============================================================ */
     .login-hero {
       position: relative;
-      background: linear-gradient(150deg, var(--c-primary) 0%, var(--c-primary-dk) 60%, #040f28 100%);
+      background: linear-gradient(150deg, var(--c-primary) 0%, var(--c-primary-dk) 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -130,21 +127,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       height: 520px;
       top: -180px;
       right: -160px;
-      background: radial-gradient(circle, rgba(201,151,58,.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(230,209,148,.16) 0%, transparent 70%);
     }
     .hero-deco-2 {
       width: 320px;
       height: 320px;
       bottom: -120px;
       left: -120px;
-      background: radial-gradient(circle, rgba(184,28,46,.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(155,34,71,.18) 0%, transparent 70%);
     }
     .hero-deco-3 {
       width: 160px;
       height: 160px;
       bottom: 120px;
       right: 40px;
-      background: radial-gradient(circle, rgba(201,151,58,.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(165,127,44,.12) 0%, transparent 70%);
     }
     .hero-deco-4 {
       position: absolute;
@@ -265,7 +262,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       color: #fff;
       letter-spacing: -1px;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(11,45,107,.25);
+      box-shadow: 0 4px 14px rgba(27,57,106,.25);
     }
     .login-logo-text { display: flex; flex-direction: column; }
     .login-logo-name {
@@ -336,7 +333,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     .input-icon-wrap .form-control:focus {
       border-color: var(--c-primary);
-      box-shadow: 0 0 0 4px rgba(11,45,107,.08);
+      box-shadow: 0 0 0 4px rgba(27,57,106,.10);
     }
     .input-icon-wrap .form-control:focus + .bi {
       color: var(--c-primary);
@@ -382,15 +379,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .btn-login:hover {
       background: var(--c-primary-dk);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(11,45,107,.25);
+      box-shadow: 0 8px 24px rgba(27,57,106,.25);
     }
     .btn-login:active {
       transform: scale(.98);
     }
 
     .error-box {
-      background: rgba(184,28,46,.06);
-      border: 1px solid rgba(184,28,46,.2);
+      background: rgba(155,34,71,.06);
+      border: 1px solid rgba(155,34,71,.2);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-size: 13px;

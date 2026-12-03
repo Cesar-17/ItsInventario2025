@@ -26,15 +26,15 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -56,10 +56,10 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
 
         .search-almacenatec {
             position: relative;
@@ -69,7 +69,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -78,13 +78,13 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
             outline: none;
-            border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
 
         .filtros-almacenatec {
@@ -93,7 +93,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             flex-wrap: wrap;
             align-items: center;
             padding: 12px 20px;
-            background: #F0F4F9;
+            background: #F4F6F9;
             border-bottom: 1px solid #E2E8F0;
         }
         .filtros-almacenatec .btn-filtro {
@@ -108,13 +108,13 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             color: #475569;
         }
         .filtros-almacenatec .btn-filtro:hover {
-            border-color: #0B2D6B;
-            color: #0B2D6B;
+            border-color: #1B396A;
+            color: #1B396A;
         }
         .filtros-almacenatec .btn-filtro.active {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
-            border-color: #0B2D6B;
+            border-color: #1B396A;
         }
 
         .table-responsive-almacenatec { overflow-x: auto; }
@@ -125,7 +125,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-size: 14px;
             background: #FFFFFF;
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px;
             text-align: left;
@@ -133,17 +133,17 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
 
         .badge-almacenatec {
@@ -156,10 +156,10 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             letter-spacing: 0.3px;
         }
         .badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }
-        .badge-almacenatec.aprobada { background: #dbeafe; color: #0B2D6B; }
-        .badge-almacenatec.rechazada { background: #fee2e2; color: #dc2626; }
+        .badge-almacenatec.aprobada { background: rgba(27,57,106,.12); color: #1B396A; }
+        .badge-almacenatec.rechazada { background: rgba(155,34,71,.12); color: #9B2247; }
         .badge-almacenatec.orden_generada { background: #d1fae5; color: #059669; }
-        .badge-almacenatec.partida_5000 { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.partida_5000 { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.licitacion { background: #d1fae5; color: #059669; }
         .badge-almacenatec.normal { background: #e5e7eb; color: #6b7280; }
 
@@ -177,10 +177,10 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             text-decoration: none;
         }
         .btn-almacenatec.ver {
-            background: rgba(11,45,107,.08);
-            color: #0B2D6B;
+            background: rgba(27,57,106,.08);
+            color: #1B396A;
         }
-        .btn-almacenatec.ver:hover { background: #0B2D6B; color: #FFFFFF; }
+        .btn-almacenatec.ver:hover { background: #1B396A; color: #FFFFFF; }
         .btn-almacenatec.success {
             background: rgba(5,150,105,.08);
             color: #059669;
@@ -188,7 +188,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
         .btn-almacenatec.success:hover { background: #059669; color: #FFFFFF; }
 
         .btn-azul-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -204,10 +204,10 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             font-family: 'Poppins', sans-serif;
         }
         .btn-azul-almacenatec:hover {
-            background: #071d46;
+            background: #12274A;
             color: #FFFFFF;
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(11,45,107,.35);
+            box-shadow: 0 4px 14px rgba(27,57,106,.35);
         }
 
         @media (max-width: 768px) {
@@ -281,7 +281,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-cart3 me-2" style="color:#0B2D6B"></i>Almacén General</h1>
+                <h1><i class="bi bi-cart3 me-2" style="color:#1B396A"></i>Almacén General</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; Almacén General &rsaquo; Requisiciones</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -292,7 +292,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
 
         <main class="content">
             <div class="page-header">
-                <h2><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Requisiciones de Bienes y Servicios</h2>
+                <h2><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Requisiciones de Bienes y Servicios</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <?php if ($puedeCrearRequisicion): ?>
                     <button class="btn-azul-almacenatec" onclick="location.href='capturar_requisicion.php'"><i class="bi bi-plus-lg"></i> Nueva Requisición</button>
@@ -371,7 +371,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
 <div class="modal fade" id="modalRequisicion" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-file-earmark-text me-2"></i>Detalle de Requisición</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -441,7 +441,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             const tipo = r.tipo_compra || 'normal';
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${r.folio || ''}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${r.folio || ''}</span></td>
                 <td>${r.fecha || ''}</td>
                 <td>${r.jefe_solicitante || ''}</td>
                 <td>${r.area_solicitante || ''}</td>
@@ -471,36 +471,36 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
 
                 let html = `
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
-                        <div style="background:#f8faff;padding:12px;border-radius:8px;border-left:3px solid #0B2D6B">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Folio</div>
-                            <div style="font-weight:700;font-size:16px;color:#0B2D6B">${r.folio || ''}</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #1B396A">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Folio</div>
+                            <div style="font-weight:700;font-size:16px;color:#1B396A">${r.folio || ''}</div>
                         </div>
-                        <div style="background:#f8faff;padding:12px;border-radius:8px;border-left:3px solid #c9973a">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Fecha</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #A57F2C">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Fecha</div>
                             <div style="font-weight:600;font-size:15px">${r.fecha || ''}</div>
                         </div>
-                        <div style="background:#f8faff;padding:12px;border-radius:8px;border-left:3px solid #059669">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Tipo</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #059669">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Tipo</div>
                             <div><span class="badge-almacenatec ${tipo}">${tipoLabels[tipo] || tipo}</span></div>
                         </div>
                     </div>
                     <table style="width:100%;font-size:13px;margin-bottom:12px">
-                        <tr><td style="padding:5px 0;color:#94A3B8;width:180px">Jefe Solicitante</td><td style="font-weight:600">${r.jefe_solicitante || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Área Solicitante</td><td>${r.area_solicitante || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Programa Operativo Anual</td><td>${r.programa_operativo_anual ? '✅ Completado' : '❌ No completado'}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Clave Presupuestal</td><td style="font-weight:600">${r.clave_presupuestal || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Partida</td><td style="font-weight:600">${r.partida || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Cantidad</td><td>${r.cantidad || ''} ${r.unidad || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Costo Estimado Total</td><td style="font-weight:700;color:#0B2D6B">$${Number(r.costo_estimado_total || 0).toFixed(2)}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Descripción</td><td>${r.descripcion || ''}</td></tr>
-                        <tr><td style="padding:5px 0;color:#94A3B8">Estatus</td><td><span class="badge-almacenatec ${r.estatus || 'pendiente'}">${estatusLabels[r.estatus] || r.estatus}</span></td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82;width:180px">Jefe Solicitante</td><td style="font-weight:600">${r.jefe_solicitante || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Área Solicitante</td><td>${r.area_solicitante || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Programa Operativo Anual</td><td>${r.programa_operativo_anual ? '✅ Completado' : '❌ No completado'}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Clave Presupuestal</td><td style="font-weight:600">${r.clave_presupuestal || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Partida</td><td style="font-weight:600">${r.partida || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Cantidad</td><td>${r.cantidad || ''} ${r.unidad || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Costo Estimado Total</td><td style="font-weight:700;color:#1B396A">$${Number(r.costo_estimado_total || 0).toFixed(2)}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Descripción</td><td>${r.descripcion || ''}</td></tr>
+                        <tr><td style="padding:5px 0;color:#807E82">Estatus</td><td><span class="badge-almacenatec ${r.estatus || 'pendiente'}">${estatusLabels[r.estatus] || r.estatus}</span></td></tr>
                     </table>
                 `;
                 if (r.estatus === 'orden_generada') {
                     html += `<div style="background:#d1fae5;padding:10px 16px;border-radius:8px;margin-top:8px;border-left:4px solid #059669;">
                         <i class="bi bi-check-circle-fill" style="color:#059669;"></i>
                         <strong>Esta requisición ya tiene una Orden de Compra generada.</strong>
-                        <a href="ordenes_compra.php" style="color:#0B2D6B;text-decoration:underline;"> Ver órdenes de compra</a>
+                        <a href="ordenes_compra.php" style="color:#1B396A;text-decoration:underline;"> Ver órdenes de compra</a>
                     </div>`;
                 }
                 document.getElementById('modalRequisicionBody').innerHTML = html;

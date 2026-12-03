@@ -17,22 +17,22 @@ require_once __DIR__ . '/../includes/functions.php';
     <link rel="stylesheet" href="../css/style.css">
     <style>
         /* ============================================================
-           ESTILOS UNIFICADOS - PALETA LOGIN
+           ESTILOS UNIFICADOS - PALETA OFICIAL TECNM
            ============================================================ */
         .tabla-titulo {
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
         .tabla-titulo i {
-            color: #c9973a;
+            color: #A57F2C;
             font-size: 22px;
         }
         .tabla-titulo small {
@@ -51,39 +51,39 @@ require_once __DIR__ . '/../includes/functions.php';
             letter-spacing: 0.3px;
         }
         .badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }
-        .badge-almacenatec.autorizado { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.entregado { background: #d1fae5; color: #059669; }
         .badge-almacenatec.cancelado { background: #fee2e2; color: #dc2626; }
         .badge-almacenatec.herramienta { background: #fef3c7; color: #d97706; }
-        .badge-almacenatec.material { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.material { background: rgba(27,57,106,.12); color: #1B396A; }
 
         .btn-primary-almacenatec {
-            background: #0B2D6B; color: #FFFFFF; border: none;
+            background: #1B396A; color: #FFFFFF; border: none;
             padding: 9px 18px; border-radius: 8px; font-size: 13.5px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-primary-almacenatec:hover { background: #071d46; color: #FFFFFF; }
-        .btn-primary-almacenatec i { color: #c9973a; }
+        .btn-primary-almacenatec:hover { background: #12274A; color: #FFFFFF; }
+        .btn-primary-almacenatec i { color: #E6D194; }
         .btn-primary-almacenatec i:hover { color: #FFFFFF; }
 
         .btn-outline-almacenatec {
-            background: transparent; color: #0B2D6B; border: 1.5px solid #0B2D6B;
+            background: transparent; color: #1B396A; border: 1.5px solid #1B396A;
             padding: 7px 17px; border-radius: 8px; font-size: 13.5px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-outline-almacenatec:hover { background: #0B2D6B; color: #FFFFFF; }
-        .btn-outline-almacenatec i { color: #0B2D6B; }
+        .btn-outline-almacenatec:hover { background: #1B396A; color: #FFFFFF; }
+        .btn-outline-almacenatec i { color: #1B396A; }
         .btn-outline-almacenatec:hover i { color: #FFFFFF; }
 
         .btn-accent-almacenatec {
-            background: #B81C2E; color: #FFFFFF; border: none;
+            background: #9B2247; color: #FFFFFF; border: none;
             padding: 9px 18px; border-radius: 8px; font-size: 13.5px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-accent-almacenatec:hover { background: #8f1522; color: #FFFFFF; }
+        .btn-accent-almacenatec:hover { background: #611232; color: #FFFFFF; }
 
         .btn-warning-almacenatec {
             background: #d97706; color: #FFFFFF; border: none;
@@ -94,42 +94,42 @@ require_once __DIR__ . '/../includes/functions.php';
         .btn-warning-almacenatec:hover { background: #b45309; color: #FFFFFF; }
 
         .btn-print-almacenatec {
-            background: #0B2D6B; color: #FFFFFF; border: none;
+            background: #1B396A; color: #FFFFFF; border: none;
             padding: 6px 14px; border-radius: 6px; font-size: 12px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             display: inline-flex; align-items: center; gap: 4px;
         }
-        .btn-print-almacenatec:hover { background: #071d46; color: #FFFFFF; }
+        .btn-print-almacenatec:hover { background: #12274A; color: #FFFFFF; }
 
         .btn-eliminar-almacenatec {
-            background: #B81C2E; color: #FFFFFF; border: none;
+            background: #9B2247; color: #FFFFFF; border: none;
             padding: 6px 10px; border-radius: 6px; font-size: 12px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             display: inline-flex; align-items: center; gap: 4px;
         }
-        .btn-eliminar-almacenatec:hover { background: #8f1522; color: #FFFFFF; }
+        .btn-eliminar-almacenatec:hover { background: #611232; color: #FFFFFF; }
 
         .btn-ver-almacenatec {
-            background: rgba(11,45,107,.08); color: #0B2D6B; border: none;
+            background: rgba(27,57,106,.08); color: #1B396A; border: none;
             padding: 6px 10px; border-radius: 6px; font-size: 12px;
             font-weight: 600; cursor: pointer; transition: all 0.2s;
             display: inline-flex; align-items: center; gap: 4px;
         }
-        .btn-ver-almacenatec:hover { background: #0B2D6B; color: #FFFFFF; }
+        .btn-ver-almacenatec:hover { background: #1B396A; color: #FFFFFF; }
 
         .select-estatus-almacenatec {
             width: auto; font-size: 12px; padding: 4px 24px 4px 8px;
             border-radius: 6px; border: 1.5px solid #E2E8F0;
-            background: #fff; cursor: pointer; color: #1E293B;
+            background: #fff; cursor: pointer; color: #161A1D;
         }
-        .select-estatus-almacenatec:focus { outline: none; border-color: #0B2D6B; }
+        .select-estatus-almacenatec:focus { outline: none; border-color: #1B396A; }
 
         .vale-card {
             background: #fff; border: 1px solid #E2E8F0; border-radius: 10px;
             padding: 16px 20px; margin-bottom: 12px; transition: all 0.2s; cursor: pointer;
         }
-        .vale-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); border-color: #0B2D6B; }
-        .vale-card .folio { font-weight: 700; color: #0B2D6B; font-size: 15px; }
+        .vale-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); border-color: #1B396A; }
+        .vale-card .folio { font-weight: 700; color: #1B396A; font-size: 15px; }
 
         .filtros-almacenatec {
             display: flex; gap: 12px; margin-bottom: 16px;
@@ -139,15 +139,15 @@ require_once __DIR__ . '/../includes/functions.php';
         .filtros-almacenatec input {
             padding: 8px 12px; border: 1.5px solid #E2E8F0; border-radius: 8px;
             font-size: 13px; font-family: 'Inter', sans-serif;
-            background: #FFFFFF; color: #1E293B;
+            background: #FFFFFF; color: #161A1D;
         }
         .filtros-almacenatec select:focus,
         .filtros-almacenatec input:focus {
-            outline: none; border-color: #0B2D6B;
+            outline: none; border-color: #1B396A;
         }
 
         .total-vales {
-            background: #0B2D6B; color: #fff; padding: 12px 20px;
+            background: #1B396A; color: #fff; padding: 12px 20px;
             border-radius: 10px; margin-bottom: 16px;
             display: flex; justify-content: space-between;
             align-items: center; flex-wrap: wrap; gap: 8px;
@@ -158,29 +158,29 @@ require_once __DIR__ . '/../includes/functions.php';
             position: relative; display: inline-flex; align-items: center;
         }
         .search-almacenatec i {
-            position: absolute; left: 12px; color: #94A3B8;
+            position: absolute; left: 12px; color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px; border: 1.5px solid #E2E8F0;
             border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif;
-            background: #FFFFFF; color: #1E293B; transition: border-color 0.2s;
+            background: #FFFFFF; color: #161A1D; transition: border-color 0.2s;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
-            outline: none; border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            outline: none; border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
 
         /* ── Modal Reporte ── */
         .modal-header-almacenatec {
-            background: #0B2D6B; color: #fff;
+            background: #1B396A; color: #fff;
             border-radius: 10px 10px 0 0;
-            padding: 16px 20px; border-bottom: none;
+            padding: 16px 20px; border-bottom: 3px solid #E6D194;
         }
         .modal-header-almacenatec h5 { color: #fff; margin: 0; }
         .modal-header-almacenatec .btn-close { filter: invert(1); }
         .filtro-reporte {
-            background: #F0F4F9; padding: 16px; border-radius: 10px;
+            background: #F4F6F9; padding: 16px; border-radius: 10px;
             margin-bottom: 16px;
         }
         .filtro-reporte label {
@@ -194,7 +194,7 @@ require_once __DIR__ . '/../includes/functions.php';
         }
         .filtro-reporte .form-control:focus,
         .filtro-reporte .form-select:focus {
-            border-color: #0B2D6B; box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A; box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
 
         @media print {
@@ -262,7 +262,7 @@ require_once __DIR__ . '/../includes/functions.php';
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-list-ul me-2" style="color:#0B2D6B"></i>Lista de Vales</h1>
+                <h1><i class="bi bi-list-ul me-2" style="color:#1B396A"></i>Lista de Vales</h1>
                 <div class="topbar-breadcrumb">
                     <a href="../home/index.php">Inicio</a> &rsaquo;
                     <a href="../productos/main_productos.php">Productos</a> &rsaquo; Vales
@@ -277,7 +277,7 @@ require_once __DIR__ . '/../includes/functions.php';
         <main class="content">
 
             <div class="page-header no-print">
-                <h2><i class="bi bi-list-ul me-2" style="color:#0B2D6B"></i>Vales registrados</h2>
+                <h2><i class="bi bi-list-ul me-2" style="color:#1B396A"></i>Vales registrados</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <a href="../productos/main_productos.php" class="btn-outline-almacenatec"><i class="bi bi-arrow-left me-1"></i> Volver</a>
                     <button onclick="abrirModalReporte()" class="btn-primary-almacenatec"><i class="bi bi-file-earmark-bar-graph me-1"></i> Generar Reporte</button>
@@ -352,7 +352,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
                 <!-- VALES DE HERRAMIENTA -->
                 <?php if (!empty($vales_herramienta)): ?>
-                <h4 class="mb-3" style="color:#0B2D6B"><i class="bi bi-tools me-2"></i>Vales de Herramienta</h4>
+                <h4 class="mb-3" style="color:#1B396A"><i class="bi bi-tools me-2"></i>Vales de Herramienta</h4>
                 <?php foreach ($vales_herramienta as $vale): ?>
                 <div class="vale-card tipo-herramienta-card" 
                      data-id="<?= $vale['id'] ?>"
@@ -449,7 +449,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
                 <!-- VALES DE MATERIAL -->
                 <?php if (!empty($vales_material)): ?>
-                <h4 class="mb-3 mt-4" style="color:#0B2D6B"><i class="bi bi-file-earmark-text me-2"></i>Vales de Material</h4>
+                <h4 class="mb-3 mt-4" style="color:#1B396A"><i class="bi bi-file-earmark-text me-2"></i>Vales de Material</h4>
                 <?php foreach ($vales_material as $vale): ?>
                 <div class="vale-card tipo-material-card" 
                      data-id="<?= $vale['id'] ?>"
@@ -550,7 +550,7 @@ require_once __DIR__ . '/../includes/functions.php';
                 <div class="alert alert-info text-center py-5">
                     <i class="bi bi-inbox" style="font-size:48px;display:block;margin-bottom:12px;color:#94A3B8"></i>
                     <h4>No hay vales registrados</h4>
-                    <p class="text-muted">Crea tu primer vale desde <a href="vale_herramienta.php" style="color:#0B2D6B;text-decoration:underline;">Vale de Herramienta</a> o <a href="vale_material.php" style="color:#0B2D6B;text-decoration:underline;">Vale por Material</a></p>
+                    <p class="text-muted">Crea tu primer vale desde <a href="vale_herramienta.php" style="color:#1B396A;text-decoration:underline;">Vale de Herramienta</a> o <a href="vale_material.php" style="color:#1B396A;text-decoration:underline;">Vale por Material</a></p>
                 </div>
                 <?php endif; ?>
 
@@ -573,8 +573,8 @@ require_once __DIR__ . '/../includes/functions.php';
             <div class="modal-body">
                 
                 <div class="filtro-reporte">
-                    <h6 style="font-family:'Poppins',sans-serif;font-weight:700;color:#0B2D6B;margin-bottom:12px;">
-                        <i class="bi bi-funnel me-1" style="color:#c9973a;"></i>Filtros del Reporte
+                    <h6 style="font-family:'Poppins',sans-serif;font-weight:700;color:#1B396A;margin-bottom:12px;">
+                        <i class="bi bi-funnel me-1" style="color:#A57F2C;"></i>Filtros del Reporte
                     </h6>
                     
                     <div class="row g-3">
@@ -606,7 +606,7 @@ require_once __DIR__ . '/../includes/functions.php';
                         </div>
                     </div>
                     
-                    <div style="margin-top:12px;padding:10px 14px;background:#fff;border-radius:8px;border-left:3px solid #c9973a;">
+                    <div style="margin-top:12px;padding:10px 14px;background:#fff;border-radius:8px;border-left:3px solid #A57F2C;">
                         <small style="color:#475569;">
                             <i class="bi bi-info-circle me-1"></i>
                             Si no seleccionas fechas, se incluirán <strong>todos los vales</strong>.
@@ -779,10 +779,10 @@ require_once __DIR__ . '/../includes/functions.php';
             const tipoIcon = v.tipo === 'herramienta' ? '🔧' : '📄';
             const tipoLabel = v.tipo === 'herramienta' ? 'Herramienta' : 'Material';
             html += `
-                <div style="background:#fff;padding:10px 14px;border-radius:8px;margin-bottom:8px;border-left:3px solid ${v.tipo === 'herramienta' ? '#d97706' : '#0B2D6B'};">
+                <div style="background:#fff;padding:10px 14px;border-radius:8px;margin-bottom:8px;border-left:3px solid ${v.tipo === 'herramienta' ? '#d97706' : '#1B396A'};">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
                         <div>
-                            <strong style="color:#0B2D6B;">${v.folio}</strong>
+                            <strong style="color:#1B396A;">${v.folio}</strong>
                             <span class="badge-almacenatec ${v.tipo}" style="margin-left:6px;">${tipoIcon} ${tipoLabel}</span>
                             <span class="badge-almacenatec ${v.estatus}" style="margin-left:4px;">${v.estatus}</span>
                         </div>
@@ -842,7 +842,7 @@ require_once __DIR__ . '/../includes/functions.php';
         body { font-family: 'Segoe UI', Arial, sans-serif; padding: 30px; background: #fff; color: #1E293B; }
         
         .report-header {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             padding: 24px 30px;
             border-radius: 10px 10px 0 0;
@@ -857,7 +857,7 @@ require_once __DIR__ . '/../includes/functions.php';
         }
         .report-header .logo-mark {
             width: 45px; height: 45px;
-            background: #B81C2E;
+            background: #9B2247;
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px;
@@ -873,17 +873,17 @@ require_once __DIR__ . '/../includes/functions.php';
             font-size: 12px;
             color: rgba(255,255,255,.8);
         }
-        .report-header .fecha-generacion strong { display: block; font-size: 14px; color: #c9973a; }
+        .report-header .fecha-generacion strong { display: block; font-size: 14px; color: #E6D194; }
 
         .report-title {
-            background: #F0F4F9;
+            background: #F4F6F9;
             padding: 16px 30px;
-            border-left: 5px solid #c9973a;
+            border-left: 5px solid #A57F2C;
             margin-bottom: 20px;
         }
         .report-title h2 {
             font-size: 18px;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 4px;
         }
         .report-title .info {
@@ -893,7 +893,7 @@ require_once __DIR__ . '/../includes/functions.php';
             color: #475569;
             flex-wrap: wrap;
         }
-        .report-title .info span strong { color: #0B2D6B; }
+        .report-title .info span strong { color: #1B396A; }
 
         .resumen {
             display: flex;
@@ -902,17 +902,17 @@ require_once __DIR__ . '/../includes/functions.php';
         }
         .resumen-card {
             flex: 1;
-            background: #F0F4F9;
+            background: #F4F6F9;
             padding: 14px 18px;
             border-radius: 8px;
-            border-left: 4px solid #0B2D6B;
+            border-left: 4px solid #1B396A;
         }
         .resumen-card.tipo-herramienta { border-left-color: #d97706; }
-        .resumen-card.tipo-material { border-left-color: #0B2D6B; }
+        .resumen-card.tipo-material { border-left-color: #1B396A; }
         .resumen-card .num {
             font-size: 24px;
             font-weight: 800;
-            color: #0B2D6B;
+            color: #1B396A;
         }
         .resumen-card .lbl {
             font-size: 11px;
@@ -922,7 +922,7 @@ require_once __DIR__ . '/../includes/functions.php';
         }
 
         .seccion-titulo {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             padding: 10px 16px;
             border-radius: 8px;
@@ -934,7 +934,7 @@ require_once __DIR__ . '/../includes/functions.php';
             align-items: center;
         }
         .seccion-titulo.tipo-herramienta { background: #d97706; }
-        .seccion-titulo.tipo-material { background: #0B2D6B; }
+        .seccion-titulo.tipo-material { background: #1B396A; }
 
         table {
             width: 100%;
@@ -943,20 +943,20 @@ require_once __DIR__ . '/../includes/functions.php';
             margin-bottom: 16px;
         }
         thead th {
-            background: #F0F4F9;
-            color: #0B2D6B;
+            background: #F4F6F9;
+            color: #1B396A;
             padding: 10px 8px;
             text-align: left;
             font-weight: 700;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: .3px;
-            border-bottom: 2px solid #0B2D6B;
+            border-bottom: 2px solid #1B396A;
         }
         tbody td {
             padding: 8px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
         }
         tbody tr:hover { background: #F8FAFC; }
 
@@ -969,7 +969,7 @@ require_once __DIR__ . '/../includes/functions.php';
             text-transform: uppercase;
         }
         .badge.pendiente { background: #fef3c7; color: #d97706; }
-        .badge.autorizado { background: #dbeafe; color: #0B2D6B; }
+        .badge.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge.entregado { background: #d1fae5; color: #059669; }
         .badge.cancelado { background: #fee2e2; color: #dc2626; }
 
@@ -979,9 +979,9 @@ require_once __DIR__ . '/../includes/functions.php';
             border-top: 2px solid #E2E8F0;
             text-align: center;
             font-size: 11px;
-            color: #94A3B8;
+            color: #807E82;
         }
-        .footer strong { color: #0B2D6B; }
+        .footer strong { color: #1B396A; }
 
         @media print {
             body { padding: 15px; }
@@ -1011,7 +1011,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
     <!-- Título del reporte -->
     <div class="report-title">
-        <h2><i style="color:#c9973a;">📄</i> Reporte de Vales</h2>
+        <h2><i style="color:#A57F2C;">📄</i> Reporte de Vales</h2>
         <div class="info">
             <span><strong>Tipo:</strong> ${tipoLabel}</span>
             <span><strong>Estatus:</strong> ${estatusLabel}</span>
@@ -1168,7 +1168,7 @@ require_once __DIR__ . '/../includes/functions.php';
         }
         
         var titulo = tipo === 'herramienta' ? 'VALE DE HERRAMIENTA' : 'VALE POR MATERIAL';
-        var color = tipo === 'herramienta' ? '#d97706' : '#0B2D6B';
+        var color = tipo === 'herramienta' ? '#d97706' : '#1B396A';
         
         ventana.document.write('<!DOCTYPE html>');
         ventana.document.write('<html>');
@@ -1187,9 +1187,9 @@ require_once __DIR__ . '/../includes/functions.php';
         ventana.document.write('.value { flex: 1; }');
         ventana.document.write('.badge-almacenatec { display: inline-block; padding: 2px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }');
         ventana.document.write('.badge-almacenatec.herramienta { background: #fef3c7; color: #d97706; }');
-        ventana.document.write('.badge-almacenatec.material { background: #dbeafe; color: #0B2D6B; }');
+        ventana.document.write('.badge-almacenatec.material { background: rgba(27,57,106,.12); color: #1B396A; }');
         ventana.document.write('.badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }');
-        ventana.document.write('.badge-almacenatec.autorizado { background: #dbeafe; color: #0B2D6B; }');
+        ventana.document.write('.badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }');
         ventana.document.write('.badge-almacenatec.entregado { background: #d1fae5; color: #059669; }');
         ventana.document.write('.badge-almacenatec.cancelado { background: #fee2e2; color: #dc2626; }');
         ventana.document.write('table { width: 100%; border-collapse: collapse; margin-top: 12px; }');

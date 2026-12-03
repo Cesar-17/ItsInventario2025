@@ -27,15 +27,15 @@ $puedeGestionar = ($esAdmin || $esJefe);
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -51,7 +51,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
             overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px;
             text-align: left;
@@ -59,17 +59,17 @@ $puedeGestionar = ($esAdmin || $esJefe);
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
         .table-responsive-almacenatec { overflow-x: auto; border-radius: 10px; }
         .card-header-almacenatec {
@@ -86,20 +86,20 @@ $puedeGestionar = ($esAdmin || $esJefe);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
 
         /* ── Búsqueda ── */
         .search-almacenatec { position: relative; display: inline-flex; align-items: center; }
-        .search-almacenatec i { position: absolute; left: 12px; color: #94A3B8; font-size: 15px; }
+        .search-almacenatec i { position: absolute; left: 12px; color: #807E82; font-size: 15px; }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px; border: 1.5px solid #E2E8F0; border-radius: 8px;
             font-size: 13px; font-family: 'Inter', sans-serif; background: #FFFFFF;
-            color: #1E293B; transition: border-color 0.2s; min-width: 250px;
+            color: #161A1D; transition: border-color 0.2s; min-width: 250px;
         }
-        .search-almacenatec input:focus { outline: none; border-color: #0B2D6B; box-shadow: 0 0 0 3px rgba(11,45,107,.1); }
+        .search-almacenatec input:focus { outline: none; border-color: #1B396A; box-shadow: 0 0 0 3px rgba(27,57,106,.1); }
 
         .badge-almacenatec {
             display: inline-block;
@@ -113,7 +113,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
         .badge-almacenatec.admin { background: #d1fae5; color: #059669; }
         .badge-almacenatec.usuario { background: #e5e7eb; color: #6b7280; }
         .badge-almacenatec.mantenimiento { background: #fef3c7; color: #d97706; }
-        .badge-almacenatec.finanzas { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.finanzas { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.activo_fijo { background: #d1fae5; color: #059669; }
         .badge-almacenatec.almacen_general { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.jefe { background: #f3e8ff; color: #7c3aed; }
@@ -134,40 +134,40 @@ $puedeGestionar = ($esAdmin || $esJefe);
             transition: all 0.2s;
             text-decoration: none;
         }
-        .btn-almacenatec.editar { background: rgba(11,45,107,.08); color: #0B2D6B; }
-        .btn-almacenatec.editar:hover { background: #0B2D6B; color: #FFFFFF; }
-        .btn-almacenatec.eliminar { background: rgba(184,28,46,.08); color: #B81C2E; }
-        .btn-almacenatec.eliminar:hover { background: #B81C2E; color: #FFFFFF; }
+        .btn-almacenatec.editar { background: rgba(27,57,106,.08); color: #1B396A; }
+        .btn-almacenatec.editar:hover { background: #1B396A; color: #FFFFFF; }
+        .btn-almacenatec.eliminar { background: rgba(155,34,71,.08); color: #9B2247; }
+        .btn-almacenatec.eliminar:hover { background: #9B2247; color: #FFFFFF; }
         .btn-almacenatec.toggle { background: rgba(100,100,100,.1); color: #475569; }
         .btn-almacenatec.toggle:hover { background: #475569; color: #FFFFFF; }
 
         .btn-primary-almacenatec {
-            background: #0B2D6B; color: #FFFFFF; border: none; padding: 9px 18px;
+            background: #1B396A; color: #FFFFFF; border: none; padding: 9px 18px;
             border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;
             transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-primary-almacenatec:hover { background: #071d46; color: #FFFFFF; }
-        .btn-primary-almacenatec i { color: #c9973a; }
+        .btn-primary-almacenatec:hover { background: #12274A; color: #FFFFFF; }
+        .btn-primary-almacenatec i { color: #E6D194; }
 
         .btn-outline-almacenatec {
-            background: transparent; color: #0B2D6B; border: 1.5px solid #0B2D6B;
+            background: transparent; color: #1B396A; border: 1.5px solid #1B396A;
             padding: 7px 17px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
             cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-outline-almacenatec:hover { background: #0B2D6B; color: #FFFFFF; }
-        .btn-outline-almacenatec i { color: #0B2D6B; }
+        .btn-outline-almacenatec:hover { background: #1B396A; color: #FFFFFF; }
+        .btn-outline-almacenatec i { color: #1B396A; }
         .btn-outline-almacenatec:hover i { color: #FFFFFF; }
 
         .btn-accent-almacenatec {
-            background: #B81C2E; color: #FFFFFF; border: none; padding: 9px 18px;
+            background: #9B2247; color: #FFFFFF; border: none; padding: 9px 18px;
             border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;
             transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-accent-almacenatec:hover { background: #8f1522; color: #FFFFFF; }
+        .btn-accent-almacenatec:hover { background: #611232; color: #FFFFFF; }
 
         .modal-header-almacenatec {
-            background: #0B2D6B; color: #fff; border-radius: 10px 10px 0 0;
-            padding: 16px 20px; border-bottom: none;
+            background: #1B396A; color: #fff; border-radius: 10px 10px 0 0;
+            padding: 16px 20px; border-bottom: 3px solid #E6D194;
         }
         .modal-header-almacenatec h5 { color: #fff; margin: 0; }
         .modal-header-almacenatec .btn-close { filter: invert(1); }
@@ -219,7 +219,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-people me-2" style="color:#0B2D6B"></i>Gestión de Usuarios</h1>
+                <h1><i class="bi bi-people me-2" style="color:#1B396A"></i>Gestión de Usuarios</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; Usuarios</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -243,7 +243,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
             <?php endif; ?>
 
             <div class="page-header">
-                <h2><i class="bi bi-people me-2" style="color:#0B2D6B"></i>Usuarios del sistema</h2>
+                <h2><i class="bi bi-people me-2" style="color:#1B396A"></i>Usuarios del sistema</h2>
                 <?php if ($puedeGestionar): ?>
                 <button class="btn-primary-almacenatec" onclick="abrirModalUsuario()"><i class="bi bi-plus-lg"></i> Nuevo Usuario</button>
                 <?php endif; ?>
@@ -497,7 +497,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
             }
 
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${u.id}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${u.id}</span></td>
                 <td>${u.nombre}</td>
                 <td>${u.username}</td>
                 <td><span class="badge-almacenatec ${rolesBadge[u.rol] || 'usuario'}">${rolesLabels[u.rol] || u.rol}</span></td>

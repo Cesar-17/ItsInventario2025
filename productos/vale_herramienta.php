@@ -26,7 +26,7 @@ $productos = getProductos($pdo);
     }
     .form-section-title i { color: var(--c-primary); }
     .vale-header {
-      background: linear-gradient(135deg, #0B2D6B, #0B2D6B);
+      background: linear-gradient(135deg, #1B396A, #12274A);
       color: #fff;
       padding: 20px 24px;
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -269,7 +269,7 @@ $productos = getProductos($pdo);
 
             <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px" class="no-print">
               <a href="../productos/main_productos.php" class="btn-outline-brand"><i class="bi bi-x-lg me-1"></i> Cancelar</a>
-              <button type="submit" class="btn-accent-brand" style="background:#0B2D6B"><i class="bi bi-tools me-1"></i> Generar Vale de Herramienta</button>
+              <button type="submit" class="btn-accent-brand" style="background:#1B396A;color:#fff !important"><i class="bi bi-tools me-1"></i> Generar Vale de Herramienta</button>
             </div>
           </form>
         </div>

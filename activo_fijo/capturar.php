@@ -84,7 +84,7 @@ if ($tipo === 'salida') {
         }
         .tipo-equipo label:hover { border-color: var(--c-primary); }
         .tipo-equipo input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
-        .tipo-equipo label.seleccionado { border-color: var(--c-primary); background: rgba(11,45,107,.05); }
+        .tipo-equipo label.seleccionado { border-color: var(--c-primary); background: rgba(27,57,106,.05); }
         .campos-especificos {
             background: #f8faff; padding: 16px 20px; border-radius: var(--radius-sm);
             border: 1px solid var(--c-border); margin-top: 12px; display: none;

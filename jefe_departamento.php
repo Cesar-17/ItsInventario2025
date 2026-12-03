@@ -145,15 +145,15 @@ try {
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -169,7 +169,7 @@ try {
             overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px;
             text-align: left;
@@ -177,17 +177,17 @@ try {
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
         .table-responsive-almacenatec { overflow-x: auto; border-radius: 10px; }
         .card-header-almacenatec {
@@ -204,10 +204,10 @@ try {
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
         .badge-almacenatec {
             display: inline-block;
             padding: 4px 12px;
@@ -217,20 +217,20 @@ try {
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
-        .badge-almacenatec.pendiente { background: #fef3c7; color: #d97706; }
+        .badge-almacenatec.pendiente { background: rgba(230,209,148,.45); color: #7a5c18; }
         .badge-almacenatec.autorizada,
-        .badge-almacenatec.autorizado { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.entregada,
         .badge-almacenatec.entregado { background: #d1fae5; color: #059669; }
         .badge-almacenatec.cancelada,
-        .badge-almacenatec.cancelado { background: #fee2e2; color: #dc2626; }
-        .badge-almacenatec.pagado { background: #dbeafe; color: #0B2D6B; }
+        .badge-almacenatec.cancelado { background: rgba(155,34,71,.12); color: #9B2247; }
+        .badge-almacenatec.pagado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.activo { background: #d1fae5; color: #059669; }
-        .badge-almacenatec.inactivo { background: #fee2e2; color: #dc2626; }
+        .badge-almacenatec.inactivo { background: rgba(155,34,71,.12); color: #9B2247; }
         .badge-almacenatec.orden_generada { background: #d1fae5; color: #059669; }
-        .badge-almacenatec.rechazada { background: #fee2e2; color: #dc2626; }
+        .badge-almacenatec.rechazada { background: rgba(155,34,71,.12); color: #9B2247; }
         .btn-accent-almacenatec {
-            background: #B81C2E;
+            background: #9B2247;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -244,10 +244,10 @@ try {
             align-items: center;
             gap: 6px;
         }
-        .btn-accent-almacenatec:hover { background: #8f1522; color: #FFFFFF; }
+        .btn-accent-almacenatec:hover { background: #611232; color: #FFFFFF; }
         .btn-ver-almacenatec {
-            background: rgba(11,45,107,.08);
-            color: #0B2D6B;
+            background: rgba(27,57,106,.08);
+            color: #1B396A;
             border: none;
             padding: 5px 12px;
             border-radius: 6px;
@@ -261,11 +261,11 @@ try {
             gap: 4px;
         }
         .btn-ver-almacenatec:hover {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
         }
         .info-banner {
-            background: linear-gradient(135deg, #0B2D6B, #071d46);
+            background: linear-gradient(135deg, #1B396A, #12274A);
             color: #fff;
             padding: 20px 24px;
             border-radius: 12px;
@@ -283,20 +283,20 @@ try {
             color: rgba(255,255,255,.7);
             margin: 0;
         }
-        .info-banner i { color: #c9973a; }
+        .info-banner i { color: #E6D194; }
         .resumen-card {
             background: #fff;
             border-radius: 12px;
             padding: 20px;
             text-align: center;
             box-shadow: 0 2px 8px rgba(0,0,0,.06);
-            border-left: 4px solid #0B2D6B;
+            border-left: 4px solid #1B396A;
         }
         .resumen-card .numero {
             font-family: 'Poppins', sans-serif;
             font-size: 32px;
             font-weight: 800;
-            color: #0B2D6B;
+            color: #1B396A;
         }
         .resumen-card .label {
             font-size: 12px;
@@ -308,7 +308,7 @@ try {
         .sin-resultados {
             text-align: center;
             padding: 40px 20px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .sin-resultados i {
             font-size: 48px;
@@ -319,18 +319,18 @@ try {
 
         /* Modal detalle */
         .modal-header-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #fff;
             border-radius: 10px 10px 0 0;
             padding: 16px 20px;
-            border-bottom: none;
+            border-bottom: 3px solid #E6D194;
         }
         .modal-header-almacenatec h5 { color: #fff; margin: 0; }
         .modal-header-almacenatec .btn-close { filter: invert(1); }
         .detalle-row {
             display: flex;
             padding: 8px 0;
-            border-bottom: 1px solid #F0F4F9;
+            border-bottom: 1px solid #F4F6F9;
         }
         .detalle-row:last-child { border-bottom: none; }
         .detalle-row .label {
@@ -341,7 +341,7 @@ try {
             font-size: 13px;
         }
         .detalle-row .value {
-            color: #1E293B;
+            color: #161A1D;
             font-size: 13px;
             flex: 1;
         }
@@ -402,7 +402,7 @@ try {
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-building me-2" style="color:#0B2D6B"></i>Mi Departamento</h1>
+                <h1><i class="bi bi-building me-2" style="color:#1B396A"></i>Mi Departamento</h1>
                 <div class="topbar-breadcrumb"><a href="home/index.php">Inicio</a> &rsaquo; <?= htmlspecialchars($departamento) ?></div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -421,14 +421,14 @@ try {
 
             <!-- Botón de Gestión de Usuarios para Jefes -->
             <a href="usuarios/main_usuarios.php" style="display: flex; align-items: center; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; margin-bottom: 24px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-                <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
-                    <i class="bi bi-people-fill" style="font-size: 24px; color: #0B2D6B;"></i>
+                <div style="width: 48px; height: 48px; background: rgba(27,57,106,.10); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                    <i class="bi bi-people-fill" style="font-size: 24px; color: #1B396A;"></i>
                 </div>
                 <div style="flex-grow: 1;">
-                    <h5 style="margin: 0; color: #1E293B; font-weight: 600; font-size: 16px;">Gestión de Usuarios</h5>
-                    <span style="color: #94A3B8; font-size: 14px;">Crear y administrar cuentas de tu departamento</span>
+                    <h5 style="margin: 0; color: #161A1D; font-weight: 600; font-size: 16px;">Gestión de Usuarios</h5>
+                    <span style="color: #807E82; font-size: 14px;">Crear y administrar cuentas de tu departamento</span>
                 </div>
-                <i class="bi bi-chevron-right" style="font-size: 20px; color: #94A3B8;"></i>
+                <i class="bi bi-chevron-right" style="font-size: 20px; color: #807E82;"></i>
             </a>
 
             <!-- Resumen de cantidades -->
@@ -488,7 +488,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($requisiciones as $r): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($r['folio'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($r['folio'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($r['fecha'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($r['jefe_solicitante'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($r['partida'] ?? '') ?></td>
@@ -535,7 +535,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($activos as $a): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($a['folio'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($a['folio'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($a['descripcion_bien'] ?? '') ?></td>
                                 <td><?= htmlspecialchars(($a['marca'] ?? '') . ' ' . ($a['modelo'] ?? '')) ?></td>
                                 <td><?= htmlspecialchars($a['resguardante'] ?? '—') ?></td>
@@ -581,7 +581,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($salidas as $s): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($s['folio'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($s['folio'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($s['fecha'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($s['departamento_nombre'] ?? '—') ?></td>
                                 <td><?= htmlspecialchars($s['proveedor'] ?? '') ?></td>
@@ -627,7 +627,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($vales_material as $v): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($v['folio'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($v['folio'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($v['fecha'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($v['solicita'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($v['area_uso'] ?? '') ?></td>
@@ -673,7 +673,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($vales_herramienta as $v): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($v['folio'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($v['folio'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($v['fecha'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($v['solicita'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($v['autoriza'] ?? '') ?></td>
@@ -720,7 +720,7 @@ try {
                             <?php else: ?>
                             <?php foreach ($compras as $c): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($c['no_orden_compra'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($c['no_orden_compra'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($c['no_factura'] ?? '—') ?></td>
                                 <td><?= htmlspecialchars($c['descripcion'] ?? '') ?></td>
                                 <td><span class="badge-almacenatec <?= $c['entregado'] ? 'entregado' : 'pendiente' ?>"><?= $c['entregado'] ? '✅ Entregado' : '⏳ Pendiente' ?></span></td>

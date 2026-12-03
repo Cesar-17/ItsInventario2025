@@ -19,22 +19,22 @@ $soloProductos = in_array($rol, $rolesRestringidos);
     <link rel="stylesheet" href="../css/style.css">
     <style>
         /* ============================================================
-           ESTILOS UNIFICADOS - PALETA LOGIN
+           ESTILOS UNIFICADOS - PALETA OFICIAL TECNM
            ============================================================ */
         .tabla-titulo {
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
         .tabla-titulo i {
-            color: #c9973a;
+            color: #A57F2C;
             font-size: 22px;
         }
         .tabla-titulo small {
@@ -53,7 +53,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
         }
         .table-almacenatec thead {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
         }
         .table-almacenatec thead th {
@@ -63,21 +63,21 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
         .table-almacenatec thead th i {
             margin-right: 6px;
-            color: #c9973a;
+            color: #E6D194;
         }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
         .table-almacenatec tbody tr:hover {
-            background: #F0F4F9;
+            background: #F4F6F9;
         }
         .table-almacenatec tbody tr:last-child td {
             border-bottom: none;
@@ -100,11 +100,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
         .card-header-almacenatec h3 i {
-            color: #c9973a;
+            color: #A57F2C;
             margin-right: 8px;
         }
         .search-almacenatec {
@@ -115,7 +115,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         .search-almacenatec i {
             position: absolute;
             left: 12px;
-            color: #94A3B8;
+            color: #807E82;
         }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px;
@@ -124,14 +124,14 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             font-size: 13px;
             font-family: 'Inter', sans-serif;
             background: #FFFFFF;
-            color: #1E293B;
+            color: #161A1D;
             transition: border-color 0.2s;
             min-width: 200px;
         }
         .search-almacenatec input:focus {
             outline: none;
-            border-color: #0B2D6B;
-            box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+            border-color: #1B396A;
+            box-shadow: 0 0 0 3px rgba(27,57,106,.1);
         }
         .badge-almacenatec {
             display: inline-block;
@@ -168,11 +168,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             text-decoration: none;
         }
         .btn-almacenatec.ver {
-            background: rgba(11,45,107,.08);
-            color: #0B2D6B;
+            background: rgba(27,57,106,.08);
+            color: #1B396A;
         }
         .btn-almacenatec.ver:hover {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
         }
         .btn-almacenatec.editar {
@@ -184,11 +184,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             color: #FFFFFF;
         }
         .btn-almacenatec.eliminar {
-            background: rgba(184,28,46,.08);
-            color: #B81C2E;
+            background: rgba(155,34,71,.08);
+            color: #9B2247;
         }
         .btn-almacenatec.eliminar:hover {
-            background: #B81C2E;
+            background: #9B2247;
             color: #FFFFFF;
         }
         .btn-almacenatec.success {
@@ -207,7 +207,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         }
         /* ── Botones de acción principales (azules) ── */
         .btn-primary-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -222,7 +222,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             gap: 6px;
         }
         .btn-primary-almacenatec:hover {
-            background: #071d46;
+            background: #12274A;
             color: #FFFFFF;
         }
         .btn-primary-almacenatec i {
@@ -232,7 +232,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             color: #FFFFFF;
         }
         .btn-accent-almacenatec {
-            background: #B81C2E;
+            background: #9B2247;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -247,11 +247,11 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             gap: 6px;
         }
         .btn-accent-almacenatec:hover {
-            background: #8f1522;
+            background: #611232;
             color: #FFFFFF;
         }
         .btn-accent-almacenatec i {
-            color: #c9973a;
+            color: #E6D194;
         }
         .btn-accent-almacenatec i:hover {
             color: #FFFFFF;
@@ -276,7 +276,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             color: #FFFFFF;
         }
         .btn-warning-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -291,7 +291,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             gap: 6px;
         }
         .btn-warning-almacenatec:hover {
-            background: #0B2D6B;
+            background: #12274A;
             color: #FFFFFF;
         }
         @media (max-width: 768px) {
@@ -372,7 +372,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Facturas</h1>
+                <h1><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Facturas</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="requisiciones.php">Almacén General</a> &rsaquo; Facturas</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -383,7 +383,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 
         <main class="content">
             <div class="page-header">
-                <h2><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Lista de Facturas</h2>
+                <h2><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Lista de Facturas</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <a href="requisiciones.php" class="btn-primary-almacenatec"><i class="bi bi-cart3"></i> Requisiciones</a>
                     <a href="ordenes_compra.php" class="btn-primary-almacenatec"><i class="bi bi-cart-check"></i> Órdenes de Compra</a>
@@ -437,7 +437,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 <div class="modal fade" id="modalFactura" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-file-earmark-text me-2"></i>Detalle de Factura</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -513,7 +513,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             const tr = document.createElement('tr');
             
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${f.numero_factura || ''}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${f.numero_factura || ''}</span></td>
                 <td>${f.fecha || ''}</td>
                 <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.cliente_nombre || ''}</td>
                 <td>${f.no_orden_compra || ''}</td>
@@ -549,16 +549,16 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 
                 let html = `
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #0B2D6B">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">N° Factura</div>
-                            <div style="font-weight:700;font-size:16px;color:#0B2D6B">${f.numero_factura || ''}</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #1B396A">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">N° Factura</div>
+                            <div style="font-weight:700;font-size:16px;color:#1B396A">${f.numero_factura || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid #c9973a">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Fecha</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid #A57F2C">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Fecha</div>
                             <div style="font-weight:600;font-size:15px">${f.fecha || ''}</div>
                         </div>
-                        <div style="background:#F0F4F9;padding:12px;border-radius:8px;border-left:3px solid ${f.estatus === 'emitida' ? '#059669' : '#d97706'}">
-                            <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Estatus</div>
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid ${f.estatus === 'emitida' ? '#059669' : '#d97706'}">
+                            <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Estatus</div>
                             <div><span class="badge-almacenatec ${estatusClass[f.estatus] || 'pendiente'}">${estatusLabels[f.estatus] || f.estatus}</span></div>
                         </div>
                     </div>
@@ -604,7 +604,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                         <div style="display:flex;justify-content:flex-end;gap:30px;flex-wrap:wrap;">
                             <div><strong>Subtotal:</strong> $${Number(f.subtotal || 0).toFixed(2)}</div>
                             <div><strong>IVA (16%):</strong> $${Number(f.iva || 0).toFixed(2)}</div>
-                            <div style="font-size:18px;color:#0B2D6B;"><strong>Total:</strong> $${Number(f.total || 0).toFixed(2)}</div>
+                            <div style="font-size:18px;color:#1B396A;"><strong>Total:</strong> $${Number(f.total || 0).toFixed(2)}</div>
                         </div>
                     </div>`;
 

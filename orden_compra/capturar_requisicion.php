@@ -22,14 +22,14 @@ $esFinanzas = ($rol === 'finanzas');
     <style>
         .form-section-title {
             font-size: 11px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1px; color: #94A3B8;
+            letter-spacing: 1px; color: #807E82;
             padding: 18px 0 8px; border-bottom: 1px solid #E2E8F0;
             margin-bottom: 16px;
         }
-        .form-section-title i { color: #0B2D6B; }
+        .form-section-title i { color: #1B396A; }
 
         .btn-azul-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -45,16 +45,16 @@ $esFinanzas = ($rol === 'finanzas');
             font-family: 'Poppins', sans-serif;
         }
         .btn-azul-almacenatec:hover {
-            background: #071d46;
+            background: #12274A;
             color: #FFFFFF;
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(11,45,107,.35);
+            box-shadow: 0 4px 14px rgba(27,57,106,.35);
         }
 
         .btn-outline-almacenatec {
             background: transparent;
-            color: #0B2D6B;
-            border: 1.5px solid #0B2D6B;
+            color: #1B396A;
+            border: 1.5px solid #1B396A;
             padding: 7px 17px;
             border-radius: 6px;
             font-size: 13.5px;
@@ -68,7 +68,7 @@ $esFinanzas = ($rol === 'finanzas');
             font-family: 'Poppins', sans-serif;
         }
         .btn-outline-almacenatec:hover {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
         }
 
@@ -82,17 +82,17 @@ $esFinanzas = ($rol === 'finanzas');
             height: 100%;
         }
         .tipo-compra-card:hover {
-            border-color: #0B2D6B;
-            background: #F0F4F9;
+            border-color: #1B396A;
+            background: #F4F6F9;
         }
         .tipo-compra-card.seleccionado {
-            border-color: #0B2D6B;
-            background: #F0F4F9;
-            box-shadow: 0 4px 14px rgba(11,45,107,.15);
+            border-color: #1B396A;
+            background: #F4F6F9;
+            box-shadow: 0 4px 14px rgba(27,57,106,.15);
         }
         .tipo-compra-card i {
             font-size: 28px;
-            color: #0B2D6B;
+            color: #1B396A;
             display: block;
             margin-bottom: 8px;
         }
@@ -100,12 +100,12 @@ $esFinanzas = ($rol === 'finanzas');
             font-family: 'Poppins', sans-serif;
             font-size: 14px;
             font-weight: 700;
-            color: #1E293B;
+            color: #161A1D;
             margin-bottom: 4px;
         }
         .tipo-compra-card p {
             font-size: 12px;
-            color: #94A3B8;
+            color: #807E82;
             margin: 0;
         }
         .tipo-compra-card input[type="radio"] {
@@ -166,7 +166,7 @@ $esFinanzas = ($rol === 'finanzas');
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-file-earmark-text me-2" style="color:#0B2D6B"></i>Nueva Requisición</h1>
+                <h1><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Nueva Requisición</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="requisiciones.php">Almacén General</a> &rsaquo; Nueva Requisición</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">

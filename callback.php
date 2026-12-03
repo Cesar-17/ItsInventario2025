@@ -2,10 +2,27 @@
 // callback.php
 // Microsoft redirige aquí después de que el usuario inicia sesión
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// ============================================================
+// DETECCIÓN AUTOMÁTICA DE RUTA BASE (Local, IP Móvil o Internet)
+// ============================================================
+if (!defined('BASE_PATH')) {
+    $docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
+    $projectRoot = str_replace('\\', '/', realpath(__DIR__) ?: '');
+
+    if ($docRoot !== '' && strpos($projectRoot, $docRoot) === 0) {
+        $subPath = trim(substr($projectRoot, strlen($docRoot)), '/');
+        define('BASE_PATH', $subPath === '' ? '/' : '/' . $subPath . '/');
+    } else {
+        define('BASE_PATH', '/');
+    }
+}
 
 // Cargar configuración
-$config = include 'config_microsoft.php';
+$config = include __DIR__ . '/config_microsoft.php';
 
 // ============================================================
 // PASO 1: Verificar que no haya errores

@@ -45,15 +45,15 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small {
             font-size: 13px;
             font-weight: 400;
@@ -70,7 +70,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
         }
         .table-almacenatec thead {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
         }
         .table-almacenatec thead th {
@@ -80,20 +80,20 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a;
+            border-bottom: 3px solid #E6D194;
             white-space: nowrap;
         }
         .table-almacenatec thead th i {
             margin-right: 6px;
-            color: #c9973a;
+            color: #E6D194;
         }
         .table-almacenatec tbody td {
             padding: 10px 16px;
             border-bottom: 1px solid #E2E8F0;
-            color: #1E293B;
+            color: #161A1D;
             vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
         .table-responsive-almacenatec {
             overflow-x: auto;
@@ -113,13 +113,13 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
-            color: #0B2D6B;
+            color: #1B396A;
             margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
 
         .btn-primary-almacenatec {
-            background: #0B2D6B;
+            background: #1B396A;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -133,13 +133,13 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             align-items: center;
             gap: 6px;
         }
-        .btn-primary-almacenatec:hover { background: #071d46; color: #FFFFFF; }
-        .btn-primary-almacenatec i { color: #c9973a; }
+        .btn-primary-almacenatec:hover { background: #12274A; color: #FFFFFF; }
+        .btn-primary-almacenatec i { color: #E6D194; }
 
         .btn-outline-almacenatec {
             background: transparent;
-            color: #0B2D6B;
-            border: 1.5px solid #0B2D6B;
+            color: #1B396A;
+            border: 1.5px solid #1B396A;
             padding: 7px 17px;
             border-radius: 8px;
             font-size: 13.5px;
@@ -151,12 +151,12 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             align-items: center;
             gap: 6px;
         }
-        .btn-outline-almacenatec:hover { background: #0B2D6B; color: #FFFFFF; }
-        .btn-outline-almacenatec i { color: #0B2D6B; }
+        .btn-outline-almacenatec:hover { background: #1B396A; color: #FFFFFF; }
+        .btn-outline-almacenatec i { color: #1B396A; }
         .btn-outline-almacenatec:hover i { color: #FFFFFF; }
 
         .btn-accent-almacenatec {
-            background: #B81C2E;
+            background: #9B2247;
             color: #FFFFFF;
             border: none;
             padding: 9px 18px;
@@ -170,12 +170,12 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             align-items: center;
             gap: 6px;
         }
-        .btn-accent-almacenatec:hover { background: #8f1522; color: #FFFFFF; }
+        .btn-accent-almacenatec:hover { background: #611232; color: #FFFFFF; }
 
         /* ── Etiqueta ── */
         .etiqueta-card {
             background: #fff;
-            border: 2px solid #0B2D6B;
+            border: 2px solid #1B396A;
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 16px;
@@ -185,12 +185,12 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         .etiqueta-card h4 {
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
-            color: #0B2D6B;
+            color: #1B396A;
             font-weight: 700;
             letter-spacing: 1px;
             margin-bottom: 10px;
             text-transform: uppercase;
-            border-bottom: 2px solid #c9973a;
+            border-bottom: 2px solid #A57F2C;
             padding-bottom: 6px;
         }
         .etiqueta-card .campo {
@@ -199,7 +199,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             margin-bottom: 4px;
         }
         .etiqueta-card .campo strong {
-            color: #0B2D6B;
+            color: #1B396A;
             display: inline-block;
             width: 100px;
         }
@@ -210,22 +210,22 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
         .info-activo {
-            background: #F0F4F9;
+            background: #F4F6F9;
             padding: 16px 20px;
             border-radius: 10px;
             margin-bottom: 20px;
-            border-left: 4px solid #0B2D6B;
+            border-left: 4px solid #1B396A;
         }
         .info-activo .label {
             font-size: 11px;
-            color: #94A3B8;
+            color: #807E82;
             text-transform: uppercase;
             font-weight: 600;
         }
         .info-activo .value {
             font-weight: 600;
             font-size: 15px;
-            color: #1E293B;
+            color: #161A1D;
         }
 
         @media print {
@@ -236,7 +236,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             .main-wrapper { margin-left: 0 !important; }
             .content { padding: 0 !important; }
             .card-panel { box-shadow: none !important; border: none !important; }
-            .etiqueta-card { border: 2px solid #0B2D6B !important; page-break-inside: avoid; }
+            .etiqueta-card { border: 2px solid #1B396A !important; page-break-inside: avoid; }
             .etiqueta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         }
     </style>
@@ -278,7 +278,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-tag me-2" style="color:#0B2D6B"></i>Etiquetas Generadas</h1>
+                <h1><i class="bi bi-tag me-2" style="color:#1B396A"></i>Etiquetas Generadas</h1>
                 <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="index.php">Activo Fijo</a> &rsaquo; Etiquetas</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -320,7 +320,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
 
             <div class="page-header no-print">
-                <h2><i class="bi bi-tag me-2" style="color:#0B2D6B"></i>Etiquetas de Inventario</h2>
+                <h2><i class="bi bi-tag me-2" style="color:#1B396A"></i>Etiquetas de Inventario</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <a href="index.php" class="btn-outline-almacenatec"><i class="bi bi-arrow-left me-1"></i> Volver</a>
                     <button class="btn-primary-almacenatec" onclick="imprimirTodasEtiquetas()"><i class="bi bi-printer me-1"></i> Imprimir Todas</button>
@@ -361,7 +361,7 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <tbody>
                             <?php foreach ($etiquetas as $et): ?>
                             <tr>
-                                <td><span style="font-weight:600;color:#0B2D6B"><?= htmlspecialchars($et['num_inventario_completo'] ?? '') ?></span></td>
+                                <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($et['num_inventario_completo'] ?? '') ?></span></td>
                                 <td><?= htmlspecialchars($et['num_inventario_base'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($et['usuario_etiqueta'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($et['area_etiqueta'] ?? '') ?></td>
@@ -450,10 +450,10 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         html += '* { margin: 0; padding: 0; box-sizing: border-box; }';
         html += 'body { font-family: Arial, sans-serif; padding: 10px; background: #fff; }';
         html += '.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }';
-        html += '.etiqueta { border: 2px solid #0B2D6B; border-radius: 8px; padding: 12px; text-align: center; page-break-inside: avoid; }';
-        html += '.etiqueta h4 { font-size: 11px; color: #0B2D6B; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; border-bottom: 2px solid #c9973a; padding-bottom: 5px; }';
+        html += '.etiqueta { border: 2px solid #1B396A; border-radius: 8px; padding: 12px; text-align: center; page-break-inside: avoid; }';
+        html += '.etiqueta h4 { font-size: 11px; color: #1B396A; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; border-bottom: 2px solid #A57F2C; padding-bottom: 5px; }';
         html += '.etiqueta .campo { font-size: 10px; text-align: left; margin-bottom: 3px; }';
-        html += '.etiqueta .campo strong { color: #0B2D6B; display: inline-block; width: 90px; }';
+        html += '.etiqueta .campo strong { color: #1B396A; display: inline-block; width: 90px; }';
         html += '.etiqueta .barcode { margin-top: 8px; padding-top: 5px; border-top: 1px dashed #E2E8F0; }';
         html += '@media print { body { padding: 5px; } .grid { gap: 8px; } }';
         html += '</style></head><body>';
@@ -497,10 +497,10 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         html += '<style>';
         html += '* { margin: 0; padding: 0; box-sizing: border-box; }';
         html += 'body { font-family: Arial, sans-serif; padding: 20px; display: flex; justify-content: center; background: #fff; }';
-        html += '.etiqueta { border: 2px solid #0B2D6B; border-radius: 8px; padding: 16px; text-align: center; width: 400px; }';
-        html += '.etiqueta h4 { font-size: 12px; color: #0B2D6B; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; border-bottom: 2px solid #c9973a; padding-bottom: 6px; }';
+        html += '.etiqueta { border: 2px solid #1B396A; border-radius: 8px; padding: 16px; text-align: center; width: 400px; }';
+        html += '.etiqueta h4 { font-size: 12px; color: #1B396A; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; border-bottom: 2px solid #A57F2C; padding-bottom: 6px; }';
         html += '.etiqueta .campo { font-size: 11px; text-align: left; margin-bottom: 4px; }';
-        html += '.etiqueta .campo strong { color: #0B2D6B; display: inline-block; width: 100px; }';
+        html += '.etiqueta .campo strong { color: #1B396A; display: inline-block; width: 100px; }';
         html += '.etiqueta .barcode { margin-top: 10px; padding-top: 6px; border-top: 1px dashed #E2E8F0; }';
         html += '@media print { body { padding: 0; } }';
         html += '</style></head><body>';

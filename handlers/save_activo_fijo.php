@@ -21,7 +21,10 @@ if ($tipo === 'salida') {
         if (!$activo) { http_response_code(400); echo 'El activo no está disponible.'; exit; }
 
         $folio = 'SAL-' . date('Ymd') . '-' . rand(1000, 9999);
-        $tipo_compra = trim($_POST['tipo_compra'] ?? $activo['tipo_compra'] ?? 'normal');
+        $tipo_compra = mb_strtolower(trim($_POST['tipo_compra'] ?? $activo['tipo_compra'] ?? 'regular'), 'UTF-8');
+        if (!in_array($tipo_compra, ['regular', 'partida_5000', 'licitacion'])) {
+            $tipo_compra = 'regular';
+        }
         $proveedor = trim($_POST['proveedor'] ?? 'N/A');
         $fecha_hoy = date('Y-m-d');
         
@@ -64,7 +67,9 @@ if ($tipo === 'salida') {
     }
 }
 
-// ENTRADA (Igual)
+// =============================================
+// ENTRADA
+// =============================================
 $num_oficina = trim($_POST['num_oficina'] ?? '');
 $fecha = trim($_POST['fecha'] ?? '');
 $jefe_departamento = trim($_POST['jefe_departamento'] ?? '');
@@ -78,7 +83,11 @@ $modelo = trim($_POST['modelo'] ?? '');
 $serie = trim($_POST['serie'] ?? '');
 $disponible = isset($_POST['disponible']) ? 1 : 0;
 $cantidad_unidades = isset($_POST['cantidad_unidades']) ? max(1, (int)$_POST['cantidad_unidades']) : 1;
-$tipo_compra = trim($_POST['tipo_compra'] ?? 'normal');
+
+$tipo_compra = mb_strtolower(trim($_POST['tipo_compra'] ?? 'regular'), 'UTF-8');
+if (!in_array($tipo_compra, ['regular', 'partida_5000', 'licitacion'])) {
+    $tipo_compra = 'regular';
+}
 
 $tipo_equipo = 'otro';
 if (isset($_POST['tipo_pc']) && $_POST['tipo_pc'] == 'pc') $tipo_equipo = 'pc';

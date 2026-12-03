@@ -32,7 +32,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         /* ── Filtros ── */
         .filtros-almacenatec {
             display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-            padding: 12px 18px; background: #f8faff; border-radius: 8px;
+            padding: 12px 18px; background: #F4F6F9; border-radius: 8px;
             border: 1px solid #E2E8F0; margin-bottom: 16px;
         }
         .filtros-almacenatec .btn-filtro {
@@ -40,20 +40,20 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             background: #FFFFFF; font-size: 12px; font-weight: 600;
             cursor: pointer; transition: all 0.2s; color: #475569;
         }
-        .filtros-almacenatec .btn-filtro:hover { border-color: #0B2D6B; color: #0B2D6B; }
-        .filtros-almacenatec .btn-filtro.active { background: #0B2D6B; color: #FFFFFF; border-color: #0B2D6B; }
+        .filtros-almacenatec .btn-filtro:hover { border-color: #1B396A; color: #1B396A; }
+        .filtros-almacenatec .btn-filtro.active { background: #1B396A; color: #FFFFFF; border-color: #1B396A; }
         .filtros-almacenatec .btn-filtro.active-disponible { background: #059669; color: #FFFFFF; border-color: #059669; }
         .filtros-almacenatec .btn-filtro.active-no-disponible { background: #dc2626; color: #FFFFFF; border-color: #dc2626; }
 
         /* ── Búsqueda ── */
         .search-almacenatec { position: relative; display: inline-flex; align-items: center; }
-        .search-almacenatec i { position: absolute; left: 12px; color: #94A3B8; font-size: 15px; }
+        .search-almacenatec i { position: absolute; left: 12px; color: #807E82; font-size: 15px; }
         .search-almacenatec input {
             padding: 8px 12px 8px 36px; border: 1.5px solid #E2E8F0; border-radius: 8px;
             font-size: 13px; font-family: 'Inter', sans-serif; background: #FFFFFF;
-            color: #1E293B; transition: border-color 0.2s; min-width: 200px;
+            color: #161A1D; transition: border-color 0.2s; min-width: 200px;
         }
-        .search-almacenatec input:focus { outline: none; border-color: #0B2D6B; box-shadow: 0 0 0 3px rgba(11,45,107,.1); }
+        .search-almacenatec input:focus { outline: none; border-color: #1B396A; box-shadow: 0 0 0 3px rgba(27,57,106,.1); }
 
         /* ── Tabla ── */
         .table-almacenatec {
@@ -61,20 +61,20 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             background: #FFFFFF; border-radius: 10px; overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
         }
-        .table-almacenatec thead { background: #0B2D6B; color: #FFFFFF; }
+        .table-almacenatec thead { background: #1B396A; color: #FFFFFF; }
         .table-almacenatec thead th {
             padding: 12px 16px; text-align: left; font-weight: 600;
             font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
-            border-bottom: 3px solid #c9973a; white-space: nowrap;
+            border-bottom: 3px solid #E6D194; white-space: nowrap;
         }
-        .table-almacenatec thead th i { margin-right: 6px; color: #c9973a; }
+        .table-almacenatec thead th i { margin-right: 6px; color: #E6D194; }
         .table-almacenatec tbody td {
             padding: 10px 16px; border-bottom: 1px solid #E2E8F0;
-            color: #1E293B; vertical-align: middle;
+            color: #161A1D; vertical-align: middle;
         }
-        .table-almacenatec tbody tr:hover { background: #F0F4F9; }
+        .table-almacenatec tbody tr:hover { background: #F4F6F9; }
         .table-almacenatec tbody tr:last-child td { border-bottom: none; }
-        .table-almacenatec .text-muted { color: #94A3B8 !important; text-align: center; padding: 30px 0; }
+        .table-almacenatec .text-muted { color: #807E82 !important; text-align: center; padding: 30px 0; }
 
         /* ── Tabla responsiva ── */
         .table-responsive-almacenatec { overflow-x: auto; border-radius: 10px; }
@@ -82,10 +82,10 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         /* ── Título de tabla ── */
         .tabla-titulo {
             font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700;
-            color: #0B2D6B; margin-bottom: 16px; display: flex; align-items: center;
-            gap: 10px; padding-bottom: 10px; border-bottom: 3px solid #c9973a;
+            color: #1B396A; margin-bottom: 16px; display: flex; align-items: center;
+            gap: 10px; padding-bottom: 10px; border-bottom: 3px solid #E6D194;
         }
-        .tabla-titulo i { color: #c9973a; font-size: 22px; }
+        .tabla-titulo i { color: #A57F2C; font-size: 22px; }
         .tabla-titulo small { font-size: 13px; font-weight: 400; color: #475569; margin-left: 8px; }
 
         /* ── Card header ── */
@@ -96,25 +96,25 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         }
         .card-header-almacenatec h3 {
             font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
-            color: #0B2D6B; margin: 0;
+            color: #1B396A; margin: 0;
         }
-        .card-header-almacenatec h3 i { color: #c9973a; margin-right: 8px; }
+        .card-header-almacenatec h3 i { color: #A57F2C; margin-right: 8px; }
 
         /* ── Botones ── */
         .btn-almacenatec {
-            background: #0B2D6B; color: #fff; border: none; padding: 9px 18px;
+            background: #1B396A; color: #fff; border: none; padding: 9px 18px;
             border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer;
             transition: all .2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-almacenatec:hover { background: #071d46; color: #fff; }
+        .btn-almacenatec:hover { background: #12274A; color: #fff; }
         
         .btn-etiqueta-ver {
-            background: transparent; color: #0B2D6B; border: 1.5px solid #0B2D6B;
+            background: transparent; color: #1B396A; border: 1.5px solid #1B396A;
             padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
             cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center;
             gap: 4px; white-space: nowrap;
         }
-        .btn-etiqueta-ver:hover { background: #0B2D6B; color: #fff; }
+        .btn-etiqueta-ver:hover { background: #1B396A; color: #fff; }
 
         /* ── Pestañas ── */
         .tab-container { display: flex; gap: 4px; border-bottom: 2px solid #E2E8F0; margin-bottom: 16px; }
@@ -123,8 +123,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             color: #475569; cursor: pointer; border-bottom: 3px solid transparent;
             transition: all .2s; font-size: 14px;
         }
-        .tab-btn:hover { color: #1E293B; }
-        .tab-btn.active { color: #0B2D6B; border-bottom-color: #0B2D6B; }
+        .tab-btn:hover { color: #161A1D; }
+        .tab-btn.active { color: #1B396A; border-bottom-color: #1B396A; }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
     </style>
@@ -179,22 +179,22 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 
         <main class="content">
             <div class="page-header">
-                <h2><i class="bi bi-safe-fill me-2" style="color:#0B2D6B"></i>Gestión de Activos Fijos</h2>
+                <h2><i class="bi bi-safe-fill me-2" style="color:#1B396A"></i>Gestión de Activos Fijos</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <button onclick="location.href='capturar.php?tipo=entrada'" class="btn-almacenatec">
-                        <i class="bi bi-arrow-down-circle" style="color:#c9973a;"></i> Entrada
+                        <i class="bi bi-arrow-down-circle" style="color:#E6D194;"></i> Entrada
                     </button>
                     <button onclick="location.href='capturar.php?tipo=salida'" class="btn-almacenatec">
-                        <i class="bi bi-arrow-up-circle" style="color:#c9973a;"></i> Salida
+                        <i class="bi bi-arrow-up-circle" style="color:#E6D194;"></i> Salida
                     </button>
                     <a href="equipos.php" class="btn-almacenatec">
-                        <i class="bi bi-laptop" style="color:#c9973a;"></i> Equipos
+                        <i class="bi bi-laptop" style="color:#E6D194;"></i> Equipos
                     </a>
                     <a href="transferir.php" class="btn-almacenatec">
-                        <i class="bi bi-arrow-left-right" style="color:#c9973a;"></i> Transferir
+                        <i class="bi bi-arrow-left-right" style="color:#E6D194;"></i> Transferir
                     </a>
                     <a href="historial_transferencias.php" class="btn-almacenatec">
-                        <i class="bi bi-clock-history" style="color:#c9973a;"></i> Historial Transferencias
+                        <i class="bi bi-clock-history" style="color:#E6D194;"></i> Historial Transferencias
                     </a>
                    
                     <button onclick="exportarExcel()" style="background:#16a34a;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;" onmouseover="this.style.background='#15803d'" onmouseout="this.style.background='#16a34a'">
@@ -326,7 +326,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 <div class="modal fade" id="modalGenerarEtiqueta" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg"> 
         <div class="modal-content">
-            <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+            <div class="modal-header" style="background:#1B396A;color:#fff;">
                 <h5 class="modal-title" style="color:#fff;"><i class="bi bi-tag me-2"></i>Generar Etiquetas</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
             </div>
@@ -444,7 +444,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             const dispIcon = a.disponible ? 'bi-check-circle-fill' : 'bi-x-circle-fill';
             const dispClass = a.disponible ? 'badge-disponible' : 'badge-no-disponible';
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${a.id}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${a.id}</span></td>
                 <td><span class="badge-tipo ${tipoClass}"><i class="bi ${tipoIcon} me-1"></i>${a.tipo}</span></td>
                 <td>${a.num_oficina || ''}</td>
                 <td><small style="color:#475569">${a.fecha || ''}</small></td>
@@ -518,7 +518,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             }
 
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#0B2D6B">${a.id}</span></td>
+                <td><span style="font-weight:600;color:#1B396A">${a.id}</span></td>
                 <td><span class="badge-tipo ${tipoClass}"><i class="bi ${tipoIcon} me-1"></i>${a.folio || ''}</span></td>
                 <td>${a.num_oficina || ''}</td>
                 <td><small style="color:#475569">${a.fecha || ''}</small></td>
@@ -743,7 +743,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                         padding: 10px 20px; border-radius: 6px; font-size: 14px;
                         font-weight: bold; cursor: pointer; border: none;
                     }
-                    .btn-print { background: #0B2D6B; color: #fff; }
+                    .btn-print { background: #1B396A; color: #fff; }
                     .btn-close { background: #e2e8f0; color: #1e293b; }
 
                     /* GRID PARA IMPRESIÓN: 3 COLUMNAS, 10 FILAS */
@@ -772,9 +772,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                     .etiqueta .header {
                         font-size: 6pt;
                         font-weight: bold;
-                        color: #0B2D6B;
+                        color: #1B396A;
                         text-align: center;
-                        border-bottom: 1px solid #c9973a;
+                        border-bottom: 1px solid #A57F2C;
                         padding-bottom: 0.5mm;
                         margin-bottom: 1mm;
                         text-transform: uppercase;
@@ -789,7 +789,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                         overflow: hidden;
                         text-overflow: ellipsis;
                     }
-                    .etiqueta .campo strong { color: #0B2D6B; }
+                    .etiqueta .campo strong { color: #1B396A; }
                     
                     /* CÓDIGO DE BARRAS */
                     .barcode-container {

@@ -16,22 +16,22 @@
   <script src="js/html5-qrcode.min.js"></script>
   <style>
     /* ============================================================
-       ESTILOS UNIFICADOS - PALETA LOGIN
+       ESTILOS UNIFICADOS - PALETA OFICIAL TECNM
        ============================================================ */
     .tabla-titulo {
       font-family: 'Poppins', sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: #0B2D6B;
+      color: #1B396A;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       padding-bottom: 10px;
-      border-bottom: 3px solid #c9973a;
+      border-bottom: 3px solid #E6D194;
     }
     .tabla-titulo i {
-      color: #c9973a;
+      color: #A57F2C;
       font-size: 22px;
     }
     .tabla-titulo small {
@@ -50,7 +50,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.05);
     }
     .table-almacenatec thead {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #FFFFFF;
     }
     .table-almacenatec thead th {
@@ -60,21 +60,21 @@
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      border-bottom: 3px solid #c9973a;
+      border-bottom: 3px solid #E6D194;
       white-space: nowrap;
     }
     .table-almacenatec thead th i {
       margin-right: 6px;
-      color: #c9973a;
+      color: #E6D194;
     }
     .table-almacenatec tbody td {
       padding: 10px 16px;
       border-bottom: 1px solid #E2E8F0;
-      color: #1E293B;
+      color: #161A1D;
       vertical-align: middle;
     }
     .table-almacenatec tbody tr:hover {
-      background: #F0F4F9;
+      background: #F4F6F9;
     }
     .table-almacenatec tbody tr:last-child td {
       border-bottom: none;
@@ -97,11 +97,11 @@
       font-family: 'Poppins', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: #0B2D6B;
+      color: #1B396A;
       margin: 0;
     }
     .card-header-almacenatec h3 i {
-      color: #c9973a;
+      color: #A57F2C;
       margin-right: 8px;
     }
     .search-almacenatec {
@@ -112,7 +112,7 @@
     .search-almacenatec i {
       position: absolute;
       left: 12px;
-      color: #94A3B8;
+      color: #807E82;
     }
     .search-almacenatec input {
       padding: 8px 12px 8px 36px;
@@ -121,14 +121,14 @@
       font-size: 13px;
       font-family: 'Inter', sans-serif;
       background: #FFFFFF;
-      color: #1E293B;
+      color: #161A1D;
       transition: border-color 0.2s;
       min-width: 200px;
     }
     .search-almacenatec input:focus {
       outline: none;
-      border-color: #0B2D6B;
-      box-shadow: 0 0 0 3px rgba(11,45,107,.1);
+      border-color: #1B396A;
+      box-shadow: 0 0 0 3px rgba(27,57,106,.1);
     }
     .badge-almacenatec {
       display: inline-block;
@@ -162,11 +162,11 @@
       text-decoration: none;
     }
     .btn-almacenatec.ver {
-      background: rgba(11,45,107,.08);
-      color: #0B2D6B;
+      background: rgba(27,57,106,.08);
+      color: #1B396A;
     }
     .btn-almacenatec.ver:hover {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #FFFFFF;
     }
     .btn-almacenatec.editar {
@@ -178,25 +178,25 @@
       color: #FFFFFF;
     }
     .btn-almacenatec.eliminar {
-      background: rgba(184,28,46,.08);
-      color: #B81C2E;
+      background: rgba(155,34,71,.08);
+      color: #9B2247;
     }
     .btn-almacenatec.eliminar:hover {
-      background: #B81C2E;
+      background: #9B2247;
       color: #FFFFFF;
     }
     .btn-almacenatec.imprimir {
-      background: rgba(11,45,107,.08);
-      color: #0B2D6B;
+      background: rgba(27,57,106,.08);
+      color: #1B396A;
     }
     .btn-almacenatec.imprimir:hover {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #FFFFFF;
     }
 
     /* ── Botones de acción principales (azules) ── */
     .btn-primary-almacenatec {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #FFFFFF;
       border: none;
       padding: 9px 18px;
@@ -211,17 +211,17 @@
       gap: 6px;
     }
     .btn-primary-almacenatec:hover {
-      background: #0B2D6B;
+      background: #12274A;
       color: #FFFFFF;
     }
     .btn-primary-almacenatec i {
-      color: #ffff;
+      color: #FFFFFF;
     }
     .btn-primary-almacenatec i:hover {
       color: #FFFFFF;
     }
     .btn-accent-almacenatec {
-      background: #0B2D6B;
+      background: #9B2247;
       color: #FFFFFF;
       border: none;
       padding: 9px 18px;
@@ -236,11 +236,11 @@
       gap: 6px;
     }
     .btn-accent-almacenatec:hover {
-      background: #0B2D6B;
+      background: #611232;
       color: #FFFFFF;
     }
     .btn-warning-almacenatec {
-      background: #0B2D6B;
+      background: #1B396A;
       color: #FFFFFF;
       border: none;
       padding: 9px 18px;
@@ -255,13 +255,13 @@
       gap: 6px;
     }
     .btn-warning-almacenatec:hover {
-      background: #0B2D6B;
+      background: #12274A;
       color: #FFFFFF;
     }
     .btn-outline-almacenatec {
-      background: #0B2D6B;
-      color: #ffff;
-      border: 1.5px solid #0B2D6B;
+      background: #1B396A;
+      color: #FFFFFF;
+      border: 1.5px solid #1B396A;
       padding: 8px 18px;
       border-radius: 8px;
       font-size: 13.5px;
@@ -274,7 +274,7 @@
       gap: 6px;
     }
     .btn-outline-almacenatec:hover {
-      background: #0B2D6B;
+      background: #12274A;
       color: #FFFFFF;
     }
 
@@ -358,7 +358,7 @@
     <header class="topbar">
       <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
       <div class="topbar-info">
-        <h1><i class="bi bi-box-seam me-2" style="color:#0B2D6B"></i>Productos</h1>
+        <h1><i class="bi bi-box-seam me-2" style="color:#1B396A"></i>Productos</h1>
         <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; Productos</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
@@ -369,7 +369,7 @@
 
     <main class="content">
       <div class="page-header">
-        <h2><i class="bi bi-box-seam me-2" style="color:#0B2D6B"></i>Productos</h2>
+        <h2><i class="bi bi-box-seam me-2" style="color:#1B396A"></i>Productos</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a href="capturarProd.php" class="btn-primary-almacenatec"><i class="bi bi-plus-lg me-1"></i> Capturar Producto</a>
           <a href="vale_material.php" class="btn-accent-almacenatec"><i class="bi bi-file-earmark-text me-1"></i> Vale por Material</a>
@@ -427,7 +427,7 @@
 
 <div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg"><div class="modal-content">
-    <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+    <div class="modal-header" style="background:#1B396A;color:#fff;">
       <h5 class="modal-title" style="color:#fff;"><i class="bi bi-box-seam me-2"></i>Información del Producto</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
     </div>
@@ -441,7 +441,7 @@
 
 <div class="modal fade" id="scannerModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content">
-    <div class="modal-header" style="background:#0B2D6B;color:#fff;">
+    <div class="modal-header" style="background:#1B396A;color:#fff;">
       <h5 class="modal-title" style="color:#fff;"><i class="bi bi-camera me-2"></i>Escanear código</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
     </div>
@@ -456,8 +456,8 @@
   async function fetchProductos(){try{const res=await fetch('<?= BASE_PATH ?>includes/get_productos.php');const data=await res.json();if(!data.ok){console.error('Error:',data.error);return;}window._productos=data.productos||[];renderTable(window._productos);}catch(err){console.error('fetchProductos:',err);}}
   function ensureHtml5Qrcode(t=8000){const src=['js/html5-qrcode.min.js','https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];function tryLoad(s,p){return new Promise((res,rej)=>{if(window.Html5Qrcode)return res();const el=document.createElement('script');el.src=s;let done=false;const to=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout '+s));}},p);el.onload=function(){if(done)return;done=true;clearTimeout(to);if(window.Html5Qrcode)res();else rej(new Error('not found '+s));};el.onerror=function(){if(done)return;done=true;clearTimeout(to);rej(new Error('Failed '+s));};document.head.appendChild(el);});}return new Promise(async(res,rej)=>{const p=Math.max(3000,Math.floor(t/src.length));for(const s of src){try{await tryLoad(s,p);return res();}catch(e){}}rej(new Error('All html5-qrcode sources failed'));});}
   function escapeHtml(s){if(!s&&s!==0)return'';return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-  function renderTable(rows){const tbody=document.getElementById('productosTableBody');tbody.innerHTML='';for(const p of rows){const isActive=p.activo==1;const tr=document.createElement('tr');tr.innerHTML=`<td><span style="font-weight:700;color:#0B2D6B">${p.id}</span></td><td style="text-align:left;min-width:180px"><div style="font-weight:600;font-size:13.5px">${escapeHtml(p.descripcion)}</div><div style="font-size:11.5px;color:#475569">${escapeHtml(p.marca||'')} ${escapeHtml(p.modelo||'')}</div><div style="font-size:11px;color:#94A3B8;font-family:monospace">${escapeHtml(p.codigo_barras||'')}</div><div style="margin-top:5px"><svg id="barcode-row-${p.id}" width="130" height="28"></svg></div></td><td>${escapeHtml(p.categoria||'')}</td><td>${escapeHtml(p.unidad||'')}</td><td style="font-weight:600">$${p.costo_promedio}</td><td>${p.categoria_id==2000?`<span style="font-weight:700;color:#0B2D6B">${p.stock_actual}</span>`:'<span style="color:#94A3B8;font-size:12px">N/A</span>'}</td><td>${isActive?'<span class="badge-almacenatec activo"><i class="bi bi-check-circle-fill"></i> Activo</span>':'<span class="badge-almacenatec inactivo"><i class="bi bi-x-circle-fill"></i> Inactivo</span>'}</td><td><div class="acciones-botones"><button class="btn-almacenatec ver" onclick="viewProducto(${p.id})"><i class="bi bi-eye"></i></button><button class="btn-almacenatec eliminar" onclick="toggleProducto(${p.id},${p.activo})">${isActive?'<i class="bi bi-arrow-down-circle"></i>':'<i class="bi bi-arrow-up-circle"></i>'}</button><button class="btn-almacenatec imprimir" onclick="printLabelFromRow(${p.id})"><i class="bi bi-printer"></i></button></div></td>`;tbody.appendChild(tr);setTimeout(function(){try{const svg=document.getElementById('barcode-row-'+p.id);if(svg&&p.codigo_barras)JsBarcode(svg,String(p.codigo_barras),{format:'CODE128',displayValue:false,height:28,margin:0});}catch(e){}},10);}}
-  function viewProducto(id){const p=(window._productos||[]).find(x=>x.id==id);if(!p)return alert('Producto no encontrado');const body=document.getElementById('modalProductoBody');body.innerHTML=`<dl class="row" style="font-size:13.5px"><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">ID</dt><dd class="col-sm-8">${p.id}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Descripción</dt><dd class="col-sm-8">${escapeHtml(p.descripcion||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Cód. barras</dt><dd class="col-sm-8"><span style="font-family:monospace">${escapeHtml(p.codigo_barras||'')}</span><br><svg id="barcode-svg-${p.id}" style="margin-top:8px"></svg></dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Marca</dt><dd class="col-sm-8">${escapeHtml(p.marca||'—')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Modelo</dt><dd class="col-sm-8">${escapeHtml(p.modelo||'—')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Categoría</dt><dd class="col-sm-8">${escapeHtml(p.categoria||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Unidad</dt><dd class="col-sm-8">${escapeHtml(p.unidad||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Costo prom.</dt><dd class="col-sm-8" style="font-weight:700;color:#0B2D6B">$${p.costo_promedio||'0.00'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Stock mín.</dt><dd class="col-sm-8">${p.stock_minimo||'0'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Stock actual</dt><dd class="col-sm-8">${p.categoria_id==2000?(p.stock_actual||'0'):'N/A (Activo Fijo)'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Estado</dt><dd class="col-sm-8">${p.activo==1?'<span class="badge-almacenatec activo"><i class="bi bi-check-circle-fill"></i> Activo</span>':'<span class="badge-almacenatec inactivo"><i class="bi bi-x-circle-fill"></i> Inactivo</span>'}</dd></dl>`;const btn=document.getElementById('printLabelBtn');if(btn){btn.style.display='inline-flex';btn.onclick=function(){printLabel(p);};}new bootstrap.Modal(document.getElementById('modalProducto')).show();setTimeout(function(){try{const svg=document.getElementById('barcode-svg-'+p.id);if(svg&&p.codigo_barras)JsBarcode(svg,String(p.codigo_barras),{format:'CODE128',displayValue:true,fontSize:14});}catch(err){}},50);}
+  function renderTable(rows){const tbody=document.getElementById('productosTableBody');tbody.innerHTML='';for(const p of rows){const isActive=p.activo==1;const tr=document.createElement('tr');tr.innerHTML=`<td><span style="font-weight:700;color:#1B396A">${p.id}</span></td><td style="text-align:left;min-width:180px"><div style="font-weight:600;font-size:13.5px">${escapeHtml(p.descripcion)}</div><div style="font-size:11.5px;color:#475569">${escapeHtml(p.marca||'')} ${escapeHtml(p.modelo||'')}</div><div style="font-size:11px;color:#94A3B8;font-family:monospace">${escapeHtml(p.codigo_barras||'')}</div><div style="margin-top:5px"><svg id="barcode-row-${p.id}" width="130" height="28"></svg></div></td><td>${escapeHtml(p.categoria||'')}</td><td>${escapeHtml(p.unidad||'')}</td><td style="font-weight:600">$${p.costo_promedio}</td><td>${p.categoria_id==2000?`<span style="font-weight:700;color:#1B396A">${p.stock_actual}</span>`:'<span style="color:#94A3B8;font-size:12px">N/A</span>'}</td><td>${isActive?'<span class="badge-almacenatec activo"><i class="bi bi-check-circle-fill"></i> Activo</span>':'<span class="badge-almacenatec inactivo"><i class="bi bi-x-circle-fill"></i> Inactivo</span>'}</td><td><div class="acciones-botones"><button class="btn-almacenatec ver" onclick="viewProducto(${p.id})"><i class="bi bi-eye"></i></button><button class="btn-almacenatec eliminar" onclick="toggleProducto(${p.id},${p.activo})">${isActive?'<i class="bi bi-arrow-down-circle"></i>':'<i class="bi bi-arrow-up-circle"></i>'}</button><button class="btn-almacenatec imprimir" onclick="printLabelFromRow(${p.id})"><i class="bi bi-printer"></i></button></div></td>`;tbody.appendChild(tr);setTimeout(function(){try{const svg=document.getElementById('barcode-row-'+p.id);if(svg&&p.codigo_barras)JsBarcode(svg,String(p.codigo_barras),{format:'CODE128',displayValue:false,height:28,margin:0});}catch(e){}},10);}}
+  function viewProducto(id){const p=(window._productos||[]).find(x=>x.id==id);if(!p)return alert('Producto no encontrado');const body=document.getElementById('modalProductoBody');body.innerHTML=`<dl class="row" style="font-size:13.5px"><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">ID</dt><dd class="col-sm-8">${p.id}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Descripción</dt><dd class="col-sm-8">${escapeHtml(p.descripcion||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Cód. barras</dt><dd class="col-sm-8"><span style="font-family:monospace">${escapeHtml(p.codigo_barras||'')}</span><br><svg id="barcode-svg-${p.id}" style="margin-top:8px"></svg></dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Marca</dt><dd class="col-sm-8">${escapeHtml(p.marca||'—')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Modelo</dt><dd class="col-sm-8">${escapeHtml(p.modelo||'—')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Categoría</dt><dd class="col-sm-8">${escapeHtml(p.categoria||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Unidad</dt><dd class="col-sm-8">${escapeHtml(p.unidad||'')}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Costo prom.</dt><dd class="col-sm-8" style="font-weight:700;color:#1B396A">$${p.costo_promedio||'0.00'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Stock mín.</dt><dd class="col-sm-8">${p.stock_minimo||'0'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Stock actual</dt><dd class="col-sm-8">${p.categoria_id==2000?(p.stock_actual||'0'):'N/A (Activo Fijo)'}</dd><dt class="col-sm-4" style="color:#94A3B8;font-weight:600">Estado</dt><dd class="col-sm-8">${p.activo==1?'<span class="badge-almacenatec activo"><i class="bi bi-check-circle-fill"></i> Activo</span>':'<span class="badge-almacenatec inactivo"><i class="bi bi-x-circle-fill"></i> Inactivo</span>'}</dd></dl>`;const btn=document.getElementById('printLabelBtn');if(btn){btn.style.display='inline-flex';btn.onclick=function(){printLabel(p);};}new bootstrap.Modal(document.getElementById('modalProducto')).show();setTimeout(function(){try{const svg=document.getElementById('barcode-svg-'+p.id);if(svg&&p.codigo_barras)JsBarcode(svg,String(p.codigo_barras),{format:'CODE128',displayValue:true,fontSize:14});}catch(err){}},50);}
   async function toggleProducto(id,activo){const action=activo==1?'deactivate':'activate';if(activo==1&&!confirm('¿Confirmar dar de baja este producto?'))return;const form=new URLSearchParams();form.append('id',id);form.append('action',action);const res=await fetch('<?= BASE_PATH ?>handlers/toggle_producto.php',{method:'POST',body:form});const data=await res.json();if(data.ok){await fetchProductos();}else{alert('Error: '+(data.error||''));}}
   function printLabel(p){const w=window.open('','_blank','width=400,height=240');let html='<!doctype html><html><head><meta charset="utf-8"><title>Etiqueta</title><style>body{font-family:Arial,sans-serif;padding:8px;text-align:center}</style></head><body><div style="font-size:14px;font-weight:600;margin-bottom:6px">'+escapeHtml(p.descripcion||'')+'</div><svg id="print-barcode" width="300" height="60"></svg><div style="margin-top:6px;font-size:12px">'+escapeHtml(p.codigo_barras||'')+'</div></body></html>';w.document.open();w.document.write(html);w.document.close();try{const s=w.document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js';s.onload=function(){try{w.JsBarcode('#print-barcode',String(p.codigo_barras||''),{format:'CODE128',displayValue:true,fontSize:16});}catch(e){}try{w.print();}catch(e){}setTimeout(()=>{try{w.close();}catch(e){}},500);};w.document.body.appendChild(s);}catch(e){}}
   function printLabelFromRow(id){const p=(window._productos||[]).find(x=>x.id==id);if(p)printLabel(p);}
