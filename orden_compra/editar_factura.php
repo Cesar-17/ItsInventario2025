@@ -47,7 +47,11 @@ if ($orden_id > 0) {
 
 // Si no hay orden, redirigir
 if (!$orden) {
-    die('Orden de compra no encontrada.');
+    formIr('orden_compra/ordenes_compra.php',
+           $factura_id || $orden_id ? 'La orden de compra de esa factura ya no existe.' : 'Elige primero la orden de compra que vas a facturar.', 'error');
+}
+if (!accesoTipoCompraPermitido($orden['tipo_compra'] ?? null)) {
+    formIr('orden_compra/facturas_lista.php', 'Activo Fijo solo registra facturas de Partida 5000 y Licitación.', 'error');
 }
 
 // Obtener requisición para datos del cliente
@@ -157,40 +161,8 @@ $detalles_mostrar = !empty($detalles_factura) ? $detalles_factura : $detalles_or
                 </div>
             </div>
         </div>
-   <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+   <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -389,6 +361,16 @@ $detalles_mostrar = !empty($detalles_factura) ? $detalles_factura : $detalles_or
         else { s.classList.toggle('collapsed'); w.classList.toggle('sidebar-hidden'); }
     }
     function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('visible'); }
+
+    // Al regresar con un error (js/avisos.js): mismos renglones que se habían enviado; los valores los pone avisos.js
+    window.restaurarFilas = function (datos) {
+        const total = (datos.detalle_nombre || []).length;
+        const container = document.getElementById('detallesContainer');
+        if (!total || !container) return;
+        while (container.children.length > total && container.children.length > 1) container.lastElementChild.remove();
+        while (container.children.length < total) addDetalle();
+        setTimeout(calcularTotales, 0);
+    };
 
     function addDetalle() {
         const container = document.getElementById('detallesContainer');

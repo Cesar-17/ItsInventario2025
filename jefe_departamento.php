@@ -7,126 +7,143 @@ if (!esJefeDepartamento()) {
     exit;
 }
 
+// Panel de SOLO LECTURA: aquí no hay ningún formulario ni botón que modifique datos, y
+// includes/acceso.php impide que un jefe abra cualquier otra pantalla o endpoint del sistema.
+
 $nombre = htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Usuario');
-$departamento = $_SESSION['usuario_departamento'] ?? 'Sin departamento';
-$busqueda = '%' . $departamento . '%';
+$jefeNombre = trim((string)($_SESSION['usuario_nombre'] ?? ''));
+$departamento = trim((string)($_SESSION['usuario_departamento'] ?? ''));
+$sinDepartamento = ($departamento === '');
 
-// ================================================================
-// 1. REQUISICIONES (del departamento)
-// ================================================================
-$requisiciones = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT r.*
-        FROM requisiciones r
-        WHERE r.area_solicitante LIKE :busqueda
-           OR r.jefe_solicitante LIKE :busqueda
-           OR r.descripcion LIKE :busqueda
-        ORDER BY r.id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $requisiciones = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $requisiciones = []; }
+// Solo lo que pertenece al departamento. El nombre del departamento se reconoce sin importar cómo se
+// escribió: mayúsculas, acentos, espacios de más o prefijos como "Departamento de" (deptoIgual en
+// includes/departamentos.php). Antes se buscaba el texto en descripciones, proveedores, etc., lo que
+// mostraba registros de otras áreas, y un jefe sin departamento veía todo.
+//
+// Paso 1 (SQL): trae solo los registros cuyo campo contiene la palabra principal del departamento
+//               (la intercalación de MySQL ya ignora mayúsculas y acentos).
+// Paso 2 (PHP): se quedan solo los que son exactamente ese departamento según deptoIgual().
+$clave = deptoClave($departamento);
+$palabras = $clave === '' ? [] : explode(' ', $clave);
+usort($palabras, fn($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+$palabraClave = '%' . ($palabras[0] ?? '') . '%';
+const JEFE_MAXIMO = 300;
 
-// ================================================================
-// 2. ACTIVOS FIJOS
-// ================================================================
-$activos = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT * FROM activos_fijos
-        WHERE departamento_recibe LIKE :busqueda
-           OR jefe_departamento LIKE :busqueda
-           OR area_pertenece LIKE :busqueda
-           OR resguardante LIKE :busqueda
-        ORDER BY id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $activos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $activos = []; }
+$consultar = function (string $sql, array $params, ?callable $esDelDepartamento = null) use ($pdo, $sinDepartamento): array {
+    if ($sinDepartamento) return [];
+    try {
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($esDelDepartamento) $filas = array_values(array_filter($filas, $esDelDepartamento));
+        return array_slice($filas, 0, JEFE_MAXIMO);
+    } catch (Exception $e) {
+        error_log('jefe_departamento: ' . $e->getMessage());
+        return [];
+    }
+};
+$p = [':p' => $palabraClave];
 
-// ================================================================
-// 3. SALIDAS DE INVENTARIO
-// ================================================================
-$salidas = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT s.*, d.nombre AS departamento_nombre
-        FROM salidas_inventario s
-        LEFT JOIN departamentos d ON d.id = s.departamento_id
-        WHERE s.proyecto LIKE :busqueda
-           OR s.proveedor LIKE :busqueda
-           OR s.observaciones LIKE :busqueda
-           OR d.nombre LIKE :busqueda
-        ORDER BY s.id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $salidas = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $salidas = []; }
+// 1. Requisiciones que pidió el departamento (todas: se usan también para encontrar sus compras)
+$requisicionesTodas = $consultar("
+    SELECT * FROM requisiciones WHERE area_solicitante LIKE :p ORDER BY id DESC", $p,
+    fn($r) => deptoIgual($r['area_solicitante'], $departamento));
+$foliosRequisiciones = array_column($requisicionesTodas, 'folio');
+$requisiciones = array_slice($requisicionesTodas, 0, JEFE_MAXIMO);
 
-// ================================================================
-// 4. VALES DE MATERIAL
-// ================================================================
-$vales_material = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT * FROM vales_material
-        WHERE area_uso LIKE :busqueda
-           OR solicita LIKE :busqueda
-           OR descripcion LIKE :busqueda
-        ORDER BY id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $vales_material = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $vales_material = []; }
+// 2. Activos fijos que recibió o a los que pertenece el departamento
+$activos = $consultar("
+    SELECT * FROM activos_fijos
+    WHERE departamento_recibe LIKE :p OR area_pertenece LIKE :p2
+    ORDER BY id DESC", [':p' => $palabraClave, ':p2' => $palabraClave],
+    fn($a) => deptoIgual($a['departamento_recibe'], $departamento) || deptoIgual($a['area_pertenece'], $departamento));
 
-// ================================================================
-// 5. VALES DE HERRAMIENTA
-// ================================================================
-$vales_herramienta = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT * FROM vales_herramienta
-        WHERE solicita LIKE :busqueda
-           OR descripcion LIKE :busqueda
-           OR autoriza LIKE :busqueda
-        ORDER BY id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $vales_herramienta = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $vales_herramienta = []; }
+// 3. Salidas de inventario hacia el departamento
+$salidas = $consultar("
+    SELECT s.*, dep.nombre AS departamento_nombre
+    FROM salidas_inventario s
+    JOIN departamentos dep ON dep.id = s.departamento_id
+    WHERE dep.nombre LIKE :p
+    ORDER BY s.id DESC", $p,
+    fn($s) => deptoIgual($s['departamento_nombre'], $departamento));
 
-// ================================================================
-// 6. COMPRAS
-// ================================================================
-$compras = [];
-try {
-    $stmt = $pdo->prepare("
-        SELECT c.*, 
-               oc.no_orden_compra, 
-               f.numero_factura AS no_factura, 
-               oc.area_solicitante,
-               oc.descripcion_general AS descripcion,
-               fin.pagado,
-               fin.fecha_pago
-        FROM compras c
-        LEFT JOIN ordenes_compra oc ON oc.id = c.orden_compra_id
-        LEFT JOIN facturas f ON f.id = c.factura_id
-        LEFT JOIN finanzas fin ON fin.compra_id = c.id
-        WHERE oc.area_solicitante LIKE :busqueda
-           OR oc.descripcion_general LIKE :busqueda
-           OR oc.proveedor LIKE :busqueda
-        ORDER BY c.id DESC
-        LIMIT 50
-    ");
-    $stmt->execute([':busqueda' => $busqueda]);
-    $compras = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) { $compras = []; }
+// 4. Vales de material del área
+$vales_material = $consultar("
+    SELECT * FROM vales_material WHERE area_uso LIKE :p ORDER BY id DESC", $p,
+    fn($v) => deptoIgual($v['area_uso'], $departamento));
+
+// 5. Vales de herramienta: no guardan área, así que se muestran los que solicitó o autorizó el jefe
+//    (el nombre también se compara sin importar mayúsculas, acentos ni espacios)
+$claveJefe = deptoClave($jefeNombre);
+$vales_herramienta = $claveJefe === '' ? [] : $consultar("
+    SELECT * FROM vales_herramienta ORDER BY id DESC", [],
+    fn($v) => deptoClave($v['solicita']) === $claveJefe || deptoClave($v['autoriza']) === $claveJefe);
+
+// 6. Compras: órdenes del área o que salieron de una requisición del área
+$enFolios = $foliosRequisiciones ? implode(',', array_fill(0, count($foliosRequisiciones), '?')) : "''";
+$compras = $consultar("
+    SELECT c.*,
+           oc.no_orden_compra, oc.no_requisicion, oc.fecha AS fecha_orden, oc.proveedor, oc.total,
+           f.numero_factura AS no_factura,
+           oc.area_solicitante,
+           oc.descripcion_general AS descripcion,
+           fin.pagado,
+           fin.fecha_pago
+    FROM compras c
+    JOIN ordenes_compra oc ON oc.id = c.orden_compra_id
+    LEFT JOIN facturas f ON f.id = c.factura_id
+    LEFT JOIN finanzas fin ON fin.compra_id = c.id
+    WHERE oc.area_solicitante LIKE ? OR oc.no_requisicion IN ($enFolios)
+    ORDER BY c.id DESC", array_merge([$palabraClave], $foliosRequisiciones),
+    fn($c) => deptoIgual($c['area_solicitante'], $departamento) || in_array($c['no_requisicion'], $foliosRequisiciones, true));
+
+/** Artículos de cada registro, agrupados por el id del registro padre. */
+$articulos = function (string $sql, array $ids) use ($pdo): array {
+    $ids = array_values(array_unique(array_map('intval', $ids)));
+    if (!$ids) return [];
+    try {
+        $stmt = $pdo->prepare(sprintf($sql, implode(',', array_fill(0, count($ids), '?'))));
+        $stmt->execute($ids);
+        $grupos = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) $grupos[$fila['padre_id']][] = $fila;
+        return $grupos;
+    } catch (Exception $e) {
+        error_log('jefe_departamento (artículos): ' . $e->getMessage());
+        return [];
+    }
+};
+
+// Artículos para el detalle de cada registro
+$artSalidas = $articulos("
+    SELECT ds.salida_id AS padre_id, ds.descripcion, ds.cantidad, u.abreviatura AS unidad, ds.precio_unitario, ds.importe
+    FROM detalles_salida ds LEFT JOIN unidades_medida u ON u.id = ds.unidad_medida_id
+    WHERE ds.salida_id IN (%s) ORDER BY ds.id", array_column($salidas, 'id'));
+$artValesMaterial = $articulos("
+    SELECT dv.vale_material_id AS padre_id, dv.descripcion, dv.cantidad, u.abreviatura AS unidad, dv.precio_unitario, dv.importe
+    FROM detalles_vale_material dv LEFT JOIN unidades_medida u ON u.id = dv.unidad_medida_id
+    WHERE dv.vale_material_id IN (%s) ORDER BY dv.id", array_column($vales_material, 'id'));
+$artValesHerramienta = $articulos("
+    SELECT dv.vale_herramienta_id AS padre_id, dv.descripcion, dv.cantidad, u.abreviatura AS unidad, dv.precio_unitario, dv.importe
+    FROM detalles_vale_herramienta dv LEFT JOIN unidades_medida u ON u.id = dv.unidad_medida_id
+    WHERE dv.vale_herramienta_id IN (%s) ORDER BY dv.id", array_column($vales_herramienta, 'id'));
+$artCompras = $articulos("
+    SELECT d.orden_compra_id AS padre_id, d.nombre_caracteristicas AS descripcion, d.unidades AS cantidad, d.unidad_medida AS unidad, d.precio AS precio_unitario, d.importe
+    FROM detalles_orden_compra d
+    WHERE d.orden_compra_id IN (%s) ORDER BY d.id", array_column($compras, 'orden_compra_id'));
+
+/** Fecha en formato dd/mm/aaaa, sin hora. */
+function fechaCorta($fecha): string {
+    if (!$fecha) return '—';
+    $t = strtotime((string)$fecha);
+    return $t ? date('d/m/Y', $t) : htmlspecialchars((string)$fecha);
+}
+
+/** JSON seguro para incrustar dentro de <script>. */
+function jsonScript($datos): string {
+    return json_encode($datos, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+}
+
+$h = fn($s) => htmlspecialchars((string)($s ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -222,6 +239,7 @@ try {
         .badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.entregada,
         .badge-almacenatec.entregado { background: #d1fae5; color: #059669; }
+        .badge-almacenatec.devuelto { background: #dcfce7; color: #15803d; }
         .badge-almacenatec.cancelada,
         .badge-almacenatec.cancelado { background: rgba(155,34,71,.12); color: #9B2247; }
         .badge-almacenatec.pagado { background: rgba(27,57,106,.12); color: #1B396A; }
@@ -340,6 +358,17 @@ try {
             flex-shrink: 0;
             font-size: 13px;
         }
+        .buscador-jefe { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .buscador-jefe .campo { position: relative; flex: 1; min-width: 240px; max-width: 460px; }
+        .buscador-jefe .campo i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #807E82; }
+        .buscador-jefe input { width: 100%; padding: 9px 12px 9px 36px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 13.5px; }
+        .buscador-jefe input:focus { outline: none; border-color: #1B396A; box-shadow: 0 0 0 3px rgba(27,57,106,.1); }
+        .solo-lectura { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: rgba(27,57,106,.08); color: #1B396A; font-size: 12px; font-weight: 600; }
+        .aviso-depto { background: #FFFBEB; border: 1px solid #E6D194; color: #7a5c18; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; }
+        .tabla-articulos { width: 100%; font-size: 12.5px; margin-top: 6px; border-collapse: collapse; }
+        .tabla-articulos th { background: #F4F6F9; color: #475569; font-weight: 600; padding: 6px 8px; text-align: left; }
+        .tabla-articulos td { padding: 6px 8px; border-bottom: 1px solid #F4F6F9; }
+        .tabla-articulos .num { text-align: right; white-space: nowrap; }
         .detalle-row .value {
             color: #161A1D;
             font-size: 13px;
@@ -360,40 +389,8 @@ try {
                 </div>
             </div>
         </div>
-       <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-           
-            <?php if (esJefeDepartamento()): ?>
-            <a href="home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <a href="jefe_departamento.php" class="sidebar-link active"><i class="bi bi-building"></i> Mi Departamento</a>
-            <a href="usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Gestión Usuarios</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            
-            <?php else: ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+       <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -416,7 +413,23 @@ try {
             <!-- Banner de información -->
             <div class="info-banner">
                 <h2><i class="bi bi-building me-2"></i>Departamento de <?= htmlspecialchars($departamento) ?></h2>
-                <p><i class="bi bi-info-circle me-1"></i>Vista de solo lectura — Información relacionada con su departamento</p>
+                <p><i class="bi bi-info-circle me-1"></i>Vista de solo lectura — Solo se muestran los registros de su departamento</p>
+            </div>
+
+            <?php if ($sinDepartamento): ?>
+            <div class="aviso-depto">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Su cuenta no tiene un departamento asignado, por eso no se muestra ninguna información.
+                Pida al administrador que le asigne su departamento en <strong>Usuarios</strong>.
+            </div>
+            <?php endif; ?>
+
+            <div class="buscador-jefe">
+                <div class="campo">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="buscarJefe" placeholder="Buscar en todas las tablas (folio, descripción, proveedor…)">
+                </div>
+                <span class="solo-lectura"><i class="bi bi-eye"></i> Solo consulta: no se puede modificar nada</span>
             </div>
 
             <!-- Botón de Gestión de Usuarios para Jefes -->
@@ -489,11 +502,11 @@ try {
                             <?php foreach ($requisiciones as $r): ?>
                             <tr>
                                 <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($r['folio'] ?? '') ?></span></td>
-                                <td><?= htmlspecialchars($r['fecha'] ?? '') ?></td>
+                                <td><?= fechaCorta($r['fecha'] ?? null) ?></td>
                                 <td><?= htmlspecialchars($r['jefe_solicitante'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($r['partida'] ?? '') ?></td>
                                 <td>$<?= number_format($r['costo_estimado_total'] ?? 0, 2) ?></td>
-                                <td><span class="badge-almacenatec <?= $r['estatus'] ?? 'pendiente' ?>"><?= ucfirst($r['estatus'] ?? 'Pendiente') ?></span></td>
+                                <td><span class="badge-almacenatec <?= $h($r['estatus'] ?? 'pendiente') ?>"><?= $h(ucfirst(str_replace('_', ' ', $r['estatus'] ?? 'Pendiente'))) ?></span></td>
                                 <td>
                                     <button class="btn-ver-almacenatec" onclick="verRequisicion(<?= $r['id'] ?>)">
                                         <i class="bi bi-eye"></i> Ver más
@@ -513,7 +526,7 @@ try {
             <div class="tabla-titulo">
                 <i class="bi bi-safe-fill"></i>
                 Activos Fijos
-                <small>Bienes asignados a su departamento</small>
+                <small>Bienes que recibió o que pertenecen a su departamento</small>
             </div>
 
             <div class="card-panel" style="margin-bottom:24px;">
@@ -582,7 +595,7 @@ try {
                             <?php foreach ($salidas as $s): ?>
                             <tr>
                                 <td><span style="font-weight:600;color:#1B396A"><?= htmlspecialchars($s['folio'] ?? '') ?></span></td>
-                                <td><?= htmlspecialchars($s['fecha'] ?? '') ?></td>
+                                <td><?= fechaCorta($s['fecha'] ?? null) ?></td>
                                 <td><?= htmlspecialchars($s['departamento_nombre'] ?? '—') ?></td>
                                 <td><?= htmlspecialchars($s['proveedor'] ?? '') ?></td>
                                 <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><?= htmlspecialchars($s['observaciones'] ?? '') ?></td>
@@ -651,7 +664,7 @@ try {
             <div class="tabla-titulo">
                 <i class="bi bi-tools"></i>
                 Vales de Herramienta
-                <small>Solicitudes de su departamento</small>
+                <small>Vales que usted solicitó o autorizó (estos vales no registran el área)</small>
             </div>
 
             <div class="card-panel" style="margin-bottom:24px;">
@@ -697,7 +710,7 @@ try {
             <div class="tabla-titulo">
                 <i class="bi bi-cart-check"></i>
                 Compras
-                <small>Compras relacionadas con su departamento</small>
+                <small>Compras de su departamento o de sus requisiciones</small>
             </div>
 
             <div class="card-panel">
@@ -725,7 +738,7 @@ try {
                                 <td><?= htmlspecialchars($c['descripcion'] ?? '') ?></td>
                                 <td><span class="badge-almacenatec <?= $c['entregado'] ? 'entregado' : 'pendiente' ?>"><?= $c['entregado'] ? '✅ Entregado' : '⏳ Pendiente' ?></span></td>
                                 <td><span class="badge-almacenatec <?= $c['pagado'] ? 'pagado' : 'pendiente' ?>"><?= $c['pagado'] ? '✅ Pagado' : '⏳ Pendiente' ?></span></td>
-                                <td><?= $c['fecha_pago'] ? date('d/m/Y H:i', strtotime($c['fecha_pago'])) : '—' ?></td>
+                                <td><?= $c['fecha_pago'] ? date('d/m/Y', strtotime($c['fecha_pago'])) : '—' ?></td>
                                 <td>
                                     <button class="btn-ver-almacenatec" onclick="verCompra(<?= $c['orden_compra_id'] ?>)">
                                         <i class="bi bi-eye"></i> Ver más
@@ -777,17 +790,65 @@ try {
         return div.innerHTML;
     }
 
+    // Buscador: filtra las filas de todas las tablas del panel
+    document.getElementById('buscarJefe').addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        document.querySelectorAll('.table-almacenatec tbody').forEach(tbody => {
+            let visibles = 0;
+            tbody.querySelectorAll('tr').forEach(tr => {
+                if (tr.querySelector('.sin-resultados') || tr.classList.contains('sin-coincidencias')) return;
+                const ok = !q || tr.textContent.toLowerCase().includes(q);
+                tr.style.display = ok ? '' : 'none';
+                if (ok) visibles++;
+            });
+            let aviso = tbody.querySelector('.sin-coincidencias');
+            const filas = tbody.querySelectorAll('tr:not(.sin-coincidencias)').length;
+            const hayDatos = !tbody.querySelector('.sin-resultados');
+            if (hayDatos && filas && !visibles) {
+                if (!aviso) {
+                    aviso = document.createElement('tr');
+                    aviso.className = 'sin-coincidencias';
+                    aviso.innerHTML = `<td colspan="${tbody.closest('table').querySelectorAll('thead th').length}" style="text-align:center;color:#807E82;padding:14px">Sin coincidencias</td>`;
+                    tbody.appendChild(aviso);
+                }
+            } else if (aviso) aviso.remove();
+        });
+    });
+
+    const dinero = n => Number(n || 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+    const fecha = f => f ? String(f).substring(0, 10).split('-').reverse().join('/') : '—';
+
+    /** Tabla de artículos (solo lectura) para el detalle. */
+    function tablaArticulos(lista) {
+        if (!lista || !lista.length) return '<p style="font-size:13px;color:#807E82;margin:10px 0 0">Sin artículos registrados.</p>';
+        let total = 0;
+        const filas = lista.map(a => {
+            total += Number(a.importe || 0);
+            return `<tr><td>${escapeHtml(a.descripcion)}</td><td class="num">${Number(a.cantidad).toLocaleString('es-MX', { maximumFractionDigits: 2 })} ${escapeHtml(a.unidad || '')}</td><td class="num">${dinero(a.precio_unitario)}</td><td class="num">${dinero(a.importe)}</td></tr>`;
+        }).join('');
+        return `<h6 style="margin:16px 0 4px;font-weight:700;color:#1B396A"><i class="bi bi-list-ul me-1"></i>Artículos</h6>
+            <table class="tabla-articulos"><thead><tr><th>Descripción</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Importe</th></tr></thead>
+            <tbody>${filas}</tbody><tfoot><tr><td colspan="3" class="num" style="font-weight:700">Suma de artículos</td><td class="num" style="font-weight:700">${dinero(total)}</td></tr></tfoot></table>`;
+    }
+
+    const ARTICULOS = {
+        salidas: <?= jsonScript($artSalidas) ?>,
+        valesMaterial: <?= jsonScript($artValesMaterial) ?>,
+        valesHerramienta: <?= jsonScript($artValesHerramienta) ?>,
+        compras: <?= jsonScript($artCompras) ?>,
+    };
+
     function row(label, value) {
         return `<div class="detalle-row"><div class="label">${label}</div><div class="value">${escapeHtml(value) || '—'}</div></div>`;
     }
 
     // ── VER REQUISICIÓN ──
     function verRequisicion(id) {
-        const r = <?= json_encode($requisiciones) ?>.find(x => x.id == id);
+        const r = <?= jsonScript($requisiciones) ?>.find(x => x.id == id);
         if (!r) return alert('Requisición no encontrada');
         let html = '';
         html += row('Folio', r.folio);
-        html += row('Fecha', r.fecha);
+        html += row('Fecha', fecha(r.fecha));
         html += row('Jefe Solicitante', r.jefe_solicitante);
         html += row('Área Solicitante', r.area_solicitante);
         html += row('Programa Operativo Anual', r.programa_operativo_anual ? '✅ Completado' : '❌ No completado');
@@ -796,7 +857,7 @@ try {
         html += row('Cantidad', r.cantidad);
         html += row('Unidad', r.unidad);
         html += row('Descripción', r.descripcion);
-        html += row('Costo Estimado Total', '$' + Number(r.costo_estimado_total || 0).toFixed(2));
+        html += row('Costo Estimado Total', dinero(r.costo_estimado_total));
         html += row('Estatus', r.estatus);
         document.getElementById('modalDetalleTitle').innerHTML = '<i class="bi bi-file-earmark-text me-2"></i>Detalle de Requisición';
         document.getElementById('modalDetalleBody').innerHTML = html;
@@ -805,12 +866,12 @@ try {
 
     // ── VER ACTIVO ──
     function verActivo(id) {
-        const a = <?= json_encode($activos) ?>.find(x => x.id == id);
+        const a = <?= jsonScript($activos) ?>.find(x => x.id == id);
         if (!a) return alert('Activo no encontrado');
         let html = '';
         html += row('Folio', a.folio);
         html += row('Núm. Oficina', a.num_oficina);
-        html += row('Fecha', a.fecha);
+        html += row('Fecha', fecha(a.fecha));
         html += row('Jefe de Departamento', a.jefe_departamento);
         html += row('Descripción del Bien', a.descripcion_bien);
         html += row('Número SIMENU', a.num_simenu);
@@ -842,16 +903,17 @@ try {
 
     // ── VER SALIDA ──
     function verSalida(id) {
-        const s = <?= json_encode($salidas) ?>.find(x => x.id == id);
+        const s = <?= jsonScript($salidas) ?>.find(x => x.id == id);
         if (!s) return alert('Salida no encontrada');
         let html = '';
         html += row('Folio', s.folio);
-        html += row('Fecha', s.fecha);
+        html += row('Fecha', fecha(s.fecha));
         html += row('Departamento', s.departamento_nombre);
         html += row('Proveedor', s.proveedor);
         html += row('Factura', s.factura);
         html += row('Proyecto', s.proyecto);
         html += row('Observaciones', s.observaciones);
+        html += tablaArticulos(ARTICULOS.salidas[s.id]);
         document.getElementById('modalDetalleTitle').innerHTML = '<i class="bi bi-clipboard2-data me-2"></i>Detalle de Salida';
         document.getElementById('modalDetalleBody').innerHTML = html;
         new bootstrap.Modal(document.getElementById('modalDetalle')).show();
@@ -859,16 +921,17 @@ try {
 
     // ── VER VALE DE MATERIAL ──
     function verValeMaterial(id) {
-        const v = <?= json_encode($vales_material) ?>.find(x => x.id == id);
+        const v = <?= jsonScript($vales_material) ?>.find(x => x.id == id);
         if (!v) return alert('Vale no encontrado');
         let html = '';
         html += row('Folio', v.folio);
-        html += row('Fecha', v.fecha);
+        html += row('Fecha', fecha(v.fecha));
         html += row('Solicita', v.solicita);
         html += row('Área de Uso', v.area_uso);
         html += row('Descripción', v.descripcion);
         html += row('Autoriza', v.autoriza);
         html += row('Estatus', v.estatus);
+        html += tablaArticulos(ARTICULOS.valesMaterial[v.id]);
         document.getElementById('modalDetalleTitle').innerHTML = '<i class="bi bi-file-earmark-text me-2"></i>Detalle de Vale de Material';
         document.getElementById('modalDetalleBody').innerHTML = html;
         new bootstrap.Modal(document.getElementById('modalDetalle')).show();
@@ -876,15 +939,16 @@ try {
 
     // ── VER VALE DE HERRAMIENTA ──
     function verValeHerramienta(id) {
-        const v = <?= json_encode($vales_herramienta) ?>.find(x => x.id == id);
+        const v = <?= jsonScript($vales_herramienta) ?>.find(x => x.id == id);
         if (!v) return alert('Vale no encontrado');
         let html = '';
         html += row('Folio', v.folio);
-        html += row('Fecha', v.fecha);
+        html += row('Fecha', fecha(v.fecha));
         html += row('Solicita', v.solicita);
         html += row('Descripción', v.descripcion);
         html += row('Autoriza', v.autoriza);
         html += row('Estatus', v.estatus);
+        html += tablaArticulos(ARTICULOS.valesHerramienta[v.id]);
         document.getElementById('modalDetalleTitle').innerHTML = '<i class="bi bi-tools me-2"></i>Detalle de Vale de Herramienta';
         document.getElementById('modalDetalleBody').innerHTML = html;
         new bootstrap.Modal(document.getElementById('modalDetalle')).show();
@@ -892,15 +956,20 @@ try {
 
     // ── VER COMPRA ──
     function verCompra(ordenId) {
-        const c = <?= json_encode($compras) ?>.find(x => x.orden_compra_id == ordenId);
+        const c = <?= jsonScript($compras) ?>.find(x => x.orden_compra_id == ordenId);
         if (!c) return alert('Compra no encontrada');
         let html = '';
         html += row('No. Orden', c.no_orden_compra);
+        html += row('Fecha de la orden', fecha(c.fecha_orden));
+        html += row('Requisición', c.no_requisicion);
+        html += row('Proveedor', c.proveedor);
         html += row('No. Factura', c.no_factura);
         html += row('Descripción', c.descripcion);
-        html += row('Entregado', c.entregado ? '✅ Sí' : '❌ No');
+        html += row('Total', dinero(c.total));
+        html += row('Entregado', c.entregado ? '✅ Sí' + (c.fecha_entrega ? ' (' + fecha(c.fecha_entrega) + ')' : '') : '❌ No');
         html += row('Pagado', c.pagado ? '✅ Sí' : '❌ No');
-        html += row('Fecha de Pago', c.fecha_pago ? new Date(c.fecha_pago).toLocaleString('es-MX') : '—');
+        html += row('Fecha de Pago', fecha(c.fecha_pago));
+        html += tablaArticulos(ARTICULOS.compras[c.orden_compra_id]);
         document.getElementById('modalDetalleTitle').innerHTML = '<i class="bi bi-cart-check me-2"></i>Detalle de Compra';
         document.getElementById('modalDetalleBody').innerHTML = html;
         new bootstrap.Modal(document.getElementById('modalDetalle')).show();

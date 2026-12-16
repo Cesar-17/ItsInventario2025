@@ -2,6 +2,13 @@
 // handlers/toggle_producto.php
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 if (!isset($_SESSION['usuario_id'])) { header('Content-Type: application/json'); echo json_encode(['ok'=>false,'error'=>'No autenticado']); exit; }
+$rolSesion = $_SESSION['usuario_rol'] ?? '';
+if ($rolSesion === 'usuario' || str_starts_with($rolSesion, 'jefe_') || in_array($rolSesion, ['activo_fijo', 'almacen_general', 'finanzas', 'compras'], true)) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => false, 'error' => 'No tienes permiso para dar de baja productos']);
+    exit;
+}
 require_once __DIR__ . '/../includes/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

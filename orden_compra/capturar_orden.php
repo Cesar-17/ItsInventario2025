@@ -18,6 +18,49 @@ if ($requisicion_id) {
         $requisicion = null;
     }
 }
+if (!puedeGenerarOrden()) {
+    header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
+    exit;
+}
+
+// Editar una orden existente (botón de lápiz en Órdenes de Compra)
+$edit_id = isset($_GET['edit_id']) ? (int)$_GET['edit_id'] : 0;
+$orden = null;
+$detallesForm = [];
+if ($edit_id) {
+    $stmt = $pdo->prepare("SELECT * FROM ordenes_compra WHERE id = ?");
+    $stmt->execute([$edit_id]);
+    $orden = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$orden) {
+        header('Location: ' . BASE_PATH . 'orden_compra/ordenes_compra.php?error=' . urlencode('La orden de compra ya no existe.'));
+        exit;
+    }
+    if (!accesoTipoCompraPermitido($orden['tipo_compra'] ?? null)) {
+        header('Location: ' . BASE_PATH . 'orden_compra/ordenes_compra.php?error=' . urlencode('Activo Fijo solo modifica órdenes de Partida 5000 y Licitación.'));
+        exit;
+    }
+    $stmt = $pdo->prepare("SELECT * FROM detalles_orden_compra WHERE orden_compra_id = ? ORDER BY id");
+    $stmt->execute([$edit_id]);
+    $detallesForm = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $stmt = $pdo->prepare("SELECT * FROM requisiciones WHERE folio = ?");
+    $stmt->execute([$orden['no_requisicion']]);
+    $requisicion = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+if (!$detallesForm) {
+    $detallesForm = [['articulo_codigo' => '', 'nombre_caracteristicas' => '', 'unidad_medida' => '', 'unidades' => 1, 'precio' => 0, 'descuento' => 0]];
+}
+$valor = fn(string $campo, $porDefecto = '') => htmlspecialchars((string)($orden[$campo] ?? $porDefecto));
+
+if ($rol === 'activo_fijo' && !$orden) {
+    $motivo = null;
+    if (!$requisicion) $motivo = 'Elige la requisición para la que vas a generar la orden.';
+    elseif (!accesoTipoCompraPermitido($requisicion['tipo_compra'] ?? null)) $motivo = 'Activo Fijo solo genera órdenes de Partida 5000 y Licitación.';
+    elseif ($requisicion['estatus'] === 'orden_generada') $motivo = 'La requisición ' . $requisicion['folio'] . ' ya tiene orden de compra.';
+    if ($motivo) {
+        formIr('orden_compra/requisiciones.php', $motivo, 'error');
+    }
+}
+$etiquetasTipo = ['normal' => 'Compra normal', 'partida_5000' => 'Partida 5000', 'licitacion' => 'Licitación'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -88,40 +131,8 @@ if ($requisicion_id) {
                 </div>
             </div>
         </div>
-       <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+       <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -130,8 +141,8 @@ if ($requisicion_id) {
         <header class="topbar">
             <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list" style="font-size:22px"></i></button>
             <div class="topbar-info">
-                <h1><i class="bi bi-cart-check me-2" style="color:var(--c-accent)"></i>Orden de Compra</h1>
-                <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="requisiciones.php">Almacén General</a> &rsaquo; Orden de Compra</div>
+                <h1><i class="bi bi-cart-check me-2" style="color:var(--c-accent)"></i><?= $orden ? 'Editar Orden de Compra' : 'Orden de Compra' ?></h1>
+                <div class="topbar-breadcrumb"><a href="../home/index.php">Inicio</a> &rsaquo; <a href="<?= $orden ? 'ordenes_compra.php' : 'requisiciones.php' ?>"><?= $orden ? 'Órdenes de Compra' : 'Almacén General' ?></a> &rsaquo; <?= $orden ? 'Editar' : 'Orden de Compra' ?></div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
                 <span style="font-size:13px;color:var(--c-text-md)"><i class="bi bi-person-circle me-1"></i><?= $nombre ?></span>
@@ -144,14 +155,20 @@ if ($requisicion_id) {
                 <div style="padding: 24px;">
                     <form method="POST" action="<?= BASE_PATH ?>handlers/save_orden_compra.php" id="formOrden">
 
-                        <?php if ($requisicion): ?>
+                        <?php if ($orden): ?>
+                        <input type="hidden" name="orden_id" value="<?= (int)$orden['id'] ?>">
+                        <div class="alert alert-warning">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Editando la orden <strong><?= $valor('no_orden_compra') ?></strong> de la requisición <strong><?= $valor('no_requisicion') ?></strong>.
+                            Los artículos que guardes reemplazan a los anteriores.
+                        </div>
+                        <?php elseif ($requisicion): ?>
                         <div class="alert alert-info">
                             <i class="bi bi-info-circle me-2"></i>
                             Generando orden para la requisición: <strong><?= htmlspecialchars($requisicion['folio']) ?></strong>
+                            <?php if (!empty($requisicion['tipo_compra'])): ?><span class="badge" style="background:#1B396A"><?= htmlspecialchars($etiquetasTipo[$requisicion['tipo_compra']] ?? $requisicion['tipo_compra']) ?></span><?php endif; ?>
                             - <?= htmlspecialchars($requisicion['descripcion']) ?>
                             <input type="hidden" name="requisicion_id" value="<?= $requisicion['id'] ?>">
-                            <input type="hidden" name="no_requisicion" value="<?= htmlspecialchars($requisicion['folio']) ?>">
-                            <input type="hidden" name="area_solicitante" value="<?= htmlspecialchars($requisicion['area_solicitante']) ?>">
                         </div>
                         <?php endif; ?>
 
@@ -163,16 +180,16 @@ if ($requisicion_id) {
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label">Fecha <span class="text-danger">*</span></label>
-                                <input type="date" name="fecha" class="form-control" value="<?= date('Y-m-d') ?>" required>
+                                <input type="date" name="fecha" class="form-control" value="<?= $valor('fecha', date('Y-m-d')) ?>" required>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">No. Orden de Compra <span class="text-danger">*</span></label>
-                                <input type="text" name="no_orden_compra" class="form-control" placeholder="Ej: OC/IP/2026/1078" required>
+                                <input type="text" name="no_orden_compra" class="form-control" placeholder="Ej: OC/IP/2026/1078" value="<?= $valor('no_orden_compra') ?>" required>
                                 <small class="text-muted">Formato: OC/IP/2026/1078</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Proveedor <span class="text-danger">*</span></label>
-                                <input type="text" name="proveedor" class="form-control" placeholder="Nombre del proveedor" required>
+                                <input type="text" name="proveedor" class="form-control" placeholder="Nombre del proveedor" value="<?= $valor('proveedor') ?>" required>
                             </div>
                         </div>
 
@@ -180,16 +197,16 @@ if ($requisicion_id) {
                             <div class="col-md-4">
                                 <label class="form-label">No. Requisición <span class="text-danger">*</span></label>
                                 <input type="text" name="no_requisicion" class="form-control" placeholder="Ej: REQ/IP/CC/2026/0044" 
-                                    value="<?= htmlspecialchars($requisicion['folio'] ?? '') ?>" required>
+                                    value="<?= $orden ? $valor('no_requisicion') : htmlspecialchars($requisicion['folio'] ?? '') ?>" required <?= ($orden || $requisicion) ? 'readonly style="background:#F4F6F9" title="La orden queda ligada a esta requisición"' : '' ?>>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Área Solicitante <span class="text-danger">*</span></label>
                                 <input type="text" name="area_solicitante" class="form-control" placeholder="Ej: Departamento de Sistemas"
-                                    value="<?= htmlspecialchars($requisicion['area_solicitante'] ?? '') ?>" required>
+                                    value="<?= $orden ? $valor('area_solicitante') : htmlspecialchars($requisicion['area_solicitante'] ?? '') ?>" required>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">No. de Artículos</label>
-                                <input type="number" id="numArticulos" class="form-control" value="1" min="1" max="20">
+                                <input type="number" id="numArticulos" class="form-control" value="<?= count($detallesForm) ?>" min="1" max="50">
                             </div>
                         </div>
 
@@ -202,27 +219,28 @@ if ($requisicion_id) {
                         </p>
 
                         <div id="detallesContainer">
-                            <div class="detalle-row" data-index="0">
+                            <?php foreach ($detallesForm as $i => $d): ?>
+                            <div class="detalle-row" data-index="<?= $i ?>">
                                 <div class="row g-2">
                                     <div class="col-md-2">
                                         <label class="form-label">Artículo (Código)</label>
-                                        <input type="text" name="detalle_articulo[]" class="form-control" placeholder="Ej: PL-7-120">
+                                        <input type="text" name="detalle_articulo[]" class="form-control" placeholder="Ej: PL-7-120" value="<?= htmlspecialchars((string)($d['articulo_codigo'] ?? '')) ?>">
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label">Nombre y otras características <span class="text-danger">*</span></label>
-                                        <input type="text" name="detalle_nombre[]" class="form-control" placeholder="Descripción del artículo" required>
+                                        <input type="text" name="detalle_nombre[]" class="form-control" placeholder="Descripción del artículo" required value="<?= htmlspecialchars((string)($d['nombre_caracteristicas'] ?? '')) ?>">
                                     </div>
                                     <div class="col-md-2">
                                         <label class="form-label">Unidad de Medida <span class="text-danger">*</span></label>
-                                        <input type="text" name="detalle_unidad[]" class="form-control" placeholder="Pza, Kg, Lote" required>
+                                        <input type="text" name="detalle_unidad[]" class="form-control" placeholder="Pza, Kg, Lote" required value="<?= htmlspecialchars((string)($d['unidad_medida'] ?? '')) ?>">
                                     </div>
                                     <div class="col-md-2">
                                         <label class="form-label">Unidades <span class="text-danger">*</span></label>
-                                        <input type="number" name="detalle_unidades[]" class="form-control detalle-cantidad" min="1" value="1" required>
+                                        <input type="number" name="detalle_unidades[]" class="form-control detalle-cantidad" min="1" value="<?= htmlspecialchars((string)($d['unidades'] + 0)) ?>" required>
                                     </div>
                                     <div class="col-md-2">
                                         <label class="form-label">Precio <span class="text-danger">*</span></label>
-                                        <input type="number" name="detalle_precio[]" class="form-control detalle-precio" step="0.01" min="0" value="0" required>
+                                        <input type="number" name="detalle_precio[]" class="form-control detalle-precio" step="0.01" min="0" value="<?= htmlspecialchars((string)($d['precio'] + 0)) ?>" required>
                                     </div>
                                     <div class="col-md-1" style="display:flex;align-items:flex-end;padding-bottom:4px">
                                         <button type="button" class="btn-tbl-danger btn-remove-detalle" style="width:100%" onclick="removeDetalle(this)"><i class="bi bi-trash"></i></button>
@@ -231,10 +249,11 @@ if ($requisicion_id) {
                                 <div class="row g-2 mt-2">
                                     <div class="col-md-3 offset-md-9">
                                         <label class="form-label">Descuento</label>
-                                        <input type="number" name="detalle_descuento[]" class="form-control detalle-descuento" step="0.01" min="0" value="0">
+                                        <input type="number" name="detalle_descuento[]" class="form-control detalle-descuento" step="0.01" min="0" value="<?= htmlspecialchars((string)($d['descuento'] + 0)) ?>">
                                     </div>
                                 </div>
                             </div>
+                            <?php endforeach; ?>
                         </div>
 
                         <div class="mt-2">
@@ -268,8 +287,8 @@ if ($requisicion_id) {
                         <!-- BOTONES                                                      -->
                         <!-- ============================================================ -->
                         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
-                            <a href="requisiciones.php" class="btn-outline-brand"><i class="bi bi-x-lg me-1"></i> Cancelar</a>
-                            <button type="submit" class="btn-accent-brand"><i class="bi bi-save me-1"></i> Guardar Orden de Compra</button>
+                            <a href="<?= $orden ? 'ordenes_compra.php' : 'requisiciones.php' ?>" class="btn-outline-brand"><i class="bi bi-x-lg me-1"></i> Cancelar</a>
+                            <button type="submit" class="btn-accent-brand"><i class="bi bi-save me-1"></i> <?= $orden ? 'Guardar cambios' : 'Guardar Orden de Compra' ?></button>
                         </div>
 
                     </form>
@@ -287,6 +306,11 @@ if ($requisicion_id) {
         else { s.classList.toggle('collapsed'); w.classList.toggle('sidebar-hidden'); }
     }
     function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('visible'); }
+
+    (function () {
+        const p = new URLSearchParams(location.search);
+        if (p.get('error')) Avisos.error(p.get('error'));
+    })();
 
     function addDetalle() {
         const container = document.getElementById('detallesContainer');

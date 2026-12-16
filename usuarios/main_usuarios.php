@@ -114,6 +114,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
         .badge-almacenatec.usuario { background: #e5e7eb; color: #6b7280; }
         .badge-almacenatec.mantenimiento { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.finanzas { background: rgba(27,57,106,.12); color: #1B396A; }
+        .badge-almacenatec.compras { background: rgba(165,127,44,.14); color: #A57F2C; }
         .badge-almacenatec.activo_fijo { background: #d1fae5; color: #059669; }
         .badge-almacenatec.almacen_general { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.jefe { background: #f3e8ff; color: #7c3aed; }
@@ -196,21 +197,8 @@ $puedeGestionar = ($esAdmin || $esJefe);
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <?php if ($esAdmin): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <?php endif; ?>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link active"><i class="bi bi-people"></i> Usuarios</a>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -234,12 +222,20 @@ $puedeGestionar = ($esAdmin || $esJefe);
             <div class="alert alert-success"><i class="bi bi-check-circle-fill me-2"></i> Usuario guardado correctamente.</div>
             <?php endif; ?>
             <?php if (isset($_GET['error'])):
-                $msg = $_GET['error'] === 'username_duplicado' ? 'El nombre de usuario ya existe' :
-                       ($_GET['error'] === 'ultimo_admin' ? 'No puedes degradar al único administrador' :
-                       ($_GET['error'] === 'password_requerido' ? 'La contraseña es requerida para nuevos usuarios' :
-                       'Error al guardar el usuario'));
+                $mensajesError = [
+                    'username_duplicado'     => 'El nombre de usuario ya existe.',
+                    'ultimo_admin'           => 'No puedes quitarle el rol al único administrador activo.',
+                    'password_requerido'     => 'La contraseña es requerida para nuevos usuarios.',
+                    'password_corto'         => 'La contraseña debe tener al menos 4 caracteres.',
+                    'departamento_requerido' => 'Los jefes de departamento necesitan un departamento.',
+                    'datos_incompletos'      => 'El nombre y el usuario son obligatorios.',
+                    'rol_no_permitido'       => 'No tienes permiso para asignar ese rol.',
+                    'sin_permiso'            => 'No tienes permiso para modificar esa cuenta.',
+                    'no_encontrado'          => 'El usuario ya no existe.',
+                ];
+                $msg = $mensajesError[$_GET['error']] ?? 'Error al guardar el usuario.';
             ?>
-            <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> <?= $msg ?></div>
+            <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> <?= htmlspecialchars($msg) ?></div>
             <?php endif; ?>
 
             <div class="page-header">
@@ -322,7 +318,8 @@ $puedeGestionar = ($esAdmin || $esJefe);
                             <?php if ($esAdmin): ?>
                             <optgroup label="Módulos">
                                 <option value="mantenimiento">Mantenimiento</option>
-                                <option value="finanzas">Finanzas</option>
+                                <option value="compras">Compras</option>
+                                <option value="finanzas">Finanzas (solo lectura)</option>
                                 <option value="activo_fijo">Activo Fijo</option>
                                 <option value="almacen_general">Almacén General</option>
                             </optgroup>
@@ -330,6 +327,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
                                 <option value="jefe_sistemas">Jefe de Sistemas</option>
                                 <option value="jefe_mantenimiento">Jefe de Mantenimiento</option>
                                 <option value="jefe_finanzas">Jefe de Finanzas</option>
+                                <option value="jefe_compras">Jefe de Compras</option>
                                 <option value="jefe_rh">Jefe de Recursos Humanos</option>
                             </optgroup>
                             
@@ -347,6 +345,11 @@ $puedeGestionar = ($esAdmin || $esJefe);
                             <?php elseif ($rol === 'jefe_finanzas'): ?>
                             <optgroup label="Módulos de Finanzas">
                                 <option value="finanzas">Finanzas</option>
+                            </optgroup>
+
+                            <?php elseif ($rol === 'jefe_compras'): ?>
+                            <optgroup label="Módulos de Compras">
+                                <option value="compras">Compras</option>
                             </optgroup>
                             
                             <?php endif; ?>
@@ -371,7 +374,14 @@ $puedeGestionar = ($esAdmin || $esJefe);
 <script src="../js/bootstrap.bundle.min.js"></script>
 <script>
     const soyAdmin = <?= $esAdmin ? 'true' : 'false' ?>;
-    const miDepartamento = "<?= htmlspecialchars($mi_departamento) ?>";
+    const miDepartamento = <?= json_encode((string)$mi_departamento, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    const MI_ID = <?= (int)$_SESSION['usuario_id'] ?>;
+    let usuariosPorId = {};
+
+    function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function editarUsuario(id) { abrirModalUsuario(usuariosPorId[id]); }
     let todosLosUsuarios = []; // Guardamos todos para el buscador
 
     function toggleSidebar() {
@@ -408,6 +418,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
             document.getElementById('editNombre').value = data.nombre;
             document.getElementById('editUsername').value = data.username;
             document.getElementById('editRol').value = data.rol;
+            if (document.getElementById('editRol').value !== data.rol) document.getElementById('editRol').selectedIndex = 0;
             document.getElementById('editDepartamento').value = data.departamento || '';
             document.getElementById('editPassword').placeholder = 'Dejar en blanco para no cambiar';
             document.getElementById('passHint').textContent = '(dejar en blanco para no cambiar)';
@@ -420,8 +431,8 @@ $puedeGestionar = ($esAdmin || $esJefe);
         new bootstrap.Modal(document.getElementById('modalUsuario')).show();
     }
 
-    function toggleUsuario(id, action) {
-        if (!confirm('¿Estás seguro de ' + (action === 'deactivate' ? 'desactivar' : 'activar') + ' este usuario?')) return;
+    async function toggleUsuario(id, action) {
+        if (!(await Avisos.confirmar('¿' + (action === 'deactivate' ? 'Desactivar' : 'Activar') + ' este usuario?', { peligro: action === 'deactivate', aceptar: action === 'deactivate' ? 'Sí, desactivar' : 'Sí, activar' }))) return;
         fetch('<?= BASE_PATH ?>handlers/toggle_usuario.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -429,8 +440,8 @@ $puedeGestionar = ($esAdmin || $esJefe);
         }).then(r => r.json()).then(d => { if (d.ok) location.reload(); else alert('Error: ' + d.error); });
     }
 
-    function deleteUsuario(id) {
-        if (!confirm('⚠️ ¿Eliminar este usuario permanentemente?')) return;
+    async function deleteUsuario(id) {
+        if (!(await Avisos.confirmar('El usuario se eliminará permanentemente.', { peligro: true, titulo: '¿Eliminar este usuario?', aceptar: 'Sí, eliminar' }))) return;
         fetch('<?= BASE_PATH ?>handlers/delete_usuario.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -452,11 +463,13 @@ $puedeGestionar = ($esAdmin || $esJefe);
             'usuario': 'Usuario', 
             'mantenimiento': 'Mantenimiento',
             'finanzas': 'Finanzas',
+            'compras': 'Compras',
             'activo_fijo': 'Activo Fijo',
             'almacen_general': 'Almacén General',
             'jefe_sistemas': 'Jefe de Sistemas',
             'jefe_mantenimiento': 'Jefe de Mantenimiento',
             'jefe_finanzas': 'Jefe de Finanzas',
+            'jefe_compras': 'Jefe de Compras',
             'jefe_rh': 'Jefe de Recursos Humanos'
         };
         const rolesBadge = { 
@@ -464,11 +477,13 @@ $puedeGestionar = ($esAdmin || $esJefe);
             'usuario': 'usuario', 
             'mantenimiento': 'mantenimiento',
             'finanzas': 'finanzas',
+            'compras': 'compras',
             'activo_fijo': 'activo_fijo',
             'almacen_general': 'almacen_general',
             'jefe_sistemas': 'jefe',
             'jefe_mantenimiento': 'jefe',
             'jefe_finanzas': 'jefe',
+            'jefe_compras': 'jefe',
             'jefe_rh': 'jefe'
         };
         
@@ -482,14 +497,14 @@ $puedeGestionar = ($esAdmin || $esJefe);
             
             if (soyAdmin) {
                 botonesAccion = `
-                    <button class="btn-almacenatec editar" onclick="abrirModalUsuario({id:${u.id},nombre:'${u.nombre}',username:'${u.username}',rol:'${u.rol}',departamento:'${u.departamento || ''}'})"><i class="bi bi-pencil"></i></button>
-                    ${u.rol !== 'admin' ? `<button class="btn-almacenatec eliminar" onclick="deleteUsuario(${u.id})"><i class="bi bi-trash"></i></button>` : ''}
-                    ${u.id != <?= $_SESSION['usuario_id'] ?> ? `<button class="btn-almacenatec toggle" onclick="toggleUsuario(${u.id}, '${u.activo ? 'deactivate' : 'activate'}')"><i class="bi ${u.activo ? 'bi-pause-circle' : 'bi-play-circle'}"></i></button>` : ''}
+                    <button class="btn-almacenatec editar" title="Editar" onclick="editarUsuario(${Number(u.id)})"><i class="bi bi-pencil"></i></button>
+                    ${u.rol !== 'admin' ? `<button class="btn-almacenatec eliminar" title="Eliminar" onclick="deleteUsuario(${Number(u.id)})"><i class="bi bi-trash"></i></button>` : ''}
+                    ${Number(u.id) !== MI_ID ? `<button class="btn-almacenatec toggle" title="${u.activo ? 'Desactivar' : 'Activar'}" onclick="toggleUsuario(${Number(u.id)}, '${u.activo ? 'deactivate' : 'activate'}')"><i class="bi ${u.activo ? 'bi-pause-circle' : 'bi-play-circle'}"></i></button>` : ''}
                 `;
             } else {
                 if (u.rol === 'usuario') {
                     botonesAccion = `
-                        <button class="btn-almacenatec editar" onclick="abrirModalUsuario({id:${u.id},nombre:'${u.nombre}',username:'${u.username}',rol:'${u.rol}',departamento:'${u.departamento || ''}'})" title="Asignar Rol"><i class="bi bi-pencil"></i> Asignar Rol</button>
+                        <button class="btn-almacenatec editar" onclick="editarUsuario(${Number(u.id)})" title="Asignar Rol"><i class="bi bi-pencil"></i> Asignar Rol</button>
                     `;
                 } else {
                     botonesAccion = `<span style="font-size:11px;color:#94A3B8;">Solo lectura</span>`;
@@ -497,11 +512,11 @@ $puedeGestionar = ($esAdmin || $esJefe);
             }
 
             tr.innerHTML = `
-                <td><span style="font-weight:600;color:#1B396A">${u.id}</span></td>
-                <td>${u.nombre}</td>
-                <td>${u.username}</td>
-                <td><span class="badge-almacenatec ${rolesBadge[u.rol] || 'usuario'}">${rolesLabels[u.rol] || u.rol}</span></td>
-                <td>${esJefe ? (u.departamento || '—') : '—'}</td>
+                <td><span style="font-weight:600;color:#1B396A">${Number(u.id)}</span></td>
+                <td>${escapeHtml(u.nombre)}</td>
+                <td>${escapeHtml(u.username)}</td>
+                <td><span class="badge-almacenatec ${rolesBadge[u.rol] || 'usuario'}">${escapeHtml(rolesLabels[u.rol] || u.rol)}</span></td>
+                <td>${esJefe ? escapeHtml(u.departamento || '—') : '—'}</td>
                 <td><i class="bi ${estadoIcon} ${estado === 'activo' ? 'badge-almacenatec activo' : 'badge-almacenatec inactivo'}"></i></td>
                 <td>${u.last_login ? new Date(u.last_login).toLocaleString() : 'Nunca'}</td>
                 <td>${botonesAccion}</td>
@@ -515,6 +530,7 @@ $puedeGestionar = ($esAdmin || $esJefe);
             .then(r => r.json()).then(d => {
                 if (!d.ok) return alert('Error al cargar usuarios: ' + d.error);
                 todosLosUsuarios = d.usuarios; // Guardamos para el buscador
+                usuariosPorId = Object.fromEntries(d.usuarios.map(u => [u.id, u]));
                 renderTabla(todosLosUsuarios);
             });
     }

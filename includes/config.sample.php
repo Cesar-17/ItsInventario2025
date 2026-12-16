@@ -1,15 +1,16 @@
 <?php
 // includes/config.sample.php
-// Copy this file to includes/config.php and update values for your environment.
+// Cópialo como includes/config.php y pon los datos de tu servidor. config.php NO se sube a git.
 
 return [
-    // Database
+    // Base de datos
     'DB_HOST' => 'localhost',
     'DB_NAME' => 'almacenatec',
-    'DB_USER' => 'root',
-    'DB_PASS' => 'M1cr0Apl1kaz1on3z25',
+    'DB_USER' => 'almacenatec_app',        // un usuario solo para el sistema, no root
+    'DB_PASS' => 'ESCRIBE_AQUI_LA_CONTRASEÑA',
 
-    // App
-    'APP_ENV' => 'development', // production
-    'APP_DEBUG' => true,
+    // En el servidor: 'production' (los errores no se muestran en pantalla, solo se guardan en el log).
+    // En tu computadora: 'development'.
+    'APP_ENV'   => 'production',
+    'APP_DEBUG' => false,
 ];

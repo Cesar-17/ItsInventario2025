@@ -4,6 +4,8 @@ $nombre = htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Usuario');
 $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 $rolesRestringidos = ['almacenista', 'mantenimiento'];
 $soloProductos = in_array($rol, $rolesRestringidos);
+// Edita facturas quien puede abrir el formulario de factura (Finanzas y Compras solo consultan)
+$soloLectura = !accesoRutaPermitida($rol, 'orden_compra/editar_factura.php');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -325,45 +327,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 </div>
             </div>
         </div>
-      <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-   
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-     <a href="../activo_fijo/requisiciones_af.php" class="sidebar-link"><i class="bi bi-cart3"></i>Requisiciones</a>
-<a href="../activo_fijo/facturas_af.php" class="sidebar-link"><i class="bi bi-cart3"></i>Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+      <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -385,9 +350,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             <div class="page-header">
                 <h2><i class="bi bi-file-earmark-text me-2" style="color:#1B396A"></i>Lista de Facturas</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <a href="requisiciones.php" class="btn-primary-almacenatec"><i class="bi bi-cart3"></i> Requisiciones</a>
-                    <a href="ordenes_compra.php" class="btn-primary-almacenatec"><i class="bi bi-cart-check"></i> Órdenes de Compra</a>
-                
+                    <?php if (!$soloLectura && accesoRutaPermitida($rol, 'orden_compra/ordenes_compra.php')): ?>
+                    <a href="ordenes_compra.php" class="btn-primary-almacenatec" title="Cada factura se crea desde su orden de compra"><i class="bi bi-plus-lg"></i> Nueva factura (desde una orden)</a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -450,6 +415,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -523,8 +489,10 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <td>
                     <div class="acciones-botones">
                         <button class="btn-almacenatec ver" onclick="verDetalle(${f.id})" title="Ver detalle"><i class="bi bi-eye"></i></button>
+                        <?php if (!$soloLectura): ?>
                         <button class="btn-almacenatec editar" onclick="editarFactura(${f.id})" title="Editar"><i class="bi bi-pencil"></i></button>
-                        <button class="btn-almacenatec eliminar" onclick="eliminarFactura(${f.id})" title="Eliminar"><i class="bi bi-trash"></i></button>
+                        <?php endif; ?>
+                        ${window.botonEliminar ? botonEliminar('factura', f.id, f.numero_factura, 'fetchFacturas') : ''}
                     </div>
                 </td>
             `;
@@ -621,30 +589,6 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         window.location.href = 'editar_factura.php?factura_id=' + id;
     }
 
-    // ──────────────────────────────────────────────────────────────
-    // ELIMINAR FACTURA
-    // ──────────────────────────────────────────────────────────────
-    function eliminarFactura(id) {
-        if (!confirm('⚠️ ¿Estás seguro de ELIMINAR esta factura?\nEsta acción no se puede deshacer.')) {
-            return;
-        }
-
-        fetch('<?= BASE_PATH ?>handlers/eliminar_factura.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'id=' + id
-        })
-        .then(r => r.json())
-        .then(data => {
-            if (data.ok) {
-                alert('✅ Factura eliminada correctamente');
-                location.reload();
-            } else {
-                alert('❌ Error: ' + data.error);
-            }
-        })
-        .catch(err => alert('❌ Error de conexión'));
-    }
 
     // ──────────────────────────────────────────────────────────────
     // INICIALIZAR

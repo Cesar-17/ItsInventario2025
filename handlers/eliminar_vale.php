@@ -2,8 +2,15 @@
 // handlers/eliminar_vale.php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/piezas.php';
 
 header('Content-Type: application/json');
+
+// Solo el administrador elimina vales (los demás pueden cancelarlos: las piezas regresan igual)
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !esAdmin()) {
+    echo json_encode(['ok' => false, 'error' => 'Solo el administrador puede eliminar vales']);
+    exit;
+}
 
 $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;
 $tipo = isset($_POST['tipo']) ? $_POST['tipo'] : '';
@@ -14,7 +21,13 @@ if (!$id || !$tipo) {
 }
 
 try {
+    asegurarTablaPiezas($pdo);
     $pdo->beginTransaction();
+
+    // Las piezas que salieron con este vale regresan al inventario
+    if (in_array($tipo, ['herramienta', 'material'], true)) {
+        devolverPiezasVale($pdo, $tipo, $id);
+    }
     
     if ($tipo === 'herramienta') {
         // Eliminar detalles
@@ -26,8 +39,8 @@ try {
         $stmt->execute([$id]);
         
     } elseif ($tipo === 'material') {
-        // Eliminar detalles relacionados en detalles_salida
-        $stmt = $pdo->prepare("DELETE FROM detalles_salida WHERE salida_id = ?");
+        // Eliminar detalles del vale
+        $stmt = $pdo->prepare("DELETE FROM detalles_vale_material WHERE vale_material_id = ?");
         $stmt->execute([$id]);
         
         // Eliminar vale
@@ -43,7 +56,7 @@ try {
     echo json_encode(['ok' => true, 'mensaje' => 'Vale eliminado correctamente']);
     
 } catch (Exception $e) {
-    $pdo->rollBack();
+    if ($pdo->inTransaction()) $pdo->rollBack();
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
 }
 ?>

@@ -36,8 +36,10 @@ try {
             $roles_visibles[] = 'almacen_general';
         } elseif ($rol_actual === 'jefe_mantenimiento') {
             $roles_visibles[] = 'mantenimiento';
-        } elseif ($rol_actual === 'jefe_finanzas') { 
+        } elseif ($rol_actual === 'jefe_finanzas') {
             $roles_visibles[] = 'finanzas';
+        } elseif ($rol_actual === 'jefe_compras') {
+            $roles_visibles[] = 'compras';
         }
 
         // Preparamos la consulta con los roles permitidos

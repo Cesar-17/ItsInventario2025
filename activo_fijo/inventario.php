@@ -58,40 +58,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 </div>
             </div>
         </div>
-       <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+       <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -153,6 +121,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                                 <th>Serie</th>
                                 <th>Departamento</th>
                                 <th>Disponible</th>
+                                <?php if (esAdmin()): ?><th>Eliminar</th><?php endif; ?>
                             </tr>
                         </thead>
                         <tbody id="inventarioTableBody">
@@ -166,6 +135,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -238,6 +208,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <td>${a.serie || ''}</td>
                 <td>${a.departamento_recibe || ''}</td>
                 <td><i class="bi ${dispIcon} ${dispClass}"></i> ${dispText}</td>
+                ${window.botonEliminar ? `<td>${botonEliminar('activo', a.id, a.descripcion_bien, 'fetchActivos')}</td>` : ''}
             `;
             tbody.appendChild(tr);
         }

@@ -24,8 +24,17 @@ function getJefeByDepartamento(PDO $pdo, int $departamento_id) {
     return $row ?: null;
 }
 
-function getProductos(PDO $pdo) {
-    $stmt = $pdo->query('SELECT id, codigo_barras, descripcion FROM productos WHERE activo = 1 ORDER BY descripcion');
+/**
+ * Productos activos. $tipo: null = todos, 'herramienta' = solo herramientas,
+ * 'sin_herramienta' = todo menos herramientas (lo que sí se consume).
+ */
+function getProductos(PDO $pdo, ?string $tipo = null) {
+    $where = 'p.activo = 1';
+    if ($tipo === 'herramienta') $where .= " AND c.tipo = 'herramienta'";
+    if ($tipo === 'sin_herramienta') $where .= " AND (c.tipo IS NULL OR c.tipo <> 'herramienta')";
+    $stmt = $pdo->query("SELECT p.id, p.codigo_barras, p.descripcion, p.marca, p.modelo, p.stock_actual, c.nombre AS categoria, c.tipo AS categoria_tipo
+        FROM productos p LEFT JOIN categorias_inventario c ON c.id = p.categoria_id
+        WHERE $where ORDER BY p.descripcion");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 

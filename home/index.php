@@ -21,6 +21,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 $esActivoFijo = ($rol === 'activo_fijo');
 $esAlmacenGeneral = ($rol === 'almacen_general');
 $esFinanzas = ($rol === 'finanzas');
+$esCompras = ($rol === 'compras');
 $esJefe = esJefeDepartamento();
 $esAdmin = ($rol === 'admin');
 ?>
@@ -296,6 +297,14 @@ $esAdmin = ($rol === 'admin');
             transform: translateX(4px);
             color: var(--c-primary);
         }
+        .module-card-grupo { flex-direction: column; align-items: stretch; gap: 0; padding: 0; cursor: default; }
+        .module-card-grupo:hover { transform: none; }
+        .module-card-principal { display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; color: var(--c-text); }
+        .module-card-principal:hover .module-arrow { transform: translateX(4px); color: var(--c-primary); }
+        .module-atajos { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 14px 76px; }
+        .module-atajos a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #F1F5F9; color: #334155; font-size: 12px; text-decoration: none; transition: background .15s, color .15s; }
+        .module-atajos a:hover { background: var(--c-primary); color: #fff; }
+        @media (max-width: 520px) { .module-atajos { padding-left: 18px; } }
         .module-card .lock {
             font-size: 14px;
             color: #999;
@@ -375,7 +384,7 @@ $esAdmin = ($rol === 'admin');
                 <div class="home-logo-mark">AT</div>
                 <div class="home-logo-text">
                     <span class="home-logo-name">Almacena<span>Tec</span></span>
-                    <span class="home-logo-sub">TecNM Campus Saltillo · 2025</span>
+                    <span class="home-logo-sub">TecNM Campus Saltillo</span>
                 </div>
             </div>
 
@@ -394,235 +403,49 @@ $esAdmin = ($rol === 'admin');
                 </a>
             </div>
 
-            <!-- Módulos -->
+            <!-- Módulos: los mismos del menú lateral (includes/menu.php), solo los que este usuario puede abrir -->
             <div class="module-cards">
-
-                <?php if ($esJefe): ?>
-                <!-- JEFE DE DEPARTAMENTO -->
-       <a href="../jefe_departamento.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-building"></i></div>
-                    <div class="module-info">
-                        <h3>Mi Departamento</h3>
-                        <p><?= htmlspecialchars($departamento ?? 'Sin departamento') ?></p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <?php elseif ($esFinanzas): ?>
-                <!-- FINANZAS: Almacén General, Facturas, Compras -->
-                <a href="../orden_compra/requisiciones.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-cart3"></i></div>
-                    <div class="module-info">
-                        <h3>Almacén General</h3>
-                        <p>Requisiciones y órdenes de compra</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../orden_compra/facturas_lista.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-file-earmark-text"></i></div>
-                    <div class="module-info">
-                        <h3>Facturas</h3>
-                        <p>Lista y gestión de facturas</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../orden_compra/compras.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-cart-check"></i></div>
-                    <div class="module-info">
-                        <h3>Control de Compras</h3>
-                        <p>Seguimiento y gestión de compras</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <?php elseif ($esActivoFijo): ?>
-                <!-- ACTIVO FIJO: Sin Almacén General -->
-                <a href="../activo_fijo/index.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-safe-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Activo Fijo</h3>
-                        <p>Control de entrada y salida de activos fijos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../activo_fijo/main_activF.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-clipboard2-data-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Historial de Salidas</h3>
-                        <p>Registro y historial de salidas de activos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../activo_fijo/requisiciones_af.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-file-earmark-text"></i></div>
-                    <div class="module-info">
-                        <h3>Requisiciones AF</h3>
-                        <p>Solicitudes de Partida 5000 y Licitación</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../orden_compra/facturas_lista.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-file-earmark-text"></i></div>
-                    <div class="module-info">
-                        <h3>Facturas AF</h3>
-                        <p>Facturas de Partida 5000 y Licitación</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <?php elseif ($esAlmacenGeneral): ?>
-                <!-- ALMACÉN GENERAL: Todo menos Productos -->
-                <a href="../activo_fijo/index.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-safe-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Activo Fijo</h3>
-                        <p>Control de entrada y salida de activos fijos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../activo_fijo/main_activF.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-clipboard2-data-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Historial de Salidas</h3>
-                        <p>Registro y historial de salidas de activos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <a href="../orden_compra/requisiciones.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-cart3"></i></div>
-                    <div class="module-info">
-                        <h3>Almacén General</h3>
-                        <p>Requisiciones y órdenes de compra</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-            
-
-              
-
-                <a href="../activo_fijo/buscar_activo.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-search"></i></div>
-                    <div class="module-info">
-                        <h3>Buscar Activo (Móvil)</h3>
-                        <p>Escanea o busca activos desde tu celular</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <?php elseif ($rol === 'mantenimiento' || $rol === 'almacenista'): ?>
-                <!-- MANTENIMIENTO / ALMACENISTA: SOLO PRODUCTOS -->
-                <a href="../productos/main_productos.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-box-seam-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Productos</h3>
-                        <p>Catálogo, inventario y códigos de barras</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-
-                <?php else: ?>
-                <!-- ADMIN / USUARIO: TODOS LOS MÓDULOS -->
-                <?php if (puedeVerActivoFijo()): ?>
-                <a href="../activo_fijo/index.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-safe-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Activo Fijo</h3>
-                        <p>Control de entrada y salida de activos fijos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (puedeVerActivoFijo()): ?>
-                <a href="../activo_fijo/main_activF.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-clipboard2-data-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Historial de Salidas</h3>
-                        <p>Registro y historial de salidas de activos</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (puedeVerAlmacenGeneral()): ?>
-                <a href="../orden_compra/requisiciones.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-cart3"></i></div>
-                    <div class="module-info">
-                        <h3>Almacén General</h3>
-                        <p>Requisiciones y órdenes de compra</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (puedeVerFacturas()): ?>
-                <a href="../orden_compra/facturas_lista.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-file-earmark-text"></i></div>
-                    <div class="module-info">
-                        <h3>Facturas</h3>
-                        <p>Lista y gestión de facturas</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (puedeVerCompras()): ?>
-                <a href="../orden_compra/compras.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-cart-check"></i></div>
-                    <div class="module-info">
-                        <h3>Control de Compras</h3>
-                        <p>Seguimiento y gestión de compras</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (puedeVerProductos()): ?>
-                <a href="../productos/main_productos.php" class="module-card">
-                    <div class="module-icon darkblue"><i class="bi bi-box-seam-fill"></i></div>
-                    <div class="module-info">
-                        <h3>Productos</h3>
-                        <p>Catálogo, inventario y códigos de barras</p>
-                    </div>
-                    <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
-                </a>
-                <?php endif; ?>
-
-                <?php if (esAdmin()): ?>
-                <div class="admin-section">
-                    <div class="admin-label"><i class="bi bi-shield-lock me-1"></i> Administración</div>
-                    <a href="../usuarios/main_usuarios.php" class="module-card" style="opacity:.85">
-                        <div class="module-icon darkblue"><i class="bi bi-people-fill"></i></div>
+                <?php $menuInicio = menuDelUsuario(); ?>
+                <?php foreach ($menuInicio as $claveModulo => $modulo): $primera = $modulo['opciones'][0]; ?>
+                <div class="module-card module-card-grupo">
+                    <a href="<?= menuEnlace($primera[2]) ?>" class="module-card-principal">
+                        <div class="module-icon <?= $modulo['color'] ?>"><i class="bi <?= $modulo['icono'] ?>"></i></div>
                         <div class="module-info">
-                            <h3>Gestión de Usuarios</h3>
-                            <p>Crear, editar y administrar cuentas de acceso</p>
+                            <h3><?= htmlspecialchars($modulo['titulo']) ?></h3>
+                            <p><?= $claveModulo === 'jefe' ? htmlspecialchars($departamento ?? 'Sin departamento') : htmlspecialchars($modulo['descripcion']) ?></p>
                         </div>
                         <div class="module-arrow"><i class="bi bi-chevron-right"></i></div>
                     </a>
+                    <?php if (count($modulo['opciones']) > 1): ?>
+                    <div class="module-atajos">
+                        <?php foreach ($modulo['opciones'] as $o): ?>
+                        <a href="<?= menuEnlace($o[2]) ?>"><i class="bi <?= $o[1] ?>"></i><?= htmlspecialchars($o[0]) ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php endif; ?>
                 </div>
+                <?php endforeach; ?>
+                <?php if (!$menuInicio): ?>
+                <p class="home-subtitle">Tu usuario todavía no tiene módulos asignados. Pide al administrador que te asigne un rol.</p>
                 <?php endif; ?>
-
-                <?php endif; ?>
-
             </div>
 
             <div class="home-footer">
                 <i class="bi bi-geo-alt-fill" style="color: var(--c-accent)"></i>
-                Tecnológico Nacional de México &nbsp;·&nbsp; Campus Saltillo &nbsp;·&nbsp; 2025
+                Tecnológico Nacional de México &nbsp;·&nbsp; Campus Saltillo
             </div>
 
         </div>
     </div>
 
 </div>
+
+<?php if (puedeVerProductos()): ?>
+<script src="../js/alertas_stock.js"></script>
+<script>
+    AlertasStock.init({ endpoint: '<?= BASE_PATH ?>includes/get_inventario.php', inventarioUrl: '<?= BASE_PATH ?>productos/inventario.php' });
+</script>
+<?php endif; ?>
 
 </body>
 </html>

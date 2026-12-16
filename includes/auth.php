@@ -1,12 +1,8 @@
 <?php
 // includes/auth.php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Errores visibles solo en desarrollo y cookie de sesión segura (includes/app.php, según includes/config.php)
+require_once __DIR__ . '/app.php';
+appIniciarSesion();
 
 // ============================================================
 // DETECCIÓN AUTOMÁTICA DE RUTA BASE (Local, IP Móvil o Internet)
@@ -21,6 +17,18 @@ if ($docRoot !== '' && strpos($projectRoot, $docRoot) === 0) {
     define('BASE_PATH', '/');
 }
 
+require_once __DIR__ . '/acceso.php';
+require_once __DIR__ . '/departamentos.php';
+require_once __DIR__ . '/formulario.php';
+require_once __DIR__ . '/menu.php';
+
+// Apariencia personalizada por el admin: se inyecta en cada página HTML antes de </head>
+require_once __DIR__ . '/apariencia.php';
+if (!defined('APARIENCIA_BUFFER')) {
+    define('APARIENCIA_BUFFER', true);
+    ob_start('aparienciaInyectar');
+}
+
 $pagina_actual = basename($_SERVER['PHP_SELF']);
 
 // IMPORTANTE: Si NO hay sesión, pero estamos en el login, 
@@ -33,6 +41,26 @@ if (!isset($_SESSION['usuario_id'])) {
     return; // Detiene la ejecución de los permisos aquí para que el formulario de login pueda renderizarse
 }
 
+// La sesión se actualiza con la base de datos en cada petición: si el admin cambia el rol o el
+// departamento de alguien, o desactiva/elimina su cuenta, el cambio aplica de inmediato y no hasta que cierre sesión.
+require_once __DIR__ . '/db.php';
+$stmtSesion = $pdo->prepare('SELECT nombre, rol, departamento, activo FROM usuarios WHERE id = ?');
+$stmtSesion->execute([$_SESSION['usuario_id']]);
+$usuarioSesion = $stmtSesion->fetch(PDO::FETCH_ASSOC);
+if (!$usuarioSesion || !$usuarioSesion['activo']) {
+    $_SESSION = [];
+    session_destroy();
+    header('Location: ' . BASE_PATH . 'login.php');
+    exit;
+}
+$_SESSION['usuario_nombre']       = $usuarioSesion['nombre'];
+$_SESSION['usuario_rol']          = $usuarioSesion['rol'];
+$_SESSION['usuario_departamento'] = $usuarioSesion['departamento'];
+unset($stmtSesion, $usuarioSesion);
+
+// Aviso pendiente de un formulario (error o éxito) para mostrarlo en esta pantalla
+formTomarAviso();
+
 $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 
 // ============================================================
@@ -42,7 +70,7 @@ $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 function puedeVerActivoFijo() {
     global $rol;
     if (strpos($rol, 'jefe_') === 0) return false;
-    return !in_array($rol, ['finanzas']);
+    return !in_array($rol, ['finanzas', 'compras']);
 }
 
 function puedeVerAlmacenGeneral() {
@@ -54,13 +82,13 @@ function puedeVerAlmacenGeneral() {
 function puedeVerProductos() {
     global $rol;
     if (strpos($rol, 'jefe_') === 0) return false;
-    return !in_array($rol, ['activo_fijo', 'almacen_general', 'finanzas']);
+    return !in_array($rol, ['activo_fijo', 'almacen_general', 'finanzas', 'compras']);
 }
 
 function puedeVerCompras() {
     global $rol;
     if (strpos($rol, 'jefe_') === 0) return false;
-    return in_array($rol, ['admin', 'finanzas', 'almacen_general', 'activo_fijo']);
+    return in_array($rol, ['admin', 'compras', 'finanzas', 'almacen_general', 'activo_fijo']);
 }
 
 function puedeVerFacturas() {
@@ -71,7 +99,7 @@ function puedeVerFacturas() {
 
 function puedeCrearRequisicion() {
     global $rol;
-    return in_array($rol, ['admin', 'finanzas']);
+    return in_array($rol, ['admin', 'compras']);
 }
 
 function puedeGenerarOrden() {
@@ -82,7 +110,7 @@ function puedeGenerarOrden() {
 function puedeModificarCompras() {
     global $rol;
     if (strpos($rol, 'jefe_') === 0) return false;
-    return in_array($rol, ['admin', 'finanzas']);
+    return in_array($rol, ['admin', 'compras']);
 }
 
 function esAdmin() {
@@ -98,7 +126,8 @@ function esJefeDepartamento() {
 // ============================================================
 // VALIDACIÓN DE ACCESO POR RUTA
 // ============================================================
-$rutaActual = $_SERVER['REQUEST_URI'];
+// Ruta real del script (sin parámetros de la URL): evita que "?x=index.php" abra páginas no permitidas.
+$rutaActual = accesoRutaScript() ?? ltrim(substr($_SERVER['PHP_SELF'] ?? '', strlen(BASE_PATH)), '/');
 $pagina_actual = basename($_SERVER['PHP_SELF']);
 
 // 1. BLOQUEO PARA USUARIOS SIN ROL ASIGNADO
@@ -111,85 +140,25 @@ if ($rol === 'usuario') {
     return; 
 }
 
-// 2. JEFE DE DEPARTAMENTO
-if (esJefeDepartamento()) {
-    $paginasPermitidas = ['jefe_departamento.php', 'main_usuarios.php', 'home/index.php', 'index.php', 'logout.php'];
-    $permitido = false;
-    foreach ($paginasPermitidas as $pagina) {
-        if (strpos($rutaActual, $pagina) !== false) { $permitido = true; break; }
-    }
-    if ($rutaActual === BASE_PATH || $rutaActual === BASE_PATH . 'index.php') { $permitido = true; }
-    if (!$permitido) {
-        header('Location: ' . BASE_PATH . 'jefe_departamento.php');
-        exit;
-    }
-}
+// 2. JEFE DE DEPARTAMENTO: solo su panel de consulta y la gestión de usuarios (ver includes/acceso.php)
+accesoVerificarJefe();
 
-// 3. FINANZAS: puede ver requisiciones, compras, facturas y crear requisiciones
-if ($rol === 'finanzas') {
-    $paginasPermitidas = [
-        'requisiciones.php', 
-        'capturar_requisicion.php', 
-        'save_requisicion.php',
-        'get_requisiciones.php',
-        'get_requisicion_detalle.php',
-        'get_requisicion_by_folio.php',
-        'compras.php', 
-        'facturas_lista.php', 
-        'get_facturas.php',
-        'home/index.php', 
-        'index.php', 
-        'logout.php'
-    ];
-    $permitido = false;
-    foreach ($paginasPermitidas as $pagina) {
-        if (strpos($rutaActual, $pagina) !== false) { $permitido = true; break; }
-    }
-    if ($rutaActual === BASE_PATH || $rutaActual === BASE_PATH . 'index.php') { $permitido = true; }
-    if (!$permitido) {
-        header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
-        exit;
-    }
-}
+// 3. LOS DEMÁS ROLES: las reglas están en includes/acceso.php (accesoRutaPermitida), las mismas que usa el menú.
+//    Compras/Finanzas: requisiciones, facturas y control de compras (Compras además captura requisiciones).
+//    Activo Fijo: Activo Fijo + Almacén General de Partida 5000 y Licitación (sin Productos ni control de Compras).
+//    Almacén General: todo menos Productos.  Mantenimiento: solo Productos y vales.
 
-// 4. ACTIVO FIJO: NO puede ver Almacén General ni Compras
-if ($rol === 'activo_fijo') {
-    $paginasProhibidas = [
-        'main_productos.php', 'capturarProd.php', 'vale_material.php', 
-        'vale_herramienta.php', 'listar_vales.php', 
-        'requisiciones.php', 'capturar_requisicion.php', 'save_requisicion.php',
-        'compras.php'
-    ];
-    foreach ($paginasProhibidas as $pagina) {
-        if (strpos($rutaActual, $pagina) !== false) {
-            header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
-            exit;
-        }
-    }
+// Activo Fijo ya usa las mismas pantallas de Almacén General; las antiguas "_af" llevan a ellas.
+$pantallasReemplazadas = [
+    'activo_fijo/requisiciones_af.php' => 'orden_compra/requisiciones.php',
+    'activo_fijo/facturas_af.php'      => 'orden_compra/facturas_lista.php',
+];
+if (isset($pantallasReemplazadas[$rutaActual])) {
+    $query = $_SERVER['QUERY_STRING'] ?? '';
+    header('Location: ' . BASE_PATH . $pantallasReemplazadas[$rutaActual] . ($query !== '' ? '?' . $query : ''));
+    exit;
 }
-
-// 5. ALMACÉN GENERAL: NO puede ver Productos ni Compras (solo lectura en compras)
-if ($rol === 'almacen_general') {
-    $paginasProhibidas = ['main_productos.php', 'capturarProd.php', 'vale_material.php', 'vale_herramienta.php', 'listar_vales.php'];
-    foreach ($paginasProhibidas as $pagina) {
-        if (strpos($rutaActual, $pagina) !== false) {
-            header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
-            exit;
-        }
-    }
+if (!accesoRutaPermitida($rol, $rutaActual)) {
+    header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
+    exit;
 }
-
-// 6. MANTENIMIENTO
-if ($rol === 'mantenimiento') {
-    $paginasPermitidas = ['main_productos.php', 'capturarProd.php', 'vale_material.php', 'vale_herramienta.php', 'listar_vales.php', 'home/index.php', 'index.php', 'logout.php', 'save_producto.php', 'save_vale_herramienta.php', 'save_vale.php']; 
-    $permitido = false;
-    foreach ($paginasPermitidas as $pagina) {
-        if (strpos($rutaActual, $pagina) !== false) { $permitido = true; break; }
-    }
-    if ($rutaActual === BASE_PATH || $rutaActual === BASE_PATH . 'index.php') { $permitido = true; }
-    if (!$permitido) {
-        header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
-        exit;
-    }
-}
-?>

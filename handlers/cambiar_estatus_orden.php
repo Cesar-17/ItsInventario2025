@@ -10,8 +10,24 @@ if (!isset($_SESSION['usuario_id'])) {
     echo json_encode(['ok' => false, 'error' => 'No autenticado']);
     exit;
 }
+if (!in_array($_SESSION['usuario_rol'] ?? '', ['admin', 'almacen_general', 'activo_fijo'], true)) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'No tienes permiso para cambiar el estatus de las órdenes']);
+    exit;
+}
 
 require_once __DIR__ . '/../includes/db.php';
+
+// Activo Fijo solo modifica órdenes de Partida 5000 y Licitación
+if (($_SESSION['usuario_rol'] ?? '') === 'activo_fijo') {
+    $stTipo = $pdo->prepare('SELECT tipo_compra FROM ordenes_compra WHERE id = ?');
+    $stTipo->execute([(int)($_POST['id'] ?? (json_decode(file_get_contents('php://input'), true)['id'] ?? 0))]);
+    if (!accesoTipoCompraPermitido($stTipo->fetchColumn() ?: null)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'Activo Fijo solo modifica órdenes de Partida 5000 y Licitación']);
+        exit;
+    }
+}
 
 $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;
 $estatus = isset($_POST['estatus']) ? trim($_POST['estatus']) : '';

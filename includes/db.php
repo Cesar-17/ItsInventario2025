@@ -2,6 +2,10 @@
 // includes/db.php
 // Loads DB credentials from environment variables first, then falls back to includes/config.php
 
+// Los jefes de departamento solo pueden usar su panel: esto cubre también los endpoints que no cargan auth.php.
+require_once __DIR__ . '/acceso.php';
+accesoVerificarJefe();
+
 // Try to get from environment (useful for production containers/servers)
 $DB_HOST = getenv('DB_HOST') !== false ? getenv('DB_HOST') : null;
 $DB_NAME = getenv('DB_NAME') !== false ? getenv('DB_NAME') : null;
@@ -38,7 +42,8 @@ try {
     $pdo = new PDO($dsn, $DB_USER, $DB_PASS, $options);
 } catch (PDOException $e) {
     error_log('DB connection error: ' . $e->getMessage());
-    if (getenv('APP_ENV') === 'production') {
+    require_once __DIR__ . '/app.php';
+    if (appEsProduccion()) {
         // don't show details in production
         http_response_code(500);
         echo "Error de conexión a la base de datos.";

@@ -3,7 +3,10 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 
-// Cargar dompdf (si usas Composer)
+// Cargar dompdf (si usas Composer). Si no está instalado, se avisa en vez de mostrar un error.
+if (!is_file(__DIR__ . '/../vendor/autoload.php')) {
+    formIr('productos/listar_vales.php', 'La exportación a PDF no está instalada. Usa el botón Imprimir del vale y elige «Guardar como PDF».', 'atencion');
+}
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Dompdf\Dompdf;
@@ -13,7 +16,7 @@ $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $tipo = isset($_GET['tipo']) ? $_GET['tipo'] : 'herramienta';
 
 if (!$id) {
-    die('ID inválido');
+    formIr('productos/listar_vales.php', 'Elige el vale que quieres exportar.', 'atencion');
 }
 
 // Obtener datos del vale
@@ -71,7 +74,7 @@ if ($tipo === 'herramienta') {
 }
 
 if (!$vale) {
-    die('Vale no encontrado');
+    formIr('productos/listar_vales.php', 'Ese vale ya no existe.', 'error');
 }
 
 // Generar HTML para PDF

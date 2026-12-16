@@ -11,6 +11,11 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
+if (!in_array($_SESSION['usuario_rol'] ?? '', ['admin', 'finanzas'])) {
+    echo json_encode(['ok' => false, 'error' => 'Solo Finanzas puede modificar el pago']);
+    exit;
+}
+
 require_once __DIR__ . '/../includes/db.php';
 
 $compra_id = isset($_POST['compra_id']) ? (int)$_POST['compra_id'] : 0;

@@ -1,4 +1,4 @@
-<<?php
+<?php
 require_once __DIR__ . '/../includes/auth.php';
 $nombre = htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Usuario');
 $rol = $_SESSION['usuario_rol'] ?? 'usuario';
@@ -6,7 +6,9 @@ $rolesRestringidos = ['almacenista', 'mantenimiento'];
 $soloProductos = in_array($rol, $rolesRestringidos);
 $esAdmin = ($rol === 'admin');
 $esFinanzas = ($rol === 'finanzas');
-$puedeModificar = ($esAdmin || $esFinanzas);
+$esCompras = ($rol === 'compras');
+$puedeEntregar = ($esAdmin || $esCompras);
+$puedePagar = ($esAdmin || $esFinanzas);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -248,38 +250,8 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <?php if (!$soloProductos): ?>
-
-    <?php if ($rol !== 'finanzas'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-<?php endif; ?>
-
- <?php if ($rol !== 'finanzas'): ?>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-<?php endif; ?>
-
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-
-              <?php if ($rol !== 'finanzas'): ?>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-             <?php endif; ?>
-            <a href="../orden_compra/compras.php" class="sidebar-link active"><i class="bi bi-cart-check"></i> Compras</a>
-            <?php endif; ?>
-
-              <?php if ($rol !== 'finanzas'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-             <?php endif; ?>
-            
-            
-            <?php if ($esAdmin): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -375,11 +347,20 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     let todasLasCompras = [];
     const esAdmin = <?= json_encode($esAdmin) ?>;
+    const esCompras = <?= json_encode($esCompras) ?>;
     const esFinanzas = <?= json_encode($esFinanzas) ?>;
-    const puedeModificar = <?= json_encode($puedeModificar) ?>;
+    const puedeEntregar = <?= json_encode($puedeEntregar) ?>;
+    const puedePagar = <?= json_encode($puedePagar) ?>;
+
+    function formatearFecha(valor) {
+        if (!valor) return '';
+        const [anio, mes, dia] = String(valor).substring(0, 10).split('-');
+        return `${dia}/${mes}/${anio}`;
+    }
 
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -411,8 +392,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
             const pagado = c.pagado == 1;
             const tieneFactura = c.no_factura !== null && c.no_factura !== '';
             
-            const switchDisabled = !puedeModificar ? 'disabled' : '';
-            const switchClass = !puedeModificar ? 'switch disabled' : 'switch';
+            const entregaDisabled = !puedeEntregar ? 'disabled' : '';
+            const entregaClass = !puedeEntregar ? 'switch disabled' : 'switch';
+            const pagoDisabled = !puedePagar ? 'disabled' : '';
+            const pagoClass = !puedePagar ? 'switch disabled' : 'switch';
 
             const ordenEstatusClass = c.orden_estatus || 'pendiente';
             const estatusLabels = {
@@ -424,12 +407,12 @@ $puedeModificar = ($esAdmin || $esFinanzas);
 
             let fechaPagoHtml = '';
             if (pagado && c.fecha_pago) {
-                const fechaPago = new Date(c.fecha_pago);
-                const fechaFormateada = fechaPago.toLocaleString('es-MX', {
-                    year: 'numeric', month: '2-digit', day: '2-digit',
-                    hour: '2-digit', minute: '2-digit'
-                });
-                fechaPagoHtml = `<span class="fecha-pago"><i class="bi bi-clock me-1"></i>${fechaFormateada}</span>`;
+                fechaPagoHtml = `<span class="fecha-pago"><i class="bi bi-calendar-event me-1"></i>${formatearFecha(c.fecha_pago)}</span>`;
+            }
+
+            let fechaEntregaHtml = '';
+            if (entregado && c.fecha_entrega) {
+                fechaEntregaHtml = `<span class="fecha-pago"><i class="bi bi-calendar-event me-1"></i>${formatearFecha(c.fecha_entrega)}</span>`;
             }
 
             // Factura: pendiente o número
@@ -449,15 +432,16 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                 <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.descripcion || ''}</td>
                 <td>${c.area_solicitante || ''}</td>
                 <td>
-                    <label class="${switchClass}">
-                        <input type="checkbox" ${entregado ? 'checked' : ''} ${switchDisabled} onchange="toggleEntregado(${c.id}, this.checked)">
+                    <label class="${entregaClass}">
+                        <input type="checkbox" ${entregado ? 'checked' : ''} ${entregaDisabled} onchange="toggleEntregado(${c.id}, this.checked)">
                         <span class="slider"></span>
                     </label>
                     <span class="badge-almacenatec ${entregado ? 'entregado' : 'pendiente'}">${entregado ? '✅' : '⏳'}</span>
+                    ${fechaEntregaHtml}
                 </td>
                 <td>
-                    <label class="${switchClass}">
-                        <input type="checkbox" ${pagado ? 'checked' : ''} ${switchDisabled} onchange="togglePagadoCompra(${c.id}, this.checked)">
+                    <label class="${pagoClass}">
+                        <input type="checkbox" ${pagado ? 'checked' : ''} ${pagoDisabled} onchange="togglePagadoCompra(${c.id}, this.checked)">
                         <span class="slider"></span>
                     </label>
                     <span class="badge-almacenatec ${pagado ? 'pagado' : 'pendiente'}">${pagado ? '✅' : '⏳'}</span>
@@ -474,16 +458,17 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                     <button class="btn-almacenatec detalles" onclick="abrirDetalles(${c.orden_id})">
                         <i class="bi bi-info-circle"></i> Detalles
                     </button>
+                    ${window.botonEliminar ? botonEliminar('compra', c.id, c.no_orden_compra, 'fetchCompras') : ''}
                 </td>
             `;
             tbody.appendChild(tr);
         }
     }
 
-    function toggleEntregado(compraId, checked) {
-        if (!puedeModificar) { alert('No tienes permisos.'); location.reload(); return; }
-        if (esFinanzas && !checked) { alert('Finanzas no puede desmarcar.'); location.reload(); return; }
-        if (!confirm('¿Marcar como ' + (checked ? 'entregada' : 'no entregada') + '?')) { location.reload(); return; }
+    async function toggleEntregado(compraId, checked) {
+        if (!puedeEntregar) { alert('No tienes permisos.'); location.reload(); return; }
+        if (esCompras && !checked) { alert('Compras no puede desmarcar.'); location.reload(); return; }
+        if (!(await Avisos.confirmar('¿Marcar la compra como ' + (checked ? 'entregada' : 'no entregada') + '?', { aceptar: 'Sí, marcar' }))) { location.reload(); return; }
         fetch('<?= BASE_PATH ?>handlers/toggle_entregado.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -497,10 +482,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
         .catch(err => { alert('❌ Error de conexión'); });
     }
 
-    function togglePagadoCompra(compraId, checked) {
-        if (!puedeModificar) { alert('No tienes permisos.'); location.reload(); return; }
+    async function togglePagadoCompra(compraId, checked) {
+        if (!puedePagar) { alert('Solo Finanzas puede marcar el pago.'); location.reload(); return; }
         if (esFinanzas && !checked) { alert('Finanzas no puede desmarcar.'); location.reload(); return; }
-        if (!confirm('¿Marcar como ' + (checked ? 'pagada' : 'no pagada') + '?')) { location.reload(); return; }
+        if (!(await Avisos.confirmar('¿Marcar la compra como ' + (checked ? 'pagada' : 'no pagada') + '?', { aceptar: 'Sí, marcar' }))) { location.reload(); return; }
         
         fetch('<?= BASE_PATH ?>handlers/toggle_pagado.php', {
             method: 'POST',
@@ -550,9 +535,10 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                             <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">No. Factura</div>
                             <div style="font-weight:600;font-size:15px">${c.no_factura || ''}</div>
                         </div>
-                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid ${c.entregado ? '#059669' : '#d97706'}">
+                        <div style="background:#F4F6F9;padding:12px;border-radius:8px;border-left:3px solid ${c.entregado == 1 ? '#059669' : '#d97706'}">
                             <div style="font-size:11px;font-weight:700;color:#807E82;text-transform:uppercase;">Entregado</div>
-                            <div>${c.entregado ? '✅ Sí' : '❌ No'}</div>
+                            <div>${c.entregado == 1 ? '✅ Sí' : '❌ No'}</div>
+                            ${c.entregado == 1 && c.fecha_entrega ? `<small style="font-size:11px;color:#059669;"><i class="bi bi-calendar-event me-1"></i>${formatearFecha(c.fecha_entrega)}</small>` : ''}
                         </div>
                     </div>
                     <table style="width:100%;font-size:13px;margin-bottom:12px">
@@ -565,16 +551,16 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                         <div class="col-md-6">
                             <label class="form-label">Estado de Pago</label>
                             <label class="switch">
-                                <input type="checkbox" ${pagado ? 'checked' : ''} ${!puedeModificar ? 'disabled' : ''} onchange="togglePagadoCompra(${c.id}, this.checked)">
+                                <input type="checkbox" ${pagado ? 'checked' : ''} ${!puedePagar ? 'disabled' : ''} onchange="togglePagadoCompra(${c.id}, this.checked)">
                                 <span class="slider"></span>
                             </label>
                             <span class="badge-almacenatec ${pagado ? 'pagado' : 'pendiente'}">${pagado ? '✅ Pagado' : '⏳ Pendiente'}</span>
-                            ${pagado && f.fecha_pago ? `<br><small style="font-size:11px;color:#1B396A;"><i class="bi bi-clock me-1"></i>${new Date(f.fecha_pago).toLocaleString('es-MX')}</small>` : ''}
+                            ${pagado && f.fecha_pago ? `<br><small style="font-size:11px;color:#1B396A;"><i class="bi bi-calendar-event me-1"></i>${formatearFecha(f.fecha_pago)}</small>` : ''}
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Fecha de Pago</label>
-                            <input type="date" id="fechaPago" class="form-control" value="${f && f.fecha_pago ? f.fecha_pago : ''}" ${!puedeModificar ? 'disabled' : ''}>
-                            ${puedeModificar ? `<button class="btn-azul-almacenatec" style="margin-top:8px;width:100%;padding:6px;" onclick="guardarFechaPago(${c.id})">Guardar Fecha</button>` : ''}
+                            <input type="date" id="fechaPago" class="form-control" value="${f && f.fecha_pago ? String(f.fecha_pago).substring(0, 10) : ''}" ${!puedePagar ? 'disabled' : ''}>
+                            ${puedePagar ? `<button class="btn-azul-almacenatec" style="margin-top:8px;width:100%;padding:6px;" onclick="guardarFechaPago(${c.id})">Guardar Fecha</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -585,7 +571,7 @@ $puedeModificar = ($esAdmin || $esFinanzas);
     }
 
     function guardarFechaPago(compraId) {
-        if (!puedeModificar) { alert('No tienes permisos.'); return; }
+        if (!puedePagar) { alert('Solo Finanzas puede modificar la fecha de pago.'); return; }
         const fecha = document.getElementById('fechaPago').value;
         if (!fecha) { alert('Selecciona una fecha de pago.'); return; }
         fetch('<?= BASE_PATH ?>handlers/guardar_fecha_pago.php', {
@@ -689,7 +675,8 @@ $puedeModificar = ($esAdmin || $esFinanzas);
                             <span style="display:inline-block;margin-top:4px;">
                                 ${estadoCompra} | ${estadoEntrega} | ${estadoPago}
                             </span>
-                            ${pagado && orden.fecha_pago ? `<br><span style="color:#1B396A;font-weight:600;"><i class="bi bi-clock me-1"></i>Fecha de pago: ${new Date(orden.fecha_pago).toLocaleString('es-MX')}</span>` : ''}
+                            ${pagado && orden.fecha_pago ? `<br><span style="color:#1B396A;font-weight:600;"><i class="bi bi-calendar-event me-1"></i>Fecha de pago: ${formatearFecha(orden.fecha_pago)}</span>` : ''}
+                            ${entregado && orden.fecha_entrega ? `<br><span style="color:#059669;font-weight:600;"><i class="bi bi-calendar-event me-1"></i>Fecha de entrega: ${formatearFecha(orden.fecha_entrega)}</span>` : ''}
                             ${tieneCompra && entregado && pagado ? '<br><span style="color:#059669;font-weight:600;">🎯 PROCESO COMPLETADO</span>' : ''}
                             ${tieneCompra && entregado && !pagado ? '<br><span style="color:#d97706;font-weight:600;">⏳ PENDIENTE DE PAGO</span>' : ''}
                             ${tieneCompra && !entregado ? '<br><span style="color:#dc2626;font-weight:600;">⏳ PENDIENTE DE ENTREGA</span>' : ''}

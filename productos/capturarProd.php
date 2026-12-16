@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/piezas.php';
+asegurarTablaPiezas($pdo);
 $unidades   = getUnidadesMedida($pdo);
 $categorias = getCategoriasInventario($pdo);
 ?>
@@ -31,8 +34,20 @@ $categorias = getCategoriasInventario($pdo);
     }
     .tipo-badge.activo     { background: rgba(27,57,106,.1);  color: var(--c-primary); }
     .tipo-badge.consumible { background: rgba(22,163,74,.1);  color: var(--c-success); }
+    .tipo-badge.herramienta { background: #fef3c7; color: #b45309; }
+    .cat-fila select.cat-tipo { width:auto; font-size:12px; padding:2px 24px 2px 8px; border-radius:20px; border:1px solid var(--c-border); }
     #barcodeSection { background:#f8faff; border-radius:10px; padding:20px; border:1px solid var(--c-border); margin-top:20px; }
     .barcode-card { text-align:center; padding:16px; background:#fff; border-radius:8px; border:1px solid var(--c-border); }
+    .btn-cat-admin { background:none; border:none; padding:0 0 6px; font-size:12.5px; font-weight:600; color:var(--c-primary); cursor:pointer; }
+    .btn-cat-admin:hover { text-decoration:underline; }
+    .cat-lista { border:1px solid var(--c-border); border-radius:8px; max-height:340px; overflow-y:auto; }
+    .cat-fila { display:flex; align-items:center; gap:10px; padding:9px 12px; border-bottom:1px solid var(--c-border); }
+    .cat-fila:last-child { border-bottom:none; }
+    .cat-fila .cat-nombre { flex:1; min-width:0; font-weight:600; font-size:13.5px; }
+    .cat-fila .cat-usos { font-size:11.5px; color:var(--c-text-muted); white-space:nowrap; }
+    .cat-fila button { border:1px solid var(--c-border); background:#fff; border-radius:6px; padding:3px 8px; font-size:13px; }
+    .cat-fila button.borrar { color:#9B2247; }
+    .cat-fila button:disabled { opacity:.4; cursor:not-allowed; }
   </style>
 </head>
 <body>
@@ -48,40 +63,8 @@ $categorias = getCategoriasInventario($pdo);
         </div>
       </div>
     </div>
-<nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+<?php menuLateral(); /* menú único: includes/menu.php */ ?>
+    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
   </aside>
 
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -105,46 +88,53 @@ $categorias = getCategoriasInventario($pdo);
     <main class="content">
 
       <?php
-      $barcodes = [];
-      $barcode  = '';
-      if (isset($_GET['ok'])) {
-          if (!empty($_GET['barcodes'])) {
-              $barcodes = explode(',', urldecode($_GET['barcodes']));
-          } elseif (!empty($_GET['barcode'])) {
-              $barcode = urldecode($_GET['barcode']);
-          }
+      $grupo = null;
+      if (isset($_GET['ok'], $_GET['producto_id'])) {
+          $stmt = $pdo->prepare("SELECT id, codigo_barras, descripcion, stock_actual FROM productos WHERE id = ?");
+          $stmt->execute([(int)$_GET['producto_id']]);
+          $grupo = $stmt->fetch(PDO::FETCH_ASSOC);
       }
+      $agregadas = (int)($_GET['agregadas'] ?? 0);
       ?>
 
-      <?php if (isset($_GET['ok'])): ?>
+      <?php if (!empty($_GET['error'])): ?>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> <?= htmlspecialchars($_GET['error']) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      <?php endif; ?>
+
+      <?php if ($grupo): ?>
       <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i> Producto registrado correctamente.
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <?php if (isset($_GET['existente'])): ?>
+          Se agregaron <strong><?= $agregadas ?></strong> piezas al grupo existente <strong><?= htmlspecialchars($grupo['descripcion']) ?></strong>.
+        <?php else: ?>
+          Producto <strong><?= htmlspecialchars($grupo['descripcion']) ?></strong> registrado con <strong><?= $agregadas ?></strong> piezas.
+        <?php endif; ?>
+        Ahora hay <strong><?= (int)$grupo['stock_actual'] ?></strong> disponibles.
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
       </div>
 
-      <?php if (!empty($barcodes) || $barcode): ?>
       <div id="barcodeSection">
-        <h5 style="font-weight:700;margin-bottom:14px"><i class="bi bi-upc-scan me-2" style="color:var(--c-primary)"></i>Códigos de barras generados</h5>
-        <div class="row g-3" id="barcodeGrid">
-          <?php
-          $allCodes = !empty($barcodes) ? $barcodes : [$barcode];
-          foreach ($allCodes as $cb): if (!$cb) continue; ?>
-          <div class="col-6 col-md-3">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-4">
             <div class="barcode-card">
-              <svg class="barcode-svg" data-code="<?= htmlspecialchars($cb) ?>"></svg>
-              <div style="font-size:12px;margin-top:6px;font-weight:600"><?= htmlspecialchars($cb) ?></div>
+              <svg class="barcode-svg" data-code="<?= htmlspecialchars($grupo['codigo_barras']) ?>"></svg>
+              <div style="font-size:12px;margin-top:6px;font-weight:600"><?= htmlspecialchars($grupo['codigo_barras']) ?></div>
+              <div style="font-size:11px;color:var(--c-text-muted)">Código del grupo</div>
             </div>
           </div>
-          <?php endforeach; ?>
-        </div>
-        <div style="margin-top:14px;display:flex;gap:8px">
-          <button class="btn-primary-brand" onclick="printBarcodes()"><i class="bi bi-printer me-1"></i> Imprimir etiquetas</button>
+          <div class="col-md-8">
+            <h5 style="font-weight:700;margin-bottom:8px"><i class="bi bi-upc-scan me-2" style="color:var(--c-primary)"></i>Códigos de las piezas</h5>
+            <p style="font-size:13px;color:var(--c-text-md);margin-bottom:12px">Cada pieza tiene su propio código de barras. Ábrelos para verlos o imprimir las etiquetas.</p>
+            <a href="piezas.php?id=<?= (int)$grupo['id'] ?>" target="_blank" class="btn-primary-brand"><i class="bi bi-box-arrow-up-right me-1"></i> Ver códigos de las piezas</a>
+          </div>
         </div>
       </div>
       <?php endif; ?>
-      <?php endif; ?>
 
-      <div class="page-header" style="margin-top:<?= isset($_GET['ok']) ? '16px' : '0' ?>">
+      <div class="page-header" style="margin-top:<?= $grupo ? '16px' : '0' ?>">
         <h2><i class="bi bi-plus-circle me-2" style="color:var(--c-primary)"></i>Nuevo Producto</h2>
         <a href="../productos/main_productos.php" class="btn-outline-brand"><i class="bi bi-arrow-left me-1"></i> Volver</a>
       </div>
@@ -159,7 +149,14 @@ $categorias = getCategoriasInventario($pdo);
             <div class="form-section-title"><i class="bi bi-tag me-1"></i>Clasificación</div>
             <div class="row g-3 mb-3">
               <div class="col-md-6">
-                <label class="form-label">Categoría <span class="text-danger">*</span></label>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <label class="form-label" for="categoria_id">Categoría <span class="text-danger">*</span></label>
+                  <?php if (esAdmin()): ?>
+                  <button type="button" class="btn-cat-admin" data-bs-toggle="modal" data-bs-target="#modalCategorias">
+                    <i class="bi bi-pencil-square"></i> Administrar categorías
+                  </button>
+                  <?php endif; ?>
+                </div>
                 <select name="categoria_id" id="categoria_id" class="form-select" required onchange="updateTipoBadge(this)">
                   <option value="">— Seleccionar categoría —</option>
                   <?php foreach ($categorias as $cat): ?>
@@ -201,8 +198,8 @@ $categorias = getCategoriasInventario($pdo);
             <div class="row g-3 mb-3">
               <div class="col-md-4">
                 <label class="form-label">Cantidad inicial</label>
-                <input type="number" name="cantidad" class="form-control" min="1" value="1">
-                <small class="text-muted">Activos: se crean N registros individuales. Consumibles: se suma al stock.</small>
+                <input type="number" name="cantidad" class="form-control" min="1" max="1000" step="1" value="1">
+                <small class="text-muted">Se crea un solo grupo con esta cantidad de piezas. Si el producto ya existe, las piezas se suman a su grupo.</small>
               </div>
               <div class="col-md-4">
                 <label class="form-label">Stock mínimo</label>
@@ -228,6 +225,40 @@ $categorias = getCategoriasInventario($pdo);
   </div>
 </div>
 
+<?php if (esAdmin()): ?>
+<div class="modal fade" id="modalCategorias" tabindex="-1" aria-labelledby="tituloCategorias" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloCategorias"><i class="bi bi-tags me-2" style="color:var(--c-primary)"></i>Categorías de productos</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div id="catMensaje" class="alert d-none py-2" style="font-size:13px"></div>
+
+        <form id="formNuevaCategoria" class="mb-3" autocomplete="off">
+          <label class="form-label" style="font-weight:600;font-size:13px">Agregar categoría</label>
+          <div class="d-flex gap-2 flex-wrap">
+            <input type="text" id="catNombre" class="form-control" placeholder="Nombre, p. ej. Papelería" maxlength="150" required style="flex:1;min-width:180px">
+            <select id="catTipo" class="form-select" style="width:auto" required>
+              <option value="consumible">Consumible</option>
+              <option value="activo">Activo fijo</option>
+              <option value="herramienta">Herramienta (se presta)</option>
+            </select>
+            <button type="submit" class="btn-primary-brand"><i class="bi bi-plus-lg"></i> Agregar</button>
+          </div>
+          <small class="text-muted">Consumible: se gasta con los vales de material (papelería, tornillos…). Activo fijo: bienes que se resguardan (equipo, mobiliario…). Herramienta: se presta con vale de herramienta y regresa al inventario.</small>
+        </form>
+
+        <label class="form-label" style="font-weight:600;font-size:13px">Categorías existentes</label>
+        <div class="cat-lista" id="catLista"><div class="cat-fila text-muted">Cargando…</div></div>
+        <small class="text-muted d-block mt-2">Solo se puede quitar una categoría si ningún producto la usa.</small>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
 <script src="../js/bootstrap.bundle.min.js"></script>
 <script>
   function toggleSidebar(){const s=document.getElementById('sidebar'),o=document.getElementById('sidebarOverlay'),w=document.getElementById('mainWrapper');if(window.innerWidth<=1100){const open=s.classList.toggle('open');o.classList.toggle('visible',open);}else{s.classList.toggle('collapsed');w.classList.toggle('sidebar-hidden');}}
@@ -238,9 +269,116 @@ $categorias = getCategoriasInventario($pdo);
     const tipo = opt ? opt.dataset.tipo : '';
     const badge = document.getElementById('tipoBadge');
     if (!tipo) { badge.innerHTML = ''; return; }
-    const label = tipo === 'activo' ? 'Activo Fijo' : 'Consumible';
+    const label = { activo: 'Activo Fijo', herramienta: 'Herramienta · se presta y regresa al inventario', consumible: 'Consumible' }[tipo] || tipo;
     badge.innerHTML = `<span class="tipo-badge ${tipo}">${label}</span>`;
   }
+<?php if (esAdmin()): ?>
+
+  // ── Administración de categorías (solo admin) ──
+  const URL_CATEGORIAS = '<?= BASE_PATH ?>handlers/categorias.php';
+
+  async function categoriasPedir(datos) {
+    try {
+      const res = await fetch(URL_CATEGORIAS, { method: 'POST', body: new URLSearchParams(datos) });
+      return await res.json();
+    } catch (e) {
+      return { ok: false, error: 'No se pudo conectar con el servidor.' };
+    }
+  }
+
+  function categoriasMensaje(texto, ok) {
+    const m = document.getElementById('catMensaje');
+    m.className = 'alert py-2 ' + (ok ? 'alert-success' : 'alert-danger');
+    m.textContent = texto;
+  }
+
+  // Actualiza la lista del formulario sin perder la categoría elegida.
+  function categoriasActualizarSelect(categorias, elegir) {
+    const sel = document.getElementById('categoria_id');
+    const actual = elegir ? String(elegir) : sel.value;
+    sel.innerHTML = '<option value="">— Seleccionar categoría —</option>';
+    categorias.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c.id;
+      o.dataset.tipo = c.tipo;
+      o.textContent = c.nombre;
+      sel.appendChild(o);
+    });
+    sel.value = categorias.some(c => String(c.id) === actual) ? actual : '';
+    updateTipoBadge(sel);
+  }
+
+  function categoriasPintar(categorias) {
+    const lista = document.getElementById('catLista');
+    lista.innerHTML = '';
+    if (!categorias.length) {
+      lista.innerHTML = '<div class="cat-fila text-muted">No hay categorías. Agrega la primera arriba.</div>';
+      return;
+    }
+    categorias.forEach(c => {
+      const fila = document.createElement('div');
+      fila.className = 'cat-fila';
+      const usos = Number(c.productos);
+      fila.innerHTML = `
+        <span class="cat-nombre"></span>
+        <select class="cat-tipo tipo-badge ${c.tipo}" style="margin:0" title="Tipo de la categoría">
+          <option value="consumible" ${c.tipo === 'consumible' ? 'selected' : ''}>Consumible</option>
+          <option value="activo" ${c.tipo === 'activo' ? 'selected' : ''}>Activo fijo</option>
+          <option value="herramienta" ${c.tipo === 'herramienta' ? 'selected' : ''}>Herramienta</option>
+        </select>
+        <span class="cat-usos">${usos} producto${usos === 1 ? '' : 's'}</span>
+        <button type="button" class="renombrar" title="Cambiar nombre"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="borrar" title="${usos ? 'No se puede quitar: la usan ' + usos + ' producto(s)' : 'Quitar categoría'}" ${usos ? 'disabled' : ''}><i class="bi bi-trash"></i></button>`;
+      fila.querySelector('.cat-nombre').textContent = c.nombre;
+
+      fila.querySelector('.cat-tipo').addEventListener('change', async e => {
+        const nuevo = e.target.value;
+        const aviso = nuevo === 'herramienta'
+          ? `Los productos de "${c.nombre}" pasarán a ser herramientas: solo se podrán prestar con Vale de Herramienta y regresarán al inventario. ¿Continuar?`
+          : `Los productos de "${c.nombre}" dejarán de ser herramientas${c.tipo === 'herramienta' ? ' y ya no aparecerán en el Vale de Herramienta' : ''}. ¿Continuar?`;
+        if (usos && !(await Avisos.confirmar(aviso, { titulo: 'Cambiar tipo de categoría', aceptar: 'Sí, cambiar' }))) { e.target.value = c.tipo; return; }
+        const r = await categoriasPedir({ accion: 'cambiar_tipo', id: c.id, tipo: nuevo });
+        categoriasMensaje(r.ok ? r.mensaje : r.error, r.ok);
+        if (r.ok) { categoriasPintar(r.categorias); categoriasActualizarSelect(r.categorias); }
+        else e.target.value = c.tipo;
+      });
+      fila.querySelector('.renombrar').addEventListener('click', async () => {
+        const nuevo = await Avisos.pedir('Nuevo nombre para la categoría:', c.nombre, { titulo: 'Renombrar categoría', aceptar: 'Guardar' });
+        if (nuevo === null || nuevo.trim() === '' || nuevo.trim() === c.nombre) return;
+        const r = await categoriasPedir({ accion: 'renombrar', id: c.id, nombre: nuevo });
+        categoriasMensaje(r.ok ? r.mensaje : r.error, r.ok);
+        if (r.ok) { categoriasPintar(r.categorias); categoriasActualizarSelect(r.categorias); }
+      });
+
+      fila.querySelector('.borrar').addEventListener('click', async () => {
+        if (!(await Avisos.confirmar(`¿Quitar la categoría "${c.nombre}"? Esta acción no se puede deshacer.`, { peligro: true, aceptar: 'Sí, quitar' }))) return;
+        const r = await categoriasPedir({ accion: 'eliminar', id: c.id });
+        categoriasMensaje(r.ok ? r.mensaje : r.error, r.ok);
+        if (r.ok) { categoriasPintar(r.categorias); categoriasActualizarSelect(r.categorias); }
+      });
+      lista.appendChild(fila);
+    });
+  }
+
+  document.getElementById('modalCategorias').addEventListener('show.bs.modal', async () => {
+    document.getElementById('catMensaje').className = 'alert d-none py-2';
+    const r = await categoriasPedir({ accion: 'listar' });
+    if (r.ok) categoriasPintar(r.categorias);
+    else categoriasMensaje(r.error, false);
+  });
+
+  document.getElementById('formNuevaCategoria').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nombre = document.getElementById('catNombre');
+    const r = await categoriasPedir({ accion: 'agregar', nombre: nombre.value, tipo: document.getElementById('catTipo').value });
+    categoriasMensaje(r.ok ? r.mensaje + ' Ya está seleccionada en el formulario.' : r.error, r.ok);
+    if (r.ok) {
+      nombre.value = '';
+      categoriasPintar(r.categorias);
+      categoriasActualizarSelect(r.categorias, r.id);
+    }
+  });
+<?php endif; ?>
 
   // Render barcodes after load
   document.addEventListener('DOMContentLoaded', function() {
@@ -253,22 +391,6 @@ $categorias = getCategoriasInventario($pdo);
     }
   });
 
-  function printBarcodes() {
-    const section = document.getElementById('barcodeSection');
-    if (!section) return;
-    const w = window.open('', '_blank');
-    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Etiquetas</title>
-      <style>body{font-family:Arial,sans-serif;margin:10px}.grid{display:flex;flex-wrap:wrap;gap:10px}.card{border:1px solid #ccc;padding:10px;text-align:center;width:160px;border-radius:6px}svg{max-width:100%}p{margin:4px 0;font-size:11px;font-weight:600}@media print{button{display:none}}</style>
-      </head><body><div class="grid">`);
-    document.querySelectorAll('.barcode-svg[data-code]').forEach(function(el) {
-      const code = el.dataset.code;
-      w.document.write(`<div class="card"><svg id="bc_${code.replace(/[^a-z0-9]/gi,'_')}"></svg><p>${code}</p></div>`);
-    });
-    w.document.write(`</div><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\/script>
-      <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('svg[id^="bc_"]').forEach(function(el){var id=el.id;var code=id.replace('bc_','').replace(/_/g,'');try{JsBarcode(el,el.closest('.card').querySelector('p').textContent,{format:'CODE128',width:2,height:50,displayValue:false});}catch(e){}});setTimeout(function(){window.print();},600);});<\/script>
-      </body></html>`);
-    w.document.close();
-  }
 </script>
 </body>
 </html>

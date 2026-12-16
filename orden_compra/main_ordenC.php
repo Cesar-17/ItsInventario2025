@@ -1,4 +1,10 @@
-<?php require_once __DIR__ . '/../includes/auth.php'; ?>
+<?php
+// Historial de compras: ya no se usa (las órdenes están en Almacén General › Órdenes de compra y el
+// seguimiento en Compras › Control de compras). Quien lo abra va a la pantalla que le corresponde.
+require_once __DIR__ . '/../includes/auth.php';
+header('Location: ' . BASE_PATH . (accesoRutaPermitida($rol, 'orden_compra/compras.php') ? 'orden_compra/compras.php' : 'orden_compra/ordenes_compra.php'));
+exit;
+?><?php require_once __DIR__ . '/../includes/auth.php'; ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -28,40 +34,8 @@
         </div>
       </div>
     </div>
-<nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+<?php menuLateral(); /* menú único: includes/menu.php */ ?>
+    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
   </aside>
 
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -93,9 +67,6 @@
 
       <div class="page-header">
         <h2><i class="bi bi-cart3 me-2" style="color:var(--c-primary)"></i>Historial de Compras</h2>
-        <button class="btn-primary-brand" onclick="location.href='../orden_compra/capturarCompra.php'">
-          <i class="bi bi-plus-lg"></i> Nueva Orden
-        </button>
       </div>
 
       <div class="card-panel">
@@ -170,7 +141,7 @@
     errDiv.textContent='';errDiv.style.display='none';
     for(const o of rows){
       const tr=document.createElement('tr');const numero=o.numero||o.folio||'';const estado=o.estado||o.estatus||'';
-      const canMark=!(estado&&estado.toLowerCase().includes('recib'));const isRecv=!canMark;
+      const canMark=!(estado&&/recib|entreg/.test(estado.toLowerCase()));const isRecv=!canMark;
       tr.innerHTML=`<td><span style="font-weight:700;color:var(--c-primary)">${o.id}</span></td>
         <td><span style="font-family:var(--font-brand);font-weight:700">${numero}</span></td>
         <td><small style="color:var(--c-text-md)">${o.fecha}</small></td>
@@ -188,7 +159,7 @@
   function viewOrden(id){
     const o=(window._ordenes||[]).find(x=>x.id==id);if(!o)return alert('Orden no encontrada');
     const body=document.getElementById('modalOrdenBody');const numero2=o.numero||o.folio||'';const estado2=o.estado||o.estatus||'';
-    const isRecv=estado2&&String(estado2).toLowerCase().includes('recib');
+    const isRecv=estado2&&/recib|entreg/.test(String(estado2).toLowerCase());
     let html=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
       <div style="background:#f8faff;padding:12px 14px;border-radius:8px;border-left:3px solid var(--c-primary)">
         <div style="font-size:11px;font-weight:700;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">No. Orden</div>
@@ -246,7 +217,7 @@
   }
 
   async function markReceived(id,btn){
-    if(!confirm('¿Marcar la orden como recibida?'))return;
+    if(!(await Avisos.confirmar('¿Marcar la orden como recibida?',{aceptar:'Sí, recibida'})))return;
     try{
       if(btn)btn.disabled=true;
       const res=await fetch('<?= BASE_PATH ?>handlers/toggle_orden_estado.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,estatus:'recibida'})});

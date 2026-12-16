@@ -8,6 +8,11 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
+if (!in_array($_SESSION['usuario_rol'] ?? '', ['admin', 'compras'])) {
+    echo json_encode(['ok' => false, 'error' => 'No tienes permisos para modificar compras']);
+    exit;
+}
+
 require_once __DIR__ . '/../includes/db.php';
 
 $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;

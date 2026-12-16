@@ -11,10 +11,20 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
+if (!in_array($_SESSION['usuario_rol'] ?? '', ['admin', 'finanzas'])) {
+    echo json_encode(['ok' => false, 'error' => 'Solo Finanzas puede modificar el pago']);
+    exit;
+}
+
 require_once __DIR__ . '/../includes/db.php';
 
 $compra_id = isset($_POST['compra_id']) ? (int)$_POST['compra_id'] : 0;
 $pagado = isset($_POST['pagado']) ? (int)$_POST['pagado'] : 0;
+
+if ($pagado === 0 && ($_SESSION['usuario_rol'] ?? '') === 'finanzas') {
+    echo json_encode(['ok' => false, 'error' => 'Finanzas no puede desmarcar un pago']);
+    exit;
+}
 
 if (!$compra_id) {
     echo json_encode(['ok' => false, 'error' => 'ID de compra inválido']);
@@ -29,13 +39,14 @@ try {
     $stmt->execute([$compra_id]);
     $finanza = $stmt->fetch(PDO::FETCH_ASSOC);
     
+    $fecha_pago = ($pagado == 1) ? date('Y-m-d') : null;
+
     if ($finanza) {
         // Si ya existe, actualizar
-        $stmt = $pdo->prepare("UPDATE finanzas SET pagado = ? WHERE compra_id = ?");
-        $stmt->execute([$pagado, $compra_id]);
+        $stmt = $pdo->prepare("UPDATE finanzas SET pagado = ?, fecha_pago = ? WHERE compra_id = ?");
+        $stmt->execute([$pagado, $fecha_pago, $compra_id]);
     } else {
         // Si no existe, insertar con fecha_pago
-        $fecha_pago = ($pagado == 1) ? date('Y-m-d H:i:s') : null;
         $stmt = $pdo->prepare("INSERT INTO finanzas (compra_id, pagado, fecha_pago) VALUES (?, ?, ?)");
         $stmt->execute([$compra_id, $pagado, $fecha_pago]);
     }

@@ -142,24 +142,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 </div>
             </div>
         </div>
-       <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <a href="index.php" class="sidebar-link active"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="requisiciones_af.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-      
-
-            
-                    <?php if ($rol !== 'almacen_general' && $rol !== 'activo_fijo'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <?php endif; ?>
-            <?php if ($rol === 'admin'): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+       <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -182,19 +166,13 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <h2><i class="bi bi-safe-fill me-2" style="color:#1B396A"></i>Gestión de Activos Fijos</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <button onclick="location.href='capturar.php?tipo=entrada'" class="btn-almacenatec">
-                        <i class="bi bi-arrow-down-circle" style="color:#E6D194;"></i> Entrada
+                        <i class="bi bi-arrow-down-circle" style="color:#E6D194;"></i> Registrar entrada
                     </button>
                     <button onclick="location.href='capturar.php?tipo=salida'" class="btn-almacenatec">
-                        <i class="bi bi-arrow-up-circle" style="color:#E6D194;"></i> Salida
+                        <i class="bi bi-arrow-up-circle" style="color:#E6D194;"></i> Registrar salida
                     </button>
-                    <a href="equipos.php" class="btn-almacenatec">
-                        <i class="bi bi-laptop" style="color:#E6D194;"></i> Equipos
-                    </a>
                     <a href="transferir.php" class="btn-almacenatec">
-                        <i class="bi bi-arrow-left-right" style="color:#E6D194;"></i> Transferir
-                    </a>
-                    <a href="historial_transferencias.php" class="btn-almacenatec">
-                        <i class="bi bi-clock-history" style="color:#E6D194;"></i> Historial Transferencias
+                        <i class="bi bi-arrow-left-right" style="color:#E6D194;"></i> Transferir activo
                     </a>
                    
                     <button onclick="exportarExcel()" style="background:#16a34a;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;" onmouseover="this.style.background='#15803d'" onmouseout="this.style.background='#16a34a'">
@@ -208,7 +186,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                     <i class="bi bi-clock-history me-1"></i> Movimientos
                 </button>
                 <button class="tab-btn" data-tab="inventario" onclick="cambiarTab('inventario', this)">
-                    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Inventario
+                    <i class="bi bi-tags me-1"></i> Generar etiquetas
                 </button>
             </div>
 
@@ -252,6 +230,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                                     <th><i class="bi bi-file-text"></i> Descripción</th>
                                     <th><i class="bi bi-diagram-2"></i> Departamento</th>
                                     <th><i class="bi bi-check-circle"></i> Disponible</th>
+                                    <?php if (esAdmin()): ?><th><i class="bi bi-trash"></i> Eliminar</th><?php endif; ?>
                                 </tr>
                             </thead>
                             <tbody id="movimientosTableBody">
@@ -267,9 +246,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             <!-- ============================================================ -->
             <div id="tab-inventario" class="tab-content">
                 <div class="tabla-titulo">
-                    <i class="bi bi-grid-3x3-gap-fill"></i>
-                    Inventario de Activos Fijos
-                    <small>Lista de activos disponibles y no disponibles</small>
+                    <i class="bi bi-tags"></i>
+                    Generar etiquetas
+                    <small>Busca el activo y usa el botón de la columna Etiqueta para generarlas o verlas</small>
                 </div>
 
                 <div class="card-panel">
@@ -307,6 +286,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                                     <th><i class="bi bi-check-circle"></i> Disponible</th>
                                     <th><i class="bi bi-tags"></i> Tipo Compra</th>
                                     <th><i class="bi bi-tag"></i> Etiqueta</th>
+                                    <?php if (esAdmin()): ?><th><i class="bi bi-trash"></i> Eliminar</th><?php endif; ?>
                                 </tr>
                             </thead>
                             <tbody id="inventarioTableBody">
@@ -374,6 +354,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -452,9 +433,15 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${a.descripcion_bien || ''}">${a.descripcion_bien || ''}</td>
                 <td>${a.departamento_recibe || ''}</td>
                 <td><i class="bi ${dispIcon} ${dispClass}"></i></td>
+                ${window.botonEliminar ? `<td>${botonEliminar('activo', a.id, a.descripcion_bien, 'recargarActivos')}</td>` : ''}
             `;
             tbody.appendChild(tr);
         }
+    }
+
+    function recargarActivos() {
+        fetchMovimientos().then(() => filtrarMovimientos(filtroMovimientos, document.querySelector('#tab-movimientos .btn-filtro.active')));
+        fetchInventario().then(() => filtrarInventario(filtroInventario, document.querySelector('#tab-inventario .btn-filtro.active')));
     }
 
     function filtrarMovimientos(tipo, btn) {
@@ -530,6 +517,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <td><i class="bi ${dispIcon} ${dispClass}"></i></td>
                 <td>${a.tipo_compra ? a.tipo_compra.replace('_', ' ').toUpperCase() : 'REGULAR'}</td>
                 <td>${etiquetaHtml}</td>
+                ${window.botonEliminar ? `<td>${botonEliminar('activo', a.id, a.descripcion_bien, 'recargarActivos')}</td>` : ''}
             `;
             tbody.appendChild(tr);
         }

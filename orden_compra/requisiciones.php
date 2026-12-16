@@ -6,7 +6,8 @@ $rolesRestringidos = ['almacenista', 'mantenimiento'];
 $soloProductos = in_array($rol, $rolesRestringidos);
 $esAdmin = ($rol === 'admin');
 $esFinanzas = ($rol === 'finanzas');
-$puedeCrearRequisicion = ($esAdmin || $esFinanzas);
+$esCompras = ($rol === 'compras');
+$puedeCrearRequisicion = ($esAdmin || $esCompras);
 $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo_fijo');
 ?>
 <!DOCTYPE html>
@@ -85,36 +86,6 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             outline: none;
             border-color: #1B396A;
             box-shadow: 0 0 0 3px rgba(27,57,106,.1);
-        }
-
-        .filtros-almacenatec {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-            padding: 12px 20px;
-            background: #F4F6F9;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        .filtros-almacenatec .btn-filtro {
-            padding: 5px 16px;
-            border-radius: 20px;
-            border: 1.5px solid #E2E8F0;
-            background: #FFFFFF;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: #475569;
-        }
-        .filtros-almacenatec .btn-filtro:hover {
-            border-color: #1B396A;
-            color: #1B396A;
-        }
-        .filtros-almacenatec .btn-filtro.active {
-            background: #1B396A;
-            color: #FFFFFF;
-            border-color: #1B396A;
         }
 
         .table-responsive-almacenatec { overflow-x: auto; }
@@ -232,47 +203,8 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            
-            <?php if (esJefeDepartamento()): ?>
-            <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-            
-            <?php elseif ($rol === 'finanzas'): ?>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link active"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            
-            <?php elseif ($rol === 'activo_fijo'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../activo_fijo/requisiciones_af.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Requisiciones AF</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas AF</a>
-            
-            <?php elseif ($rol === 'almacen_general'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            
-          
-            
-            <?php elseif ($rol === 'almacenista' || $rol === 'mantenimiento'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            
-            <?php else: ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <?php if ($esAdmin): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -297,23 +229,6 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
                     <?php if ($puedeCrearRequisicion): ?>
                     <button class="btn-azul-almacenatec" onclick="location.href='capturar_requisicion.php'"><i class="bi bi-plus-lg"></i> Nueva Requisición</button>
                     <?php endif; ?>
-                    
-                   
-                  
-
-                <?php if ($rol !== 'finanzas'): ?>
-                <button class="btn-azul-almacenatec" onclick="location.href='ordenes_compra.php'"><i class="bi bi-cart-check"></i> Órdenes de Compra
-                </button>
-                <?php endif; ?> 
-                  
-                
-                <?php if ($rol !== 'finanzas'): ?>
-                <button class="btn-azul-almacenatec" onclick="location.href='facturas_lista.php'"><i class="bi bi-file-earmark-text"></i> Facturas</button>
-                </button>
-                <?php endif; ?> 
-
-
-
                 </div>
             </div>
 
@@ -328,19 +243,8 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
                     <h3><i class="bi bi-table"></i>Lista de Requisiciones</h3>
                     <div class="search-almacenatec">
                         <i class="bi bi-search"></i>
-                        <input type="text" id="searchItem" placeholder="Buscar por folio, área, solicitante…">
+                        <input type="text" id="searchItem" placeholder="Buscar por folio, nombre, área, tipo, costo…">
                     </div>
-                </div>
-
-                <div class="filtros-almacenatec">
-                    <span style="font-size:12px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.5px;">
-                        <i class="bi bi-funnel"></i> Filtrar:
-                    </span>
-                    <button class="btn-filtro active" data-filtro="todos" onclick="filtrar('todos', this)">Todos</button>
-                    <button class="btn-filtro" data-filtro="pendiente" onclick="filtrar('pendiente', this)">Pendiente</button>
-                    <button class="btn-filtro" data-filtro="aprobada" onclick="filtrar('aprobada', this)">Aprobada</button>
-                    <button class="btn-filtro" data-filtro="rechazada" onclick="filtrar('rechazada', this)">Rechazada</button>
-                    <button class="btn-filtro" data-filtro="orden_generada" onclick="filtrar('orden_generada', this)">Orden Generada</button>
                 </div>
 
                 <div class="table-responsive-almacenatec">
@@ -384,6 +288,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -392,26 +297,25 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
     }
     function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('visible'); }
 
-    function filtrar(tipo, btn) {
-        document.querySelectorAll('.filtros-almacenatec .btn-filtro').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        aplicarFiltros(tipo);
-    }
-
-    function aplicarFiltros(tipo) {
-        const rows = document.querySelectorAll('#requisicionesTableBody tr');
-        rows.forEach(row => {
-            if (row.cells.length < 7) return;
-            const estatus = row.cells[7].textContent.trim().toLowerCase();
-            const estatusMap = {
-                'pendiente': 'pendiente',
-                'aprobada': 'aprobada',
-                'rechazada': 'rechazada',
-                'orden generada': 'orden_generada'
-            };
-            const estatusNormalizado = estatusMap[estatus] || '';
-            row.style.display = (tipo === 'todos' || estatusNormalizado === tipo) ? '' : 'none';
+    // Buscador: filtra por cualquier dato visible de la fila (folio, nombre, área, tipo, costo, estatus…)
+    function buscarRequisiciones() {
+        const q = document.getElementById('searchItem').value.toLowerCase().trim();
+        const tbody = document.getElementById('requisicionesTableBody');
+        tbody.querySelector('.sin-coincidencias')?.remove();
+        let visibles = 0, filas = 0;
+        tbody.querySelectorAll('tr').forEach(row => {
+            if (row.cells.length < 8) return; // filas de aviso ("Cargando…", "No hay…")
+            filas++;
+            const ok = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = ok ? '' : 'none';
+            if (ok) visibles++;
         });
+        if (filas && !visibles) {
+            const tr = document.createElement('tr');
+            tr.className = 'sin-coincidencias';
+            tr.innerHTML = '<td colspan="8" class="text-center text-muted">Ninguna requisición coincide con la búsqueda.</td>';
+            tbody.appendChild(tr);
+        }
     }
 
     async function fetchRequisiciones() {
@@ -420,6 +324,7 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             const data = await res.json();
             if (!data.ok) throw new Error(data.error);
             renderRequisiciones(data.requisiciones || []);
+            buscarRequisiciones();
         } catch(err) { console.error(err); }
     }
 
@@ -450,7 +355,8 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
                 <td><span class="badge-almacenatec ${r.estatus || 'pendiente'}">${estatusLabels[r.estatus] || r.estatus}</span></td>
                 <td>
                     <button class="btn-almacenatec ver" onclick="verDetalle(${r.id})"><i class="bi bi-eye"></i></button>
-                    ${r.estatus === 'pendiente' && <?= json_encode($puedeGenerarOrden) ?> ? `<button class="btn-almacenatec success" onclick="generarOrden(${r.id})"><i class="bi bi-cart-check"></i></button>` : ''}
+                    ${['pendiente', 'aprobada'].includes(r.estatus || 'pendiente') && <?= json_encode($puedeGenerarOrden) ?> ? `<button class="btn-almacenatec success" onclick="generarOrden(${r.id})" title="Generar orden de compra"><i class="bi bi-cart-check"></i></button>` : ''}
+                    ${window.botonEliminar ? botonEliminar('requisicion', r.id, r.folio, 'fetchRequisiciones') : ''}
                 </td>
             `;
             tbody.appendChild(tr);
@@ -509,20 +415,15 @@ $puedeGenerarOrden = ($esAdmin || $rol === 'almacen_general' || $rol === 'activo
             .catch(err => alert('Error al cargar detalles: ' + err));
     }
 
-    function generarOrden(id) {
-        if (confirm('¿Generar Orden de Compra para esta requisición?')) {
+    async function generarOrden(id) {
+        if (await Avisos.confirmar('¿Generar la orden de compra para esta requisición?', { aceptar: 'Generar orden' })) {
             window.location.href = 'capturar_orden.php?requisicion_id=' + id;
         }
     }
 
     document.addEventListener('DOMContentLoaded', function() {
         fetchRequisiciones();
-        document.getElementById('searchItem').addEventListener('input', function() {
-            const q = this.value.toLowerCase();
-            document.querySelectorAll('#requisicionesTableBody tr').forEach(row => {
-                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-            });
-        });
+        document.getElementById('searchItem').addEventListener('input', buscarRequisiciones);
     });
 </script>
 </body>

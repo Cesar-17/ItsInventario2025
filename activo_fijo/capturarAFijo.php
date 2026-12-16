@@ -3,6 +3,10 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 
+// Pantalla desactivada (botón "Nueva Salida" retirado): se regresa al historial de salidas.
+header('Location: ' . BASE_PATH . 'activo_fijo/main_activF.php');
+exit;
+
 $rol = $_SESSION['usuario_rol'] ?? 'usuario';
 if ($rol !== 'admin') {
     header('Location: ' . BASE_PATH . 'home/index.php?error=acceso_denegado');
@@ -253,40 +257,8 @@ $productos     = getProductos($pdo);
         </div>
       </div>
     </div>
-    <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+    <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
   </aside>
 
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -308,12 +280,6 @@ $productos     = getProductos($pdo);
     </header>
 
     <main class="content">
-      <?php if (isset($_GET['ok'])): ?>
-      <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i> Salida registrada correctamente.
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-      <?php endif; ?>
 
       <div class="page-header">
         <h2><i class="bi bi-plus-circle me-2" style="color:#1B396A"></i>Registrar Salida de Activo Fijo</h2>
@@ -327,7 +293,7 @@ $productos     = getProductos($pdo);
         <small>Registro de salida de activos del inventario</small>
       </div>
 
-      <form method="POST" action="<?= BASE_PATH ?>handlers/save_activo.php" id="formSalida">
+      <form method="POST" action="<?= BASE_PATH ?>handlers/save_salida.php" id="formSalida">
         <div class="card-panel">
           <div class="card-header-almacenatec">
             <h3><i class="bi bi-file-earmark-text"></i>Datos generales</h3>
@@ -347,7 +313,7 @@ $productos     = getProductos($pdo);
               </div>
               <div class="col-md-4">
                 <label class="form-label">Factura / Referencia</label>
-                <input type="text" name="factura" class="form-control" placeholder="Ej. FAC-2025-001">
+                <input type="text" name="factura" class="form-control" placeholder="Ej. FAC-0001">
               </div>
             </div>
 
@@ -515,6 +481,26 @@ $productos     = getProductos($pdo);
 
   // Detalles
   const detalles = [];
+
+  // Al regresar con un error (js/avisos.js) se vuelven a poner los artículos que ya se habían agregado
+  window.restaurarFilas = function (datos) {
+    const ids = datos.detalle_producto_id || [];
+    const texto = (sel, v) => { const o = Array.from(document.getElementById(sel).options).find(o => o.value === String(v)); return o ? o.text : ''; };
+    ids.forEach((id, i) => {
+      const cant = parseFloat((datos.detalle_cantidad || [])[i]) || 0;
+      const precio = parseFloat((datos.detalle_precio_unitario || [])[i]) || 0;
+      const unidad = (datos.detalle_unidad_medida_id || [])[i] || '';
+      detalles.push({
+        producto_id: id, producto_label: texto('sel_producto', id),
+        descripcion: (datos.detalle_descripcion || [])[i] || '',
+        cantidad: cant, unidad_medida_id: unidad, unidad_label: texto('sel_unidad', unidad),
+        precio_unitario: precio, importe: cant * precio
+      });
+    });
+    renderDetalles();
+    delete datos.detalle_producto_id;   // ya están: que no se llenen otra vez campo por campo
+    ['detalle_descripcion', 'detalle_cantidad', 'detalle_unidad_medida_id', 'detalle_precio_unitario', 'detalle_importe'].forEach(k => delete datos[k]);
+  };
 
   function addDetalle() {
     const selProd = document.getElementById('sel_producto');

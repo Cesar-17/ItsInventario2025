@@ -276,39 +276,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 </div>
             </div>
         </div>
-       <nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+       <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -330,13 +299,6 @@ $soloProductos = in_array($rol, $rolesRestringidos);
             <div class="page-header">
                 <h2><i class="bi bi-cart-check me-2" style="color:#9B2247"></i>Órdenes de Compra</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <a href="requisiciones.php" class="btn-nav-almacenatec requisiciones">
-                        <i class="bi bi-file-earmark-text"></i> Requisiciones
-                    </a>
-                    <a href="facturas_lista.php" class="btn-nav-almacenatec facturas">
-                        <i class="bi bi-file-earmark-text"></i> Facturas
-                    </a>
-                   
                 </div>
             </div>
 
@@ -429,6 +391,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 </div>
 
 <script src="../js/bootstrap.bundle.min.js"></script>
+<?php if (esAdmin()): ?><script src="../js/eliminar_registro.js"></script><?php endif; ?>
 <script>
     function toggleSidebar() {
         const s = document.getElementById('sidebar'), o = document.getElementById('sidebarOverlay'), w = document.getElementById('mainWrapper');
@@ -436,6 +399,16 @@ $soloProductos = in_array($rol, $rolesRestringidos);
         else { s.classList.toggle('collapsed'); w.classList.toggle('sidebar-hidden'); }
     }
     function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('visible'); }
+
+
+    // Mensajes que llegan en la dirección (?ok / ?error) al volver de guardar
+    (function () {
+        const p = new URLSearchParams(location.search);
+        if (p.get('error')) Avisos.error(p.get('error'));
+        else if (p.get('ok') === 'editada') Avisos.exito('Los cambios de la orden se guardaron.');
+        else if (p.has('ok')) Avisos.exito('Orden de compra guardada. Ahora puedes crear su factura con el botón de factura.');
+        if (p.has('ok') || p.has('error')) history.replaceState(null, '', location.pathname);
+    })();
 
     async function fetchOrdenes() {
         try {
@@ -474,9 +447,10 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 <td>
                     <div class="acciones-botones">
                         <button class="btn-almacenatec ver" onclick="verDetalle(${o.id})"><i class="bi bi-eye"></i></button>
-                        <button class="btn-almacenatec editar" onclick="editarOrden(${o.id})"><i class="bi bi-pencil"></i></button>
-                        <button class="btn-almacenatec factura" onclick="generarFactura(${o.id})"><i class="bi bi-file-earmark-text"></i></button>
-                        <button class="btn-almacenatec editar-factura" onclick="editarFactura(${o.id})"><i class="bi bi-pencil-square"></i></button>
+                        <button class="btn-almacenatec editar" onclick="editarOrden(${o.id})" title="Editar orden"><i class="bi bi-pencil"></i></button>
+                        <button class="btn-almacenatec factura" onclick="generarFactura(${o.id})" title="Ver o crear la factura"><i class="bi bi-file-earmark-text"></i></button>
+                        <button class="btn-almacenatec editar-factura" onclick="editarFactura(${o.id})" title="Editar la factura"><i class="bi bi-pencil-square"></i></button>
+                        ${window.botonEliminar ? botonEliminar('orden', o.id, o.no_orden_compra, 'fetchOrdenes') : ''}
                     </div>
                 </td>
             `;
@@ -535,8 +509,8 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 
     function editarOrden(id) { window.location.href = 'capturar_orden.php?edit_id=' + id; }
 
-    function cambiarEstatus(id, nuevoEstatus) {
-        if (!confirm('¿Estás seguro de cambiar el estatus a "' + nuevoEstatus + '"?')) { location.reload(); return; }
+    async function cambiarEstatus(id, nuevoEstatus) {
+        if (!(await Avisos.confirmar('¿Cambiar el estatus de la orden a "' + nuevoEstatus + '"?', { aceptar: 'Sí, cambiar' }))) { location.reload(); return; }
         fetch('<?= BASE_PATH ?>handlers/cambiar_estatus_orden.php', {
             method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: 'id=' + id + '&estatus=' + nuevoEstatus
@@ -596,9 +570,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 if (data.ok && data.factura) {
                     mostrarFactura(data.factura.id);
                 } else {
-                    if (confirm('No existe factura para esta orden. ¿Deseas crearla?')) {
+                    Avisos.confirmar('Esta orden todavía no tiene factura. ¿Deseas crearla?', { titulo: 'Sin factura', aceptar: 'Crear factura' }).then(si => { if (si) {
                         window.location.href = 'editar_factura.php?orden_id=' + id;
-                    }
+                    } });
                 }
             })
             .catch(err => { alert('Error al verificar factura'); });
@@ -611,9 +585,9 @@ $soloProductos = in_array($rol, $rolesRestringidos);
                 if (data.ok && data.factura) {
                     window.location.href = 'editar_factura.php?factura_id=' + data.factura.id;
                 } else {
-                    if (confirm('No existe factura para esta orden. ¿Deseas crearla?')) {
+                    Avisos.confirmar('Esta orden todavía no tiene factura. ¿Deseas crearla?', { titulo: 'Sin factura', aceptar: 'Crear factura' }).then(si => { if (si) {
                         window.location.href = 'editar_factura.php?orden_id=' + id;
-                    }
+                    } });
                 }
             })
             .catch(err => { alert('Error al verificar factura'); });

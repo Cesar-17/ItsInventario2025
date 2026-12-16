@@ -105,21 +105,8 @@ if ($tipo === 'salida') {
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <?php if (!in_array($rol, ['almacenista', 'mantenimiento'])): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link active"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-             <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <?php endif; ?>
-
-            <?php if ($rol === 'admin'): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -231,7 +218,7 @@ if ($tipo === 'salida') {
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label">Número de SIMENU</label>
-                                <input type="text" name="num_simenu" id="num_simenu" class="form-control" placeholder="Ej: SIM-2025-001" <?= $tipo === 'salida' ? 'readonly' : '' ?>>
+                                <input type="text" name="num_simenu" id="num_simenu" class="form-control" placeholder="Ej: SIM-0001" <?= $tipo === 'salida' ? 'readonly' : '' ?>>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">Código SEP</label>

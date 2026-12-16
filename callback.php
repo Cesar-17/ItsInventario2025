@@ -1,174 +1,118 @@
 <?php
 // callback.php
-// Microsoft redirige aquí después de que el usuario inicia sesión
+// Microsoft regresa aquí después de que el usuario inicia sesión con su cuenta institucional.
+// Se valida la respuesta, se obtienen sus datos y se abre la sesión en AlmacenaTec.
+// Si es la primera vez, se crea su usuario sin rol: el administrador se lo asigna (mientras, ve "espera de rol").
+require_once __DIR__ . '/includes/microsoft.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+appIniciarSesion();
+
+$config = msConfig();
+if ($config === null) {
+    msVolverAlLogin('El inicio con cuenta institucional no está configurado en este servidor.', 'callback sin config_microsoft.php');
 }
 
-// ============================================================
-// DETECCIÓN AUTOMÁTICA DE RUTA BASE (Local, IP Móvil o Internet)
-// ============================================================
-if (!defined('BASE_PATH')) {
-    $docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
-    $projectRoot = str_replace('\\', '/', realpath(__DIR__) ?: '');
-
-    if ($docRoot !== '' && strpos($projectRoot, $docRoot) === 0) {
-        $subPath = trim(substr($projectRoot, strlen($docRoot)), '/');
-        define('BASE_PATH', $subPath === '' ? '/' : '/' . $subPath . '/');
-    } else {
-        define('BASE_PATH', '/');
-    }
-}
-
-// Cargar configuración
-$config = include __DIR__ . '/config_microsoft.php';
-
-// ============================================================
-// PASO 1: Verificar que no haya errores
-// ============================================================
+// 1. ¿Microsoft regresó un error (canceló, cuenta de otra organización, configuración)?
 if (isset($_GET['error'])) {
-    $error = $_GET['error_description'] ?? $_GET['error'];
-    die('❌ Error de autenticación: ' . htmlspecialchars($error));
+    $codigo = (string)$_GET['error'];
+    $descripcion = (string)($_GET['error_description'] ?? '');
+    msVolverAlLogin(msMensajeError($codigo, $descripcion), "$codigo: $descripcion");
 }
 
-// ============================================================
-// PASO 2: Verificar el estado (seguridad - evita CSRF)
-// ============================================================
-if (isset($_GET['state']) && isset($_SESSION['oauth2state'])) {
-    if ($_GET['state'] !== $_SESSION['oauth2state']) {
-        die('❌ Estado inválido. Posible ataque CSRF.');
-    }
+// 2. La respuesta debe ser la que pidió este navegador (state), y reciente
+$pedido = $_SESSION['ms_oauth'] ?? null;
+unset($_SESSION['ms_oauth']);   // se usa una sola vez
+if (!$pedido || !isset($_GET['state']) || !hash_equals((string)$pedido['state'], (string)$_GET['state'])) {
+    msVolverAlLogin('La sesión de inicio expiró o no es válida. Vuelve a dar clic en "Iniciar sesión con Microsoft".', 'state inválido o ausente');
+}
+if (time() - (int)$pedido['hora'] > 900) {
+    msVolverAlLogin('Tardaste demasiado en iniciar sesión. Inténtalo de nuevo.', 'state vencido');
+}
+if (empty($_GET['code'])) {
+    msVolverAlLogin('Microsoft no envió la autorización. Inténtalo de nuevo.', 'sin code');
 }
 
-// ============================================================
-// PASO 3: Verificar que tengamos el código de autorización
-// ============================================================
-if (!isset($_GET['code'])) {
-    die('❌ No se recibió código de autorización.');
+// 3. Canjear el código por los tokens
+[$codigoHttp, $token, $errorRed] = msPeticion(
+    'https://login.microsoftonline.com/' . rawurlencode($config['tenantId']) . '/oauth2/v2.0/token',
+    [
+        'client_id'     => $config['clientId'],
+        'client_secret' => $config['clientSecret'],
+        'grant_type'    => 'authorization_code',
+        'code'          => (string)$_GET['code'],
+        'redirect_uri'  => $pedido['redirectUri'],
+        'code_verifier' => $pedido['verifier'],
+        'scope'         => $config['scopes'],
+    ]
+);
+if ($errorRed !== '') {
+    msVolverAlLogin('El servidor no pudo comunicarse con Microsoft. Revisa la conexión a internet del servidor.', 'token: ' . $errorRed);
+}
+if ($codigoHttp !== 200 || empty($token['access_token'])) {
+    $desc = (string)($token['error_description'] ?? '');
+    msVolverAlLogin(msMensajeError((string)($token['error'] ?? ''), $desc), "token HTTP $codigoHttp: $desc");
 }
 
-$code = $_GET['code'];
-
-// ============================================================
-// PASO 4: Intercambiar el código por un token de acceso
-// ============================================================
-$tokenUrl = "https://login.microsoftonline.com/{$config['tenantId']}/oauth2/v2.0/token";
-
-$postData = http_build_query([
-    'client_id' => $config['clientId'],
-    'client_secret' => $config['clientSecret'],
-    'code' => $code,
-    'redirect_uri' => $config['redirectUri'],
-    'grant_type' => 'authorization_code',
-    'scope' => $config['scopes']
-]);
-
-// Iniciar cURL para obtener el token
-$ch = curl_init($tokenUrl);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    'Content-Type: application/x-www-form-urlencoded'
-]);
-
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-// Verificar que la petición fue exitosa
-if ($httpCode !== 200) {
-    die('❌ Error al obtener token: ' . $response);
+// 4. Comprobar que el token es de nuestra institución y de este inicio de sesión
+$idToken = msLeerJwt((string)($token['id_token'] ?? ''));
+if (($idToken['tid'] ?? '') !== $config['tenantId'] || ($idToken['aud'] ?? '') !== $config['clientId']) {
+    msVolverAlLogin('Esa cuenta no pertenece a la institución. Entra con tu correo institucional.', 'tid/aud no coinciden');
+}
+if (!hash_equals((string)$pedido['nonce'], (string)($idToken['nonce'] ?? ''))) {
+    msVolverAlLogin('La respuesta de Microsoft no corresponde a este inicio de sesión. Inténtalo de nuevo.', 'nonce no coincide');
 }
 
-$tokenData = json_decode($response, true);
-if (!isset($tokenData['access_token'])) {
-    die('❌ No se recibió access_token');
+// 5. Datos de la cuenta (Microsoft Graph)
+[$codigoHttp, $perfil, $errorRed] = msPeticion(
+    'https://graph.microsoft.com/v1.0/me?$select=id,mail,userPrincipalName,givenName,surname,displayName',
+    null,
+    ['Authorization: Bearer ' . $token['access_token']]
+);
+if ($errorRed !== '' || $codigoHttp !== 200 || empty($perfil['id'])) {
+    msVolverAlLogin('No se pudieron leer los datos de tu cuenta de Microsoft. Inténtalo de nuevo.', "graph HTTP $codigoHttp $errorRed");
 }
 
-$accessToken = $tokenData['access_token'];
-
-// ============================================================
-// PASO 5: Obtener los datos del usuario desde Microsoft Graph
-// ============================================================
-$userUrl = 'https://graph.microsoft.com/v1.0/me';
-
-$ch = curl_init($userUrl);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    'Authorization: Bearer ' . $accessToken,
-    'Content-Type: application/json'
-]);
-
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-if ($httpCode !== 200) {
-    die('❌ Error al obtener datos del usuario: ' . $response);
+$email = strtolower(trim((string)(($perfil['mail'] ?? '') ?: ($perfil['userPrincipalName'] ?? ''))));
+if ($email === '' || !str_contains($email, '@')) {
+    msVolverAlLogin('Tu cuenta de Microsoft no tiene un correo asociado.', 'perfil sin correo');
 }
+$dominio = substr($email, strrpos($email, '@') + 1);
+if ($config['dominiosPermitidos'] && !in_array($dominio, $config['dominiosPermitidos'], true)) {
+    msVolverAlLogin('Solo se permiten correos institucionales (@' . implode(', @', $config['dominiosPermitidos']) . ').', "dominio no permitido: $dominio");
+}
+$nombreCompleto = trim((string)($perfil['displayName'] ?? ''))
+    ?: trim(($perfil['givenName'] ?? '') . ' ' . ($perfil['surname'] ?? ''))
+    ?: $email;
 
-$userData = json_decode($response, true);
-
-// ============================================================
-// PASO 6: Obtener los datos importantes del usuario
-// ============================================================
-$email = $userData['mail'] ?? $userData['userPrincipalName'] ?? null;
-$nombre = $userData['givenName'] ?? $userData['displayName'] ?? 'Usuario';
-$apellido = $userData['surname'] ?? '';
-$microsoftId = $userData['id'];
-
-// ============================================================
-// PASO 7: Buscar o crear el usuario en tu base de datos
-// ============================================================
+// 6. Buscar al usuario (el correo es su "usuario"; sin importar mayúsculas) o crearlo sin rol
 require_once __DIR__ . '/includes/db.php';
+try {
+    $st = $pdo->prepare('SELECT id, nombre, rol, departamento, activo FROM usuarios WHERE LOWER(username) = ? LIMIT 1');
+    $st->execute([$email]);
+    $usuario = $st->fetch(PDO::FETCH_ASSOC);
 
-// Verificar si el usuario ya existe por su email
-$stmt = $pdo->prepare("SELECT id, nombre, rol FROM usuarios WHERE username = ?");
-$stmt->execute([$email]);
-$usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
-if ($usuario) {
-    // El usuario existe, actualizar datos si es necesario
-    $usuario_id = $usuario['id'];
-    $usuario_nombre = $usuario['nombre'];
-    $usuario_rol = $usuario['rol'];
-    
-    // Actualizar último login
-    $stmt = $pdo->prepare("UPDATE usuarios SET last_login = NOW() WHERE id = ?");
-    $stmt->execute([$usuario_id]);
-    
-} else {
-    // El usuario no existe, crearlo
-    $username = $email;
-    $nombreCompleto = $nombre . ' ' . $apellido;
-    
-    // Generar una contraseña aleatoria (no se usará, pero la BD la requiere)
-    $password_hash = password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT);
-    
-    $stmt = $pdo->prepare("
-        INSERT INTO usuarios (username, password_hash, nombre, rol, activo) 
-        VALUES (?, ?, ?, 'usuario', 1)
-    ");
-    $stmt->execute([$username, $password_hash, $nombreCompleto]);
-    
-    $usuario_id = $pdo->lastInsertId();
-    $usuario_nombre = $nombreCompleto;
-    $usuario_rol = 'usuario';
+    if ($usuario && !$usuario['activo']) {
+        msVolverAlLogin('Tu cuenta está desactivada. Pide al administrador que la active.', "cuenta inactiva: $email");
+    }
+    if (!$usuario) {
+        // Contraseña aleatoria: estos usuarios entran con Microsoft, no con usuario y contraseña
+        $pdo->prepare("INSERT INTO usuarios (username, password_hash, nombre, rol, activo) VALUES (?, ?, ?, 'usuario', 1)")
+            ->execute([$email, password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT), $nombreCompleto]);
+        $usuario = ['id' => (int)$pdo->lastInsertId(), 'nombre' => $nombreCompleto, 'rol' => 'usuario', 'departamento' => null];
+    }
+    $pdo->prepare('UPDATE usuarios SET last_login = NOW() WHERE id = ?')->execute([$usuario['id']]);
+} catch (Throwable $e) {
+    msVolverAlLogin('No se pudo abrir tu sesión. Inténtalo de nuevo.', 'BD: ' . $e->getMessage());
 }
 
-// ============================================================
-// PASO 8: Crear la sesión del usuario
-// ============================================================
-$_SESSION['usuario_id'] = $usuario_id;
-$_SESSION['usuario_nombre'] = $usuario_nombre;
-$_SESSION['usuario_rol'] = $usuario_rol;
-$_SESSION['usuario_email'] = $email;
-$_SESSION['auth_provider'] = 'microsoft';
+// 7. Abrir la sesión (id nuevo para evitar fijación de sesión)
+session_regenerate_id(true);
+$_SESSION['usuario_id']           = $usuario['id'];
+$_SESSION['usuario_nombre']       = $usuario['nombre'];
+$_SESSION['usuario_rol']          = $usuario['rol'];
+$_SESSION['usuario_departamento'] = $usuario['departamento'];
+$_SESSION['usuario_email']        = $email;
+$_SESSION['auth_provider']        = 'microsoft';
 
-// ============================================================
-// PASO 9: Redirigir al panel principal
-// ============================================================
-header('Location: ' . BASE_PATH . 'home/index.php');
+header('Location: home/index.php');
 exit;

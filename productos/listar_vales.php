@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/piezas.php';
+asegurarTablaPiezas($pdo);
+$esAdminVales = esAdmin();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -54,6 +57,7 @@ require_once __DIR__ . '/../includes/functions.php';
         .badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge-almacenatec.entregado { background: #d1fae5; color: #059669; }
         .badge-almacenatec.cancelado { background: #fee2e2; color: #dc2626; }
+        .badge-almacenatec.devuelto { background: #dcfce7; color: #15803d; }
         .badge-almacenatec.herramienta { background: #fef3c7; color: #d97706; }
         .badge-almacenatec.material { background: rgba(27,57,106,.12); color: #1B396A; }
 
@@ -130,6 +134,31 @@ require_once __DIR__ . '/../includes/functions.php';
         }
         .vale-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); border-color: #1B396A; }
         .vale-card .folio { font-weight: 700; color: #1B396A; font-size: 15px; }
+        .vale-detalle { display: none; margin-top: 12px; }
+        .vale-detalle.show { display: block; }
+
+        /* ── Préstamo de herramientas ── */
+        .prestamo-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-left: 4px; }
+        .prestamo-pill.fuera { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+        .prestamo-pill.listo { background: #dcfce7; color: #15803d; }
+        .btn-devolver-almacenatec {
+            background: #15803d; color: #FFFFFF; border: none;
+            padding: 6px 14px; border-radius: 6px; font-size: 12px;
+            font-weight: 600; cursor: pointer; transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-devolver-almacenatec:hover { background: #166534; color: #FFFFFF; }
+        .devol-grupo { border: 1px solid #E2E8F0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+        .devol-grupo-head { background: #F4F6F9; padding: 8px 12px; font-weight: 600; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
+        .devol-pieza { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #F1F5F9; cursor: pointer; font-size: 13px; margin: 0; }
+        .devol-pieza:hover { background: #F8FAFC; }
+        .devol-pieza input { width: 18px; height: 18px; accent-color: #15803d; cursor: pointer; }
+        .devol-pieza code { color: #1B396A; font-size: 12.5px; }
+        .devol-pieza.resaltar { background: #dcfce7; transition: background .3s; }
+        .devol-resumen { font-size: 13px; color: #475569; }
+        .devol-escaner { display: flex; gap: 8px; margin-bottom: 12px; }
+        .devol-escaner input { flex: 1; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+        .devol-escaner input:focus { outline: none; border-color: #15803d; }
 
         .filtros-almacenatec {
             display: flex; gap: 12px; margin-bottom: 16px;
@@ -221,39 +250,8 @@ require_once __DIR__ . '/../includes/functions.php';
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            
-            <?php if (esJefeDepartamento()): ?>
-            <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            
-            <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            
-            <?php else: ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-            <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -289,8 +287,11 @@ require_once __DIR__ . '/../includes/functions.php';
             $vales_herramienta = array();
             try {
                 $stmt = $pdo->query("
-                    SELECT vh.*, 
-                           COUNT(dvh.id) as total_items
+                    SELECT vh.*,
+                           COUNT(dvh.id) as total_items,
+                           COALESCE(SUM(dvh.cantidad), 0) AS total_piezas,
+                           (SELECT COUNT(*) FROM producto_piezas pz
+                             WHERE pz.vale_tipo = 'herramienta' AND pz.vale_id = vh.id AND pz.estatus = 'prestada') AS prestadas
                     FROM vales_herramienta vh
                     LEFT JOIN detalles_vale_herramienta dvh ON dvh.vale_herramienta_id = vh.id
                     GROUP BY vh.id
@@ -306,9 +307,9 @@ require_once __DIR__ . '/../includes/functions.php';
             try {
                 $stmt = $pdo->query("
                     SELECT vm.*, 
-                           COUNT(ds.id) as total_items
+                           COUNT(dvm.id) as total_items
                     FROM vales_material vm
-                    LEFT JOIN detalles_salida ds ON ds.salida_id = vm.id
+                    LEFT JOIN detalles_vale_material dvm ON dvm.vale_material_id = vm.id
                     GROUP BY vm.id
                     ORDER BY vm.created_at DESC
                 ");
@@ -340,7 +341,9 @@ require_once __DIR__ . '/../includes/functions.php';
                     <option value="pendiente">Pendiente</option>
                     <option value="autorizado">Autorizado</option>
                     <option value="entregado">Entregado</option>
+                    <option value="devuelto">Devuelto</option>
                     <option value="cancelado">Cancelado</option>
+                    <option value="sin_devolver">🔧 Herramientas sin devolver</option>
                 </select>
                 <div class="search-almacenatec">
                     <i class="bi bi-search"></i>
@@ -357,6 +360,7 @@ require_once __DIR__ . '/../includes/functions.php';
                 <div class="vale-card tipo-herramienta-card" 
                      data-id="<?= $vale['id'] ?>"
                      data-tipo="herramienta" 
+                     data-prestadas="<?= (int)$vale['prestadas'] ?>"
                      data-fecha="<?= $vale['fecha'] ?>"
                      data-estatus="<?= $vale['estatus'] ?>" 
                      data-folio="<?= htmlspecialchars($vale['folio']) ?>" 
@@ -368,26 +372,40 @@ require_once __DIR__ . '/../includes/functions.php';
                             <span class="folio"><?= htmlspecialchars($vale['folio']) ?></span>
                             <span class="badge-almacenatec herramienta"><i class="bi bi-tools me-1"></i>Herramienta</span>
                             <span class="badge-almacenatec <?= $vale['estatus'] ?>"><?= ucfirst($vale['estatus']) ?></span>
+                            <?php if ($vale['estatus'] === 'devuelto'): ?>
+                            <span class="prestamo-pill listo"><i class="bi bi-check-circle-fill"></i> Todo regresó<?= !empty($vale['fecha_devolucion']) ? ' el ' . date('d/m/Y', strtotime($vale['fecha_devolucion'])) : '' ?></span>
+                            <?php elseif ((int)$vale['prestadas'] > 0): ?>
+                            <span class="prestamo-pill fuera" title="Piezas que todavía no regresan al almacén"><i class="bi bi-box-arrow-up-right"></i> Sin devolver: <?= (int)$vale['prestadas'] ?> de <?= (int)$vale['total_piezas'] ?></span>
+                            <?php endif; ?>
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap">
                             <button class="btn-print-almacenatec no-print" onclick="imprimirVale(<?= $vale['id'] ?>, 'herramienta')">
                                 <i class="bi bi-printer me-1"></i> Imprimir
                             </button>
+                            <?php if (!in_array($vale['estatus'], ['cancelado', 'devuelto'], true)): ?>
+                            <button class="btn-devolver-almacenatec no-print" onclick="abrirDevolucion(<?= $vale['id'] ?>)" title="Marcar las herramientas que ya regresaron al almacén">
+                                <i class="bi bi-box-arrow-in-down-left me-1"></i> Registrar devolución
+                            </button>
+                            <?php endif; ?>
                             <button class="btn-ver-almacenatec no-print" onclick="toggleDetalle(this)"><i class="bi bi-eye me-1"></i> Ver</button>
+                            <?php if ($vale['estatus'] !== 'devuelto'): ?>
                             <select class="select-estatus-almacenatec no-print" onchange="cambiarEstatus(<?= $vale['id'] ?>, 'herramienta', this.value)">
                                 <option value="pendiente" <?= $vale['estatus'] == 'pendiente' ? 'selected' : '' ?>>Pendiente</option>
                                 <option value="autorizado" <?= $vale['estatus'] == 'autorizado' ? 'selected' : '' ?>>Autorizado</option>
                                 <option value="entregado" <?= $vale['estatus'] == 'entregado' ? 'selected' : '' ?>>Entregado</option>
                                 <option value="cancelado" <?= $vale['estatus'] == 'cancelado' ? 'selected' : '' ?>>Cancelado</option>
                             </select>
-                            <button class="btn-eliminar-almacenatec no-print" onclick="eliminarVale(<?= $vale['id'] ?>, 'herramienta')">
+                            <?php endif; ?>
+                            <?php if ($esAdminVales): ?>
+                            <button class="btn-eliminar-almacenatec no-print" onclick="eliminarVale(<?= $vale['id'] ?>, 'herramienta')" title="Eliminar vale (solo admin)">
                                 <i class="bi bi-trash"></i>
                             </button>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div style="font-size:13px;color:#475569;margin-top:4px">
                         <i class="bi bi-calendar me-1"></i><?= date('d/m/Y', strtotime($vale['fecha'])) ?>
-                        <i class="bi bi-person me-1 ms-3"></i>Solicita: <?= htmlspecialchars($vale['solicita']) ?>
+                        <i class="bi bi-person me-1 ms-3"></i>Solicita: <span class="vale-solicita"><?= htmlspecialchars($vale['solicita']) ?></span>
                         <i class="bi bi-person-check me-1 ms-3"></i>Autoriza: <?= htmlspecialchars($vale['autoriza']) ?>
                         <i class="bi bi-box me-1 ms-3"></i>Items: <?= $vale['total_items'] ?? 0 ?>
                     </div>
@@ -478,14 +496,16 @@ require_once __DIR__ . '/../includes/functions.php';
                                 <option value="entregado" <?= $vale['estatus'] == 'entregado' ? 'selected' : '' ?>>Entregado</option>
                                 <option value="cancelado" <?= $vale['estatus'] == 'cancelado' ? 'selected' : '' ?>>Cancelado</option>
                             </select>
-                            <button class="btn-eliminar-almacenatec no-print" onclick="eliminarVale(<?= $vale['id'] ?>, 'material')">
+                            <?php if ($esAdminVales): ?>
+                            <button class="btn-eliminar-almacenatec no-print" onclick="eliminarVale(<?= $vale['id'] ?>, 'material')" title="Eliminar vale (solo admin)">
                                 <i class="bi bi-trash"></i>
                             </button>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div style="font-size:13px;color:#475569;margin-top:4px">
                         <i class="bi bi-calendar me-1"></i><?= date('d/m/Y', strtotime($vale['fecha'])) ?>
-                        <i class="bi bi-person me-1 ms-3"></i>Solicita: <?= htmlspecialchars($vale['solicita']) ?>
+                        <i class="bi bi-person me-1 ms-3"></i>Solicita: <span class="vale-solicita"><?= htmlspecialchars($vale['solicita']) ?></span>
                         <i class="bi bi-person-check me-1 ms-3"></i>Autoriza: <?= htmlspecialchars($vale['autoriza']) ?>
                         <i class="bi bi-geo-alt me-1 ms-3"></i>Área: <?= htmlspecialchars($vale['area_uso']) ?>
                         <i class="bi bi-box me-1 ms-3"></i>Items: <?= $vale['total_items'] ?? 0 ?>
@@ -498,11 +518,11 @@ require_once __DIR__ . '/../includes/functions.php';
                         <?php
                         try {
                             $stmt2 = $pdo->prepare("
-                                SELECT ds.*, p.descripcion as producto_desc, p.codigo_barras, u.abreviatura as unidad
-                                FROM detalles_salida ds
-                                LEFT JOIN productos p ON p.id = ds.producto_id
-                                LEFT JOIN unidades_medida u ON u.id = ds.unidad_medida_id
-                                WHERE ds.salida_id = ?
+                                SELECT dvm.*, p.descripcion as producto_desc, p.codigo_barras, u.abreviatura as unidad
+                                FROM detalles_vale_material dvm
+                                LEFT JOIN productos p ON p.id = dvm.producto_id
+                                LEFT JOIN unidades_medida u ON u.id = dvm.unidad_medida_id
+                                WHERE dvm.vale_material_id = ?
                             ");
                             $stmt2->execute([$vale['id']]);
                             $detalles = $stmt2->fetchAll(PDO::FETCH_ASSOC);
@@ -601,6 +621,7 @@ require_once __DIR__ . '/../includes/functions.php';
                                 <option value="pendiente">Pendiente</option>
                                 <option value="autorizado">Autorizado</option>
                                 <option value="entregado">Entregado</option>
+                                <option value="devuelto">Devuelto</option>
                                 <option value="cancelado">Cancelado</option>
                             </select>
                         </div>
@@ -635,6 +656,53 @@ require_once __DIR__ . '/../includes/functions.php';
                 <button type="button" class="btn-primary-almacenatec" onclick="generarReporte()">
                     <i class="bi bi-printer me-1"></i> Generar Reporte
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL: REGISTRAR DEVOLUCIÓN DE HERRAMIENTAS                  -->
+<!-- ============================================================ -->
+<div class="modal fade" id="modalDevolucion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius:10px;">
+            <div class="modal-header" style="background:#15803d;color:#fff;border-radius:10px 10px 0 0;">
+                <h5 class="modal-title" style="color:#fff;"><i class="bi bi-box-arrow-in-down-left me-2"></i>Registrar devolución <span id="devolFolio" style="font-weight:400;opacity:.9"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
+            </div>
+            <div class="modal-body">
+                <div id="devolCargando" style="text-align:center;padding:24px;color:#475569">Cargando…</div>
+                <div id="devolContenido" style="display:none">
+                    <p style="font-size:13.5px;margin-bottom:10px">
+                        <i class="bi bi-info-circle me-1" style="color:#15803d"></i>
+                        Marca las herramientas que <b>ya regresaron</b> al almacén. Las que dejes sin marcar seguirán como prestadas y podrás devolverlas después.
+                    </p>
+                    <div class="devol-escaner">
+                        <input type="text" id="devolEscaner" placeholder="Escanea o escribe el código de la pieza que regresa…" autocomplete="off">
+                        <button type="button" class="btn-outline-almacenatec" onclick="devolMarcarTodas(true)">Todas</button>
+                        <button type="button" class="btn-outline-almacenatec" onclick="devolMarcarTodas(false)">Ninguna</button>
+                    </div>
+                    <div id="devolAvisoEscaner" style="display:none;font-size:12.5px;margin:-4px 0 10px"></div>
+                    <div id="devolLista"></div>
+                </div>
+                <div id="devolSinControl" style="display:none">
+                    <div class="alert alert-warning" style="font-size:13.5px">
+                        <i class="bi bi-clock-history me-1"></i>
+                        Este vale se hizo antes de que el sistema controlara cada pieza, así que no hay códigos que marcar.
+                        Si las herramientas ya regresaron, ciérralo como <b>devuelto</b>.
+                    </div>
+                </div>
+                <div id="devolError" class="alert alert-danger" style="display:none;font-size:13px;margin-top:10px"></div>
+            </div>
+            <div class="modal-footer" style="justify-content:space-between">
+                <span class="devol-resumen" id="devolResumen"></span>
+                <div style="display:flex;gap:8px">
+                    <button type="button" class="btn-outline-almacenatec" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn-devolver-almacenatec" id="devolGuardar" style="padding:9px 18px;font-size:13.5px" onclick="guardarDevolucion()">
+                        <i class="bi bi-check-lg me-1"></i> Confirmar devolución
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -685,7 +753,9 @@ require_once __DIR__ . '/../includes/functions.php';
             var mostrar = true;
             
             if (tipo !== 'todos' && card.dataset.tipo !== tipo) mostrar = false;
-            if (estatus !== 'todos' && card.dataset.estatus !== estatus) mostrar = false;
+            if (estatus === 'sin_devolver') {
+                if (!(Number(card.dataset.prestadas) > 0)) mostrar = false;
+            } else if (estatus !== 'todos' && card.dataset.estatus !== estatus) mostrar = false;
             if (buscar && !card.dataset.folio.toLowerCase().includes(buscar) && 
                 !card.dataset.solicita.includes(buscar)) mostrar = false;
             
@@ -972,6 +1042,7 @@ require_once __DIR__ . '/../includes/functions.php';
         .badge.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }
         .badge.entregado { background: #d1fae5; color: #059669; }
         .badge.cancelado { background: #fee2e2; color: #dc2626; }
+        .badge.devuelto { background: #dcfce7; color: #15803d; }
 
         .footer {
             margin-top: 30px;
@@ -1136,16 +1207,7 @@ require_once __DIR__ . '/../includes/functions.php';
     // IMPRIMIR VALE INDIVIDUAL (Función existente)
     // ============================================================
     function imprimirVale(id, tipo) {
-        var cards = document.querySelectorAll('.vale-card');
-        var valeCard = null;
-        
-        for (var i = 0; i < cards.length; i++) {
-            var card = cards[i];
-            if (card.innerHTML.indexOf('imprimirVale(' + id) > -1) {
-                valeCard = card;
-                break;
-            }
-        }
+        var valeCard = document.querySelector('.vale-card[data-tipo="' + tipo + '"][data-id="' + id + '"]');
         
         if (!valeCard) {
             alert('No se encontró el vale');
@@ -1192,6 +1254,7 @@ require_once __DIR__ . '/../includes/functions.php';
         ventana.document.write('.badge-almacenatec.autorizado { background: rgba(27,57,106,.12); color: #1B396A; }');
         ventana.document.write('.badge-almacenatec.entregado { background: #d1fae5; color: #059669; }');
         ventana.document.write('.badge-almacenatec.cancelado { background: #fee2e2; color: #dc2626; }');
+        ventana.document.write('.badge-almacenatec.devuelto { background: #dcfce7; color: #15803d; }');
         ventana.document.write('table { width: 100%; border-collapse: collapse; margin-top: 12px; }');
         ventana.document.write('th { background: ' + color + '; color: #fff; padding: 8px 10px; text-align: left; font-size: 12px; }');
         ventana.document.write('td { padding: 6px 10px; border-bottom: 1px solid #e5e7eb; }');
@@ -1213,7 +1276,7 @@ require_once __DIR__ . '/../includes/functions.php';
         
         var folio = '', fecha = '', solicita = '', autoriza = '', area = '', descripcion = '', estatus = '';
         
-        var infoDiv = valeCard.querySelector('[style*="font-size:13px"]');
+        var infoDiv = null; // los datos se toman de los atributos de la tarjeta (abajo)
         if (infoDiv) {
             var texto = infoDiv.textContent;
             var partes = texto.split('Solicita:');
@@ -1233,13 +1296,18 @@ require_once __DIR__ . '/../includes/functions.php';
             if (areaMatch) area = areaMatch[1].trim();
         }
         
+        var fechaIso = valeCard.dataset.fecha || '';
+        fecha = fechaIso ? fechaIso.split('-').reverse().join('/') : '';
+        solicita = (valeCard.querySelector('.vale-solicita') || {}).textContent || '';
+        autoriza = valeCard.dataset.autoriza || '';
+        area = valeCard.dataset.area || '';
         var folioEl = valeCard.querySelector('.folio');
         if (folioEl) folio = folioEl.textContent.trim();
         
         var descDiv = valeCard.querySelector('.vale-detalle [style*="background:#F0F4F9"]');
         if (descDiv) descripcion = descDiv.textContent.trim();
         
-        var estatusSpan = valeCard.querySelector('.badge-almacenatec.pendiente, .badge-almacenatec.autorizado, .badge-almacenatec.entregado, .badge-almacenatec.cancelado');
+        var estatusSpan = valeCard.querySelector('.badge-almacenatec.pendiente, .badge-almacenatec.autorizado, .badge-almacenatec.entregado, .badge-almacenatec.devuelto, .badge-almacenatec.cancelado');
         if (estatusSpan) estatus = estatusSpan.textContent.trim();
         
         ventana.document.write('<div class="row"><span class="label">Folio:</span><span class="value"><strong>' + htmlEntities(folio) + '</strong></span></div>');
@@ -1277,8 +1345,8 @@ require_once __DIR__ . '/../includes/functions.php';
     // ============================================================
     // CAMBIAR ESTATUS
     // ============================================================
-    function cambiarEstatus(id, tipo, nuevoEstatus) {
-        if (!confirm('¿Estás seguro de cambiar el estatus a "' + nuevoEstatus + '"?')) {
+    async function cambiarEstatus(id, tipo, nuevoEstatus) {
+        if (!(await Avisos.confirmar('¿Cambiar el estatus del vale a "' + nuevoEstatus + '"?', { peligro: nuevoEstatus === 'cancelado', aceptar: 'Sí, cambiar' }))) {
             location.reload();
             return;
         }
@@ -1307,9 +1375,10 @@ require_once __DIR__ . '/../includes/functions.php';
     // ============================================================
     // ELIMINAR VALE
     // ============================================================
-    function eliminarVale(id, tipo) {
-        if (!confirm('⚠️ ¿Estás seguro de ELIMINAR este vale?\nEsta acción no se puede deshacer.')) return;
-        if (!confirm('Confirmar eliminación del vale ID: ' + id)) return;
+    async function eliminarVale(id, tipo) {
+        const card = document.querySelector('.vale-card[data-tipo="' + tipo + '"][data-id="' + id + '"]');
+        const folio = card ? card.dataset.folio : ('#' + id);
+        if (!(await Avisos.confirmar('Se eliminará el vale ' + folio + '. Las piezas que tenga regresan al inventario.\nEsta acción no se puede deshacer.', { peligro: true, titulo: '¿Eliminar este vale?', aceptar: 'Sí, eliminar' }))) return;
         
         fetch('<?= BASE_PATH ?>handlers/eliminar_vale.php', {
             method: 'POST',
@@ -1326,6 +1395,147 @@ require_once __DIR__ . '/../includes/functions.php';
             }
         })
         .catch(error => { alert('❌ Error de conexión'); });
+    }
+
+    // ============================================================
+    // DEVOLUCIÓN DE HERRAMIENTAS
+    // ============================================================
+    var devolValeId = 0, devolSinControl = false;
+    function devolEsc(s) { return htmlEntities(s == null ? '' : String(s)); }
+
+    function abrirDevolucion(valeId) {
+        devolValeId = valeId; devolSinControl = false;
+        document.getElementById('devolCargando').style.display = 'block';
+        document.getElementById('devolContenido').style.display = 'none';
+        document.getElementById('devolSinControl').style.display = 'none';
+        document.getElementById('devolError').style.display = 'none';
+        document.getElementById('devolAvisoEscaner').style.display = 'none';
+        document.getElementById('devolFolio').textContent = '';
+        document.getElementById('devolResumen').textContent = '';
+        document.getElementById('devolGuardar').disabled = true;
+        var modalEl = document.getElementById('modalDevolucion');
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+
+        fetch('<?= BASE_PATH ?>handlers/devolver_herramienta.php?vale_id=' + encodeURIComponent(valeId))
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                document.getElementById('devolCargando').style.display = 'none';
+                if (!data.ok) return devolMostrarError(data.error || 'No se pudo cargar el vale');
+                document.getElementById('devolFolio').textContent = '· ' + data.vale.folio + ' (' + data.vale.solicita + ')';
+                if (data.sin_control) {
+                    devolSinControl = true;
+                    document.getElementById('devolSinControl').style.display = 'block';
+                    document.getElementById('devolGuardar').disabled = false;
+                    document.getElementById('devolGuardar').innerHTML = '<i class="bi bi-check-lg me-1"></i> Marcar como devuelto';
+                    return;
+                }
+                if (!data.piezas.length) return devolMostrarError('Este vale no tiene herramientas pendientes de devolver.');
+                devolPintar(data);
+                document.getElementById('devolContenido').style.display = 'block';
+                document.getElementById('devolGuardar').innerHTML = '<i class="bi bi-check-lg me-1"></i> Confirmar devolución';
+                devolActualizarResumen();
+                setTimeout(function () { document.getElementById('devolEscaner').focus(); }, 300);
+            })
+            .catch(function () {
+                document.getElementById('devolCargando').style.display = 'none';
+                devolMostrarError('Error de conexión');
+            });
+    }
+
+    function devolPintar(data) {
+        var grupos = {};
+        data.piezas.forEach(function (p) {
+            if (!grupos[p.producto_id]) grupos[p.producto_id] = { nombre: p.descripcion, detalle: [p.marca, p.modelo].filter(Boolean).join(' '), piezas: [] };
+            grupos[p.producto_id].piezas.push(p);
+        });
+        var html = '';
+        Object.keys(grupos).forEach(function (k) {
+            var g = grupos[k];
+            html += '<div class="devol-grupo"><div class="devol-grupo-head"><span><i class="bi bi-tools me-1" style="color:#d97706"></i>' + devolEsc(g.nombre) +
+                    (g.detalle ? ' <small style="font-weight:400;color:#475569">' + devolEsc(g.detalle) + '</small>' : '') +
+                    '</span><small style="color:#475569">' + g.piezas.length + ' prestada' + (g.piezas.length === 1 ? '' : 's') + '</small></div>';
+            g.piezas.forEach(function (p) {
+                html += '<label class="devol-pieza" data-codigo="' + devolEsc(String(p.codigo_barras).toLowerCase()) + '">' +
+                        '<input type="checkbox" class="devol-check" value="' + Number(p.id) + '" checked onchange="devolActualizarResumen()">' +
+                        '<code>' + devolEsc(p.codigo_barras) + '</code>' +
+                        '<span style="margin-left:auto;font-size:11.5px;color:#807E82">prestada ' + devolEsc(p.fecha_movimiento ? p.fecha_movimiento.substr(0, 10).split('-').reverse().join('/') : '') + '</span>' +
+                        '</label>';
+            });
+            html += '</div>';
+        });
+        document.getElementById('devolLista').innerHTML = html;
+    }
+
+    function devolMarcarTodas(valor) {
+        document.querySelectorAll('.devol-check').forEach(function (c) { c.checked = valor; });
+        devolActualizarResumen();
+    }
+
+    function devolActualizarResumen() {
+        var checks = document.querySelectorAll('.devol-check');
+        var marcadas = document.querySelectorAll('.devol-check:checked').length;
+        var faltan = checks.length - marcadas;
+        document.getElementById('devolResumen').innerHTML = marcadas === 0
+            ? 'No has marcado ninguna herramienta.'
+            : '<b style="color:#15803d">' + marcadas + '</b> regresan al almacén' + (faltan ? ' · <b style="color:#c2410c">' + faltan + '</b> siguen prestadas' : ' · el vale quedará <b>devuelto</b>');
+        document.getElementById('devolGuardar').disabled = marcadas === 0;
+    }
+
+    // Escanear: la primera vez desmarca todo y va marcando solo lo que se escanea
+    var devolEscaneoIniciado = false;
+    document.addEventListener('DOMContentLoaded', function () {
+        var modalEl = document.getElementById('modalDevolucion');
+        modalEl.addEventListener('hidden.bs.modal', function () { devolEscaneoIniciado = false; document.getElementById('devolEscaner').value = ''; });
+        document.getElementById('devolEscaner').addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            var codigo = this.value.trim().toLowerCase();
+            this.value = '';
+            if (!codigo) return;
+            var aviso = document.getElementById('devolAvisoEscaner');
+            var fila = document.querySelector('.devol-pieza[data-codigo="' + codigo.replace(/"/g, '') + '"]');
+            if (!fila) {
+                aviso.style.display = 'block'; aviso.style.color = '#dc2626';
+                aviso.innerHTML = '<i class="bi bi-x-circle me-1"></i>El código <b>' + devolEsc(codigo.toUpperCase()) + '</b> no está prestado con este vale.';
+                return;
+            }
+            if (!devolEscaneoIniciado) { devolEscaneoIniciado = true; devolMarcarTodas(false); }
+            fila.querySelector('input').checked = true;
+            fila.classList.add('resaltar');
+            if (fila.scrollIntoView) fila.scrollIntoView({ block: 'nearest' });
+            setTimeout(function () { fila.classList.remove('resaltar'); }, 1200);
+            aviso.style.display = 'block'; aviso.style.color = '#15803d';
+            aviso.innerHTML = '<i class="bi bi-check-circle me-1"></i><b>' + devolEsc(codigo.toUpperCase()) + '</b> marcada como devuelta.';
+            devolActualizarResumen();
+        });
+    });
+
+    function devolMostrarError(msg) {
+        var e = document.getElementById('devolError');
+        e.textContent = msg; e.style.display = 'block';
+    }
+
+    function guardarDevolucion() {
+        var body = new URLSearchParams();
+        body.append('vale_id', devolValeId);
+        if (devolSinControl) {
+            body.append('cerrar', '1');
+        } else {
+            var ids = Array.prototype.map.call(document.querySelectorAll('.devol-check:checked'), function (c) { return c.value; });
+            if (!ids.length) return devolMostrarError('Marca al menos una herramienta.');
+            ids.forEach(function (id) { body.append('pieza_ids[]', id); });
+        }
+        var btn = document.getElementById('devolGuardar');
+        btn.disabled = true;
+        document.getElementById('devolError').style.display = 'none';
+        fetch('<?= BASE_PATH ?>handlers/devolver_herramienta.php', { method: 'POST', body: body })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (!data.ok) { btn.disabled = false; return devolMostrarError(data.error || 'No se pudo guardar'); }
+                alert('✅ ' + data.mensaje);
+                location.reload();
+            })
+            .catch(function () { btn.disabled = false; devolMostrarError('Error de conexión'); });
     }
 </script>
 </body>

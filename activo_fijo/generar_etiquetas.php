@@ -10,7 +10,7 @@ $soloProductos = in_array($rol, $rolesRestringidos);
 $activo_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if (!$activo_id) {
-    die('ID de activo no válido');
+    formIr('activo_fijo/index.php', 'Elige el activo del que quieres generar etiquetas.', 'atencion');
 }
 
 // Obtener datos del activo
@@ -19,7 +19,7 @@ $stmt->execute([$activo_id]);
 $activo = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$activo) {
-    die('Activo no encontrado');
+    formIr('activo_fijo/index.php', 'Ese activo ya no existe.', 'error');
 }
 
 // Obtener etiquetas generadas
@@ -254,22 +254,8 @@ $etiquetas = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
             </div>
         </div>
-        <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <?php if (!$soloProductos): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link active"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-            <a href="../activo_fijo/equipos.php" class="sidebar-link"><i class="bi bi-laptop"></i> Equipos</a>
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-            <?php endif; ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-            <?php if ($rol === 'admin'): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2025</div>
+        <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>

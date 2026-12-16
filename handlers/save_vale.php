@@ -1,143 +1,101 @@
 <?php
 // handlers/save_vale.php
+// Vale por material: las piezas SALEN del almacén (se consumen). Las herramientas no van aquí: se prestan con vale de herramienta.
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/piezas.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit('Método no permitido');
 }
 
-// Recoger datos del vale
+/** Regresa al formulario con el mensaje de error. */
+// Regresa al formulario con el aviso y lo que ya se había capturado (includes/formulario.php)
+function volverConError(string $mensaje): void {
+    formRegresar($mensaje, 'productos/vale_material.php');
+}
+
+if (!puedeVerProductos()) volverConError('No tienes permisos para hacer vales.');
+
 $fecha       = trim($_POST['fecha'] ?? '');
 $solicita    = trim($_POST['solicita'] ?? '');
 $descripcion = trim($_POST['descripcion'] ?? '');
-$area_uso    = trim($_POST['area_uso'] ?? '');
+// Mismo departamento sin importar mayúsculas, acentos o espacios (includes/departamentos.php)
+$area_uso    = deptoNormalizar($pdo, $_POST['area_uso'] ?? '');
 $autoriza    = trim($_POST['autoriza'] ?? '');
 
-// Recoger detalles
-$productos     = $_POST['detalle_producto_id'] ?? [];
-$cantidades    = $_POST['detalle_cantidad'] ?? [];
-$detalles_desc = $_POST['detalle_descripcion'] ?? [];
+$productos     = (array)($_POST['detalle_producto_id'] ?? []);
+$cantidades    = (array)($_POST['detalle_cantidad'] ?? []);
+$detalles_desc = (array)($_POST['detalle_descripcion'] ?? []);
 
-// Validar
 $errors = [];
-if (!$fecha) $errors[] = 'La fecha es requerida';
+if (!$fecha || !DateTime::createFromFormat('Y-m-d', $fecha)) $errors[] = 'La fecha es requerida';
 if (!$solicita) $errors[] = 'El campo "Solicita" es requerido';
 if (!$descripcion) $errors[] = 'La descripción es requerida';
 if (!$area_uso) $errors[] = 'El área de uso es requerida';
 if (!$autoriza) $errors[] = 'El campo "Autoriza" es requerido';
-
-if (empty($productos) || !is_array($productos) || count($productos) === 0) {
-    $errors[] = 'Debe agregar al menos un producto';
-}
-
-if (!empty($errors)) {
-    http_response_code(400);
-    echo implode('<br>', $errors);
-    exit;
-}
+if (!array_filter($productos, 'is_numeric')) $errors[] = 'Debe agregar al menos un producto';
+if ($errors) volverConError(implode('. ', $errors) . '.');
 
 try {
-    // Verificar que existan las tablas necesarias
-    $stmt = $pdo->prepare("
-        SELECT COUNT(*)
-        FROM information_schema.tables
-        WHERE table_schema = DATABASE()
-          AND table_name IN ('vales_material', 'detalles_vale_material')
+    asegurarTablaPiezas($pdo);
+
+    $stmtProd = $pdo->prepare("
+        SELECT p.descripcion, p.costo_promedio, p.unidad_medida_id, p.activo, c.tipo
+        FROM productos p LEFT JOIN categorias_inventario c ON c.id = p.categoria_id
+        WHERE p.id = ?
     ");
-    $stmt->execute();
-    if ((int)$stmt->fetchColumn() < 2) {
-        throw new Exception('Faltan las tablas vales_material o detalles_vale_material. Ejecuta el SQL de creación.');
-    }
-
-    // Generar folio del vale
-    $folio = 'VALE-' . date('Ymd') . '-' . str_pad((string)random_int(0, 9999), 4, '0', STR_PAD_LEFT);
-
-    // Iniciar transacción
-    if (!$pdo->inTransaction()) {
-        $pdo->beginTransaction();
-    }
-
-    // Insertar en vales_material
-    $stmtVale = $pdo->prepare("
-        INSERT INTO vales_material (folio, fecha, solicita, descripcion, area_uso, autoriza, estatus)
-        VALUES (?, ?, ?, ?, ?, ?, 'pendiente')
-    ");
-    $stmtVale->execute([$folio, $fecha, $solicita, $descripcion, $area_uso, $autoriza]);
-    $valeId = (int)$pdo->lastInsertId();
-
-    if ($valeId <= 0) {
-        throw new Exception('No se pudo obtener el ID del vale registrado.');
-    }
-
-    // Preparar consultas para detalles y actualización de stock
-    $stmtProd = $pdo->prepare("SELECT costo_promedio, unidad_medida_id FROM productos WHERE id = ? LIMIT 1");
     $stmtDetalle = $pdo->prepare("
         INSERT INTO detalles_vale_material
         (vale_material_id, producto_id, descripcion, cantidad, unidad_medida_id, precio_unitario, importe)
         VALUES (?, ?, ?, ?, ?, ?, ?)
     ");
-    $stmtStock = $pdo->prepare("UPDATE productos SET stock_actual = stock_actual - ? WHERE id = ?");
+
+    $pdo->beginTransaction();
+
+    $folio = 'VALE-' . date('Ymd') . '-' . str_pad((string)random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+    $pdo->prepare("
+        INSERT INTO vales_material (folio, fecha, solicita, descripcion, area_uso, autoriza, estatus)
+        VALUES (?, ?, ?, ?, ?, ?, 'pendiente')
+    ")->execute([$folio, $fecha, $solicita, $descripcion, $area_uso, $autoriza]);
+    $valeId = (int)$pdo->lastInsertId();
 
     $insertados = 0;
-
     foreach ($productos as $i => $producto_id) {
-        if (empty($producto_id) || !is_numeric($producto_id)) {
-            continue;
-        }
+        if (!is_numeric($producto_id) || (int)$producto_id <= 0) continue;
+        $productoId = (int)$producto_id;
+        $cantidad = cantidadEntera($cantidades[$i] ?? 1);
 
-        $productoIdInt = (int)$producto_id;
-        $cantidad = (isset($cantidades[$i]) && is_numeric($cantidades[$i]))
-            ? max(0.01, (float)$cantidades[$i])
-            : 1.0;
-
-        $detalle_desc = isset($detalles_desc[$i]) && trim($detalles_desc[$i]) !== ''
-            ? trim($detalles_desc[$i])
-            : $descripcion;
-
-        $stmtProd->execute([$productoIdInt]);
+        $stmtProd->execute([$productoId]);
         $prod = $stmtProd->fetch(PDO::FETCH_ASSOC);
-        if (!$prod) {
-            throw new Exception("El producto con ID {$productoIdInt} no existe.");
+        if (!$prod || !$prod['activo']) {
+            throw new RuntimeException('El producto seleccionado ya no existe o está desactivado.');
+        }
+        if ($prod['tipo'] === 'herramienta') {
+            throw new RuntimeException("\"{$prod['descripcion']}\" es una herramienta: se presta con un Vale de Herramienta.");
         }
 
-        $precio    = isset($prod['costo_promedio']) ? (float)$prod['costo_promedio'] : 0.0;
+        $detalle_desc = trim($detalles_desc[$i] ?? '');
+        if ($detalle_desc === '') $detalle_desc = $descripcion;
+        $precio    = (float)$prod['costo_promedio'];
         $unidad_id = !empty($prod['unidad_medida_id']) ? (int)$prod['unidad_medida_id'] : 1;
-        $importe   = $cantidad * $precio;
 
-        $stmtDetalle->execute([
-            $valeId,
-            $productoIdInt,
-            $detalle_desc,
-            $cantidad,
-            $unidad_id,
-            $precio,
-            $importe
-        ]);
-
-        $stmtStock->execute([$cantidad, $productoIdInt]);
+        $stmtDetalle->execute([$valeId, $productoId, $detalle_desc, $cantidad, $unidad_id, $precio, $cantidad * $precio]);
+        sacarPiezas($pdo, $productoId, $cantidad, 'material', $valeId);
         $insertados++;
     }
+    if ($insertados === 0) throw new RuntimeException('Debe seleccionar al menos un producto válido.');
 
-    if ($insertados === 0) {
-        throw new Exception('Debe seleccionar al menos un producto válido.');
-    }
-
-    if ($pdo->inTransaction()) {
-        $pdo->commit();
-    }
-
-    header('Location: ' . BASE_PATH . 'productos/vale_material.php?ok=1');
+    $pdo->commit();
+    header('Location: ' . BASE_PATH . 'productos/vale_material.php?ok=1&folio=' . urlencode($folio));
     exit;
-
+} catch (InvalidArgumentException | RuntimeException $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    volverConError($e->getMessage());
 } catch (Exception $e) {
-    if ($pdo->inTransaction()) {
-        $pdo->rollBack();
-    }
+    if ($pdo->inTransaction()) $pdo->rollBack();
     error_log('Error al guardar vale: ' . $e->getMessage());
-    http_response_code(500);
-    echo 'Error al guardar el vale: ' . htmlspecialchars($e->getMessage());
-    exit;
+    volverConError('No se pudo guardar el vale. Intenta de nuevo.');
 }

@@ -3,22 +3,24 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Método no permitido'); }
+// Los errores regresan a la pantalla de captura con el aviso y lo ya escrito (includes/formulario.php)
+formSoloPost('activo_fijo/capturar.php');
 
 $tipo = isset($_POST['tipo']) && in_array($_POST['tipo'], ['entrada', 'salida']) ? $_POST['tipo'] : 'entrada';
+$formulario = 'activo_fijo/capturar.php' . ($tipo === 'salida' ? '?tipo=salida' : '');
 
 // =============================================
 // SALIDA
 // =============================================
 if ($tipo === 'salida') {
     $activo_id = isset($_POST['activo_id']) ? (int)$_POST['activo_id'] : 0;
-    if (!$activo_id) { http_response_code(400); echo 'Debes seleccionar un activo existente.'; exit; }
+    if (!$activo_id) formRegresar('Selecciona el activo que va a salir.', $formulario);
 
     try {
         $stmt = $pdo->prepare("SELECT * FROM activos_fijos WHERE id = ? AND disponible = 1 AND tipo = 'entrada'");
         $stmt->execute([$activo_id]);
         $activo = $stmt->fetch(PDO::FETCH_ASSOC);
-        if (!$activo) { http_response_code(400); echo 'El activo no está disponible.'; exit; }
+        if (!$activo) formRegresar('El activo seleccionado ya no está disponible (pudo haber salido antes). Elige otro.', $formulario);
 
         $folio = 'SAL-' . date('Ymd') . '-' . rand(1000, 9999);
         $tipo_compra = mb_strtolower(trim($_POST['tipo_compra'] ?? $activo['tipo_compra'] ?? 'regular'), 'UTF-8');
@@ -57,13 +59,11 @@ if ($tipo === 'salida') {
         $stmt = $pdo->prepare("UPDATE activos_fijos SET disponible = 0 WHERE id = ?");
         $stmt->execute([$activo_id]);
 
-        header('Location: ' . BASE_PATH . 'activo_fijo/index.php?ok=1');
-        exit;
+        formIr('activo_fijo/index.php', 'Salida ' . $folio . ' registrada correctamente.');
 
     } catch (Exception $e) {
-        http_response_code(500);
-        echo 'Error al guardar salida: ' . $e->getMessage();
-        exit;
+        error_log('save_activo_fijo (salida): ' . $e->getMessage());
+        formRegresar('No se pudo registrar la salida. Inténtalo de nuevo.', $formulario);
     }
 }
 
@@ -77,7 +77,8 @@ $descripcion_bien = trim($_POST['descripcion_bien'] ?? '');
 $num_simenu = trim($_POST['num_simenu'] ?? '');
 $sep = trim($_POST['sep'] ?? '');
 $etiqueta = trim($_POST['etiqueta'] ?? '');
-$departamento_recibe = trim($_POST['departamento_recibe'] ?? '');
+// Mismo departamento sin importar mayúsculas, acentos o espacios (includes/departamentos.php)
+$departamento_recibe = deptoNormalizar($pdo, $_POST['departamento_recibe'] ?? '');
 $marca = trim($_POST['marca'] ?? '');
 $modelo = trim($_POST['modelo'] ?? '');
 $serie = trim($_POST['serie'] ?? '');
@@ -120,10 +121,10 @@ if (!$marca) $errors[] = 'La marca es requerida';
 if (!$modelo) $errors[] = 'El modelo es requerido';
 if (!$serie) $errors[] = 'El número de serie es requerido';
 
+if ($fecha !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) $errors[] = 'La fecha no es válida';
+
 if (!empty($errors)) {
-    http_response_code(400);
-    echo implode('<br>', $errors);
-    exit;
+    formRegresar(formListaErrores($errors), $formulario);
 }
 
 try {
@@ -150,12 +151,10 @@ try {
 
     $activo_id = $pdo->lastInsertId();
 
-    header('Location: ' . BASE_PATH . 'activo_fijo/index.php?ok=1&nuevo=' . $activo_id . '&cant=' . $cantidad_unidades);
-    exit;
+    formIr('activo_fijo/index.php?ok=1&nuevo=' . $activo_id . '&cant=' . $cantidad_unidades,
+           'Activo ' . $folio . ' registrado correctamente.');
 
 } catch (Exception $e) {
-    http_response_code(500);
-    echo 'Error al guardar: ' . $e->getMessage();
-    exit;
+    error_log('save_activo_fijo (entrada): ' . $e->getMessage());
+    formRegresar('No se pudo guardar el activo. Revisa los datos e inténtalo de nuevo.', $formulario);
 }
-?>

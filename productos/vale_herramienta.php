@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
-$unidades   = getUnidadesMedida($pdo);
-$categorias = getCategoriasInventario($pdo);
-$productos = getProductos($pdo);
+require_once __DIR__ . '/../includes/piezas.php';
+asegurarTablaPiezas($pdo);
+// Solo herramientas: se prestan y regresan al inventario cuando se registra la devolución
+$productos = getProductos($pdo, 'herramienta');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -112,40 +113,8 @@ $productos = getProductos($pdo);
         </div>
       </div>
     </div>
-<nav class="sidebar-nav">
-    <div class="nav-section">Módulos</div>
-    <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-    
-    <?php if (esJefeDepartamento()): ?>
-    <a href="../jefe_departamento.php" class="sidebar-link"><i class="bi bi-building"></i> Mi Departamento</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'finanzas'): ?>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'activo_fijo' || $_SESSION['usuario_rol'] === 'almacen_general'): ?>
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    
-    <?php elseif ($_SESSION['usuario_rol'] === 'almacenista' || $_SESSION['usuario_rol'] === 'mantenimiento'): ?>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    
-    <?php else: ?>
-    <!-- Admin y Usuario: todos los módulos -->
-    <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-    <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-    <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-    <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-    <a href="../orden_compra/compras.php" class="sidebar-link"><i class="bi bi-cart-check"></i> Compras</a>
-    <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-    <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'admin'): ?>
-    <div class="nav-section" style="margin-top:8px">Administración</div>
-    <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-    <?php endif; ?>
-    <?php endif; ?>
-</nav>
-    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+<?php menuLateral(); /* menú único: includes/menu.php */ ?>
+    <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
   </aside>
 
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -170,7 +139,13 @@ $productos = getProductos($pdo);
 
       <?php if (isset($_GET['ok'])): ?>
       <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i> Vale de herramienta generado correctamente.
+        <i class="bi bi-check-circle-fill me-2"></i> Vale de herramienta generado: las herramientas quedan como <b>prestadas</b>. Cuando regresen, márcalas en <a href="listar_vales.php" class="alert-link">Ver Vales → Registrar devolución</a>.<?= !empty($_GET['folio']) ? ' Folio: <b>' . htmlspecialchars($_GET['folio']) . '</b>' : '' ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      <?php endif; ?>
+      <?php if (!empty($_GET['error'])): ?>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> <?= htmlspecialchars($_GET['error']) ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
       </div>
       <?php endif; ?>
@@ -216,18 +191,28 @@ $productos = getProductos($pdo);
             </div>
 
             <!-- Detalles de herramientas -->
-            <div class="form-section-title"><i class="bi bi-list-ul me-1"></i>Detalles del material / herramienta</div>
+            <div class="form-section-title"><i class="bi bi-list-ul me-1"></i>Herramientas que se prestan</div>
+            <div style="background:#fff7ed;border-left:3px solid #d97706;border-radius:8px;padding:10px 14px;font-size:13px;color:#7c2d12;margin-bottom:12px">
+              <i class="bi bi-arrow-repeat me-1"></i>
+              Las herramientas <b>no se descuentan</b> del inventario: quedan como <b>prestadas</b> y regresan al almacén cuando registras la devolución en <b>Ver Vales</b>.
+              Aquí solo aparecen productos de categorías de tipo <b>Herramienta</b>.
+            </div>
+            <?php if (!$productos): ?>
+            <div class="alert alert-warning" style="font-size:13.5px">
+              <i class="bi bi-exclamation-triangle me-1"></i> No hay herramientas registradas. Captura productos en una categoría de tipo <b>Herramienta</b> desde <a href="capturarProd.php" class="alert-link">Capturar Producto</a>.
+            </div>
+            <?php endif; ?>
             
             <div id="detallesContainer">
               <div class="detalle-row" data-index="0">
                 <div class="row g-2">
                   <div class="col-md-5">
-                    <label class="form-label">Producto / Herramienta</label>
+                    <label class="form-label">Herramienta</label>
                     <select name="detalle_producto_id[]" class="form-select producto-select" required>
                       <option value="">— Seleccionar —</option>
                       <?php foreach ($productos as $p): ?>
-                      <option value="<?= $p['id'] ?>">
-                        <?= htmlspecialchars($p['codigo_barras'] ?? '') ?> - <?= htmlspecialchars($p['descripcion']) ?>
+                      <option value="<?= $p['id'] ?>" data-stock="<?= (int)$p['stock_actual'] ?>" data-nombre="<?= htmlspecialchars($p['descripcion']) ?>" <?= (int)$p['stock_actual'] < 1 ? 'disabled' : '' ?>>
+                        <?= htmlspecialchars($p['codigo_barras'] ?? '') ?> - <?= htmlspecialchars($p['descripcion']) ?> (<?= (int)$p['stock_actual'] < 1 ? 'todas prestadas' : (int)$p['stock_actual'] . ' disponibles para prestar' ?>)
                       </option>
                       <?php endforeach; ?>
                     </select>
@@ -337,6 +322,27 @@ $productos = getProductos($pdo);
     if (fechaInput) {
       const display = document.getElementById('fechaDisplay');
       if (display) display.textContent = fechaInput.value || '—';
+    }
+  });
+
+  // No dejar pedir más piezas de las que hay (sumando si el mismo producto está en varias filas)
+  document.getElementById('formVale').addEventListener('submit', function (e) {
+    const pedidas = {}, nombres = {}, stock = {};
+    document.querySelectorAll('#detallesContainer .detalle-row').forEach(row => {
+      const sel = row.querySelector('.producto-select');
+      const opt = sel.options[sel.selectedIndex];
+      if (!sel.value || !opt) return;
+      const cant = parseInt(row.querySelector('input[name="detalle_cantidad[]"]').value, 10) || 0;
+      pedidas[sel.value] = (pedidas[sel.value] || 0) + cant;
+      stock[sel.value] = Number(opt.dataset.stock || 0);
+      nombres[sel.value] = opt.dataset.nombre || opt.textContent.trim();
+    });
+    for (const id in pedidas) {
+      if (pedidas[id] > stock[id]) {
+        e.preventDefault();
+        alert('No hay suficientes piezas de "' + nombres[id] + '": pides ' + pedidas[id] + ' y solo hay ' + stock[id] + ' disponibles.');
+        return;
+      }
     }
   });
 </script>

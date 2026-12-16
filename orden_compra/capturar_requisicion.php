@@ -6,6 +6,7 @@ $rolesRestringidos = ['almacenista', 'mantenimiento'];
 $soloProductos = in_array($rol, $rolesRestringidos);
 $esAdmin = ($rol === 'admin');
 $esFinanzas = ($rol === 'finanzas');
+$esCompras = ($rol === 'compras');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -126,38 +127,8 @@ $esFinanzas = ($rol === 'finanzas');
                 </div>
             </div>
         </div>
-           <nav class="sidebar-nav">
-            <div class="nav-section">Módulos</div>
-            <a href="../home/index.php" class="sidebar-link"><i class="bi bi-house-door"></i> Inicio</a>
-            <?php if (!$soloProductos): ?>
-
-    <?php if ($rol !== 'finanzas'): ?>
-            <a href="../activo_fijo/index.php" class="sidebar-link"><i class="bi bi-safe-fill"></i> Activo Fijo</a>
-<?php endif; ?>
-
- <?php if ($rol !== 'finanzas'): ?>
-            <a href="../activo_fijo/main_activF.php" class="sidebar-link"><i class="bi bi-clipboard2-data"></i> Historial Salidas</a>
-<?php endif; ?>
-
-            <a href="../orden_compra/requisiciones.php" class="sidebar-link"><i class="bi bi-cart3"></i> Almacén General</a>
-
-              <?php if ($rol !== 'finanzas'): ?>
-            <a href="../orden_compra/facturas_lista.php" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> Facturas</a>
-             <?php endif; ?>
-            <a href="../orden_compra/compras.php" class="sidebar-link active"><i class="bi bi-cart-check"></i> Compras</a>
-            <?php endif; ?>
-
-              <?php if ($rol !== 'finanzas'): ?>
-            <a href="../productos/main_productos.php" class="sidebar-link"><i class="bi bi-box-seam"></i> Productos</a>
-             <?php endif; ?>
-            
-            
-            <?php if ($esAdmin): ?>
-            <div class="nav-section" style="margin-top:8px">Administración</div>
-            <a href="../usuarios/main_usuarios.php" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
-            <?php endif; ?>
-        </nav>
-        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo · 2026</div>
+           <?php menuLateral(); /* menú único: includes/menu.php */ ?>
+        <div class="sidebar-footer"><i class="bi bi-geo-alt-fill me-1"></i> TecNM · Campus Saltillo</div>
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>

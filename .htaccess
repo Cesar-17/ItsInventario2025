@@ -1,21 +1,44 @@
 Options -Indexes
 
+# ── Archivos que nadie debe poder abrir ni descargar desde el navegador ─────────────
+# Configuración con contraseñas, respaldos de base de datos, documentación, pruebas y herramientas.
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|md|zip|phar|lock|log|bak|old|ini|sh|env|txt)$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(config|config\.sample|config_microsoft|config_microsoft\.sample|test_db|debug_counts|debug_ordenes|seed_departamentos|seed_jefes_departamento|crear_admin)\.php$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(composer\.json|\.gitignore|\.htaccess)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Carpetas internas: código fuente de git, instalación y scripts
+<IfModule mod_alias.c>
+    RedirectMatch 404 /(\.git|instalacion|migrations|scripts|vendor)(/|$)
+</IfModule>
+
+# ── Encabezados de seguridad ─────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Redirigir index.html a index.php
+    # Páginas .html antiguas → su versión .php
     RewriteCond %{REQUEST_URI} /home/index\.html$ [NC]
     RewriteRule ^(.*)home/index\.html$ $1home/index.php [R=301,L]
 
-    # Redirigir main_activF.html a .php
     RewriteCond %{REQUEST_URI} /activo_fijo/main_activF\.html$ [NC]
     RewriteRule ^(.*)activo_fijo/main_activF\.html$ $1activo_fijo/main_activF.php [R=301,L]
 
-    # Redirigir main_productos.html a .php
     RewriteCond %{REQUEST_URI} /productos/main_productos\.html$ [NC]
     RewriteRule ^(.*)productos/main_productos\.html$ $1productos/main_productos.php [R=301,L]
 
-    # Redirigir main_ordenC.html a .php (nota: asegurate de que termine en .php si esa era la ruta real)
     RewriteCond %{REQUEST_URI} /orden_compra/main_ordenC\.html$ [NC]
     RewriteRule ^(.*)orden_compra/main_ordenC\.html$ $1orden_compra/main_ordenC.php [R=301,L]
 </IfModule>

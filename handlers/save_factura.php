@@ -3,10 +3,9 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    exit('Método no permitido');
-}
+// Lista de facturas según el rol; los errores regresan al formulario (includes/formulario.php)
+$listaFacturas = 'orden_compra/facturas_lista.php';   // la misma lista para todos (Activo Fijo ve solo sus tipos)
+formSoloPost($listaFacturas);
 
 $orden_compra_id = isset($_POST['orden_compra_id']) ? (int)$_POST['orden_compra_id'] : 0;
 $factura_id = isset($_POST['factura_id']) ? (int)$_POST['factura_id'] : 0;
@@ -38,10 +37,13 @@ if (!$cliente_nombre) $errors[] = 'El nombre del cliente es requerido';
 if (!$cliente_direccion) $errors[] = 'La dirección del cliente es requerida';
 if (empty($detalles_nombre)) $errors[] = 'Debe agregar al menos un artículo';
 
+// Pantalla del formulario a la que se regresa si algo falla
+$formulario = $factura_id > 0 ? 'orden_compra/editar_factura.php?factura_id=' . $factura_id
+            : ($orden_compra_id > 0 ? 'orden_compra/editar_factura.php?orden_id=' . $orden_compra_id : $listaFacturas);
+
+if ($fecha !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) $errors[] = 'La fecha no es válida';
 if (!empty($errors)) {
-    http_response_code(400);
-    echo implode('<br>', $errors);
-    exit;
+    formRegresar(formListaErrores($errors), $formulario);
 }
 
 try {
@@ -56,13 +58,18 @@ try {
         }
     } catch (Exception $e) { /* ignorar */ }
 
+    if ($_SESSION['usuario_rol'] === 'activo_fijo' && (empty($oc) || !accesoTipoCompraPermitido($tipo_compra))) {
+        formIr('orden_compra/facturas_lista.php', 'Activo Fijo solo registra facturas de Partida 5000 y Licitación.', 'error');
+    }
+
     $pdo->beginTransaction();
 
     // Verificar duplicado
     $stmt = $pdo->prepare("SELECT id FROM facturas WHERE orden_compra_id = ? AND id != ?");
     $stmt->execute([$orden_compra_id, $factura_id]);
     if ($stmt->fetch()) {
-        throw new Exception('Ya existe una factura para esta orden de compra.');
+        $pdo->rollBack();
+        formRegresar('Esta orden de compra ya tiene una factura registrada. Búscala en la lista de facturas para editarla.', $formulario);
     }
 
     if ($factura_id > 0) {
@@ -129,14 +136,12 @@ try {
 
     $pdo->commit();
 
-    header('Location: ' . BASE_PATH . 'orden_compra/facturas_lista.php?ok=1');
-    exit;
+    formIr($listaFacturas, 'Factura ' . $numero_factura . ($factura_id > 0 ? ' actualizada' : ' guardada') . ' correctamente.');
 
 } catch (Exception $e) {
-    $pdo->rollBack();
+    if ($pdo->inTransaction()) $pdo->rollBack();
     error_log('Error al guardar factura: ' . $e->getMessage());
-    http_response_code(500);
-    echo 'Error al guardar: ' . $e->getMessage();
-    exit;
+    formRegresar(strpos($e->getMessage(), 'Duplicate entry') !== false
+        ? 'El número de factura «' . $numero_factura . '» ya está registrado. Escribe otro.'
+        : 'No se pudo guardar la factura. Revisa los datos e inténtalo de nuevo.', $formulario);
 }
-?>

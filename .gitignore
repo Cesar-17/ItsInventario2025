@@ -15,3 +15,12 @@ Desktop.ini
 
 config_microsoft.php
 /config_microsoft.php
+# Archivos locales que no deben subirse al servidor
+/test_db.php
+/includes/debug_*.php
+/schema.sql
+/almacenatec_export.sql
+/composer.phar
+/bootstrap-5.3.8-dist.zip
+/scripts/
+/README_DEPLOY.md
